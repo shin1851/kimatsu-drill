@@ -1,11 +1,11 @@
 # 美学美術史学基礎 期末ドリル — reference copy
 
 An exam-prep study page for a Japanese art-history course (Northern Renaissance to Neoclassicism).
-It is one HTML file, one script for the moving pictures, and images: no framework, no build step, no dependencies.
+It is one HTML file, two small scripts for the moving pictures and the pointer effect, and images: no framework, no build step, no dependencies.
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797958095-16c6` (2026-12-23)
+- This copy matches version `1797958571-d161` (2026-12-23)
 
 ## Files
 
@@ -13,6 +13,7 @@ It is one HTML file, one script for the moving pictures, and images: no framewor
 |---|---|
 | `index.html` | The whole app: CSS, question data and logic |
 | `motion.js` | Makes the people in 99 of the pictures move. Engine and per-picture motion scripts, see below |
+| `dust.js` | The diamond dust that scatters from the pointer or finger. `STEP` sets how densely it falls and `MAX` how many grains can exist at once. Off when "reduce motion" is on |
 | `icon.png`, `icon-shine.png`, `icon-touch.png` | The 「美」 icon: the browser tab, the 12 frames of its gleam (64px each, side by side), and the phone home screen |
 | `img/*.jpg` | 128 images, max 800px. The page uses 116; the 12 unused ones are listed at the end |
 | `画像候補リスト.md` | Source link, licence and photographer for the Wikimedia Commons images. The only record of photo credits, so keep it |
