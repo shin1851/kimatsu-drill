@@ -5,7 +5,7 @@ It is one self-contained HTML file plus images: no framework, no build step, no 
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797954691-4012` (2026-12-23)
+- This copy matches version `1797955077-01ce` (2026-12-23)
 
 ## Files
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>美学美術史学基礎 期末ドリル</title>
-<meta name="claude:search" content="西洋美術史（北方ルネサンスからバロック、ロココ、新古典主義まで）の期末試験対策ドリル。講義で繰り返し扱われた内容と授業課題に絞った一問一答カード、四択クイズ、記述問題の答案練習と模範解答、作品一覧を全範囲から学習でき、課題テーマ・講義で繰り返し・技法で絞り込める。主要な作品と画家・思想家の画像を問題と答えの両方に載せている。群青の帯に白いカードが載る、単語帳と問題集を合わせたような学習ページ。">
+<meta name="claude:search" content="西洋美術史（北方ルネサンスからバロック、ロココ、新古典主義まで）の期末試験対策ドリル。講義で繰り返し扱われた内容と授業課題に絞った一問一答カード、四択クイズ、記述問題の答案練習と模範解答、作品一覧を全範囲から学習でき、課題テーマ・講義で繰り返し言われていたところ・技法で絞り込める。主要な作品と画家・思想家の画像を問題と答えの両方に載せている。群青の帯に白いカードが載る、単語帳と問題集を合わせたような学習ページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ h1{position:relative;width:fit-content;font-size:clamp(20px,6.4vw,42px);line-hei
 .tabs{display:flex;gap:4px;margin-top:22px;padding:4px;border-radius:12px;background:rgb(255 255 255/.12);width:fit-content;max-width:100%;overflow-x:auto}
 .tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .tabs button[aria-selected=true]{background:#fff;color:#1d3b91}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.35) transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 10px}
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgb(255 255 255/.4);background:none;color:#fff;font-family:inherit;font-size:14px;cursor:pointer}
 .chip[aria-pressed=true]{background:#fff;color:#1d3b91;border-color:#fff;font-weight:700}
 .chip.kdc[aria-pressed=true],.chip.tqc[aria-pressed=true],.chip.rpc[aria-pressed=true]{background:var(--ver);color:#fff;border-color:var(--ver)}
@@ -550,7 +550,7 @@ const stats=()=>{
   $("#stats").innerHTML=[[kn+" / "+F.length,"覚えたカード"],[rate,"四択の正答率（累計"+mst.n+"問）"],[wr+" / "+E.length,"書いた記述"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 };
 const chips=()=>{
-  $("#chips").innerHTML=`<button class="chip kdc" id="kd" aria-pressed="${S.kd}">課題テーマ</button><button class="chip rpc" id="rp" aria-pressed="${S.rp}">講義で繰り返し</button><button class="chip tqc" id="tq" aria-pressed="${S.tq}">技法</button>`;
+  $("#chips").innerHTML=`<button class="chip kdc" id="kd" aria-pressed="${S.kd}">課題テーマ</button><button class="chip rpc" id="rp" aria-pressed="${S.rp}">講義で繰り返し言われていたところ</button><button class="chip tqc" id="tq" aria-pressed="${S.tq}">技法</button>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.mode===S.mode));
 };
 const st=x=>marks[x.id]===1?'<span class="st ok">覚えた</span>':marks[x.id]===2?'<span class="st ng">要復習</span>':"";
@@ -613,7 +613,7 @@ const mcq=()=>{
   const m=S.mq;
   if(!m){
     const n=pool().length;
-    $("#panel").innerHTML=`<div class="card"><p class="q">四択で腕試し</p><p class="lead">${filt()?"絞り込んだ中":"全範囲"}から ${n} 問を出題できます。課題テーマ・講義で繰り返し・技法の絞り込みは上のボタンで。</p>
+    $("#panel").innerHTML=`<div class="card"><p class="q">四択で腕試し</p><p class="lead">${filt()?"絞り込んだ中":"全範囲"}から ${n} 問を出題できます。課題テーマ・講義で繰り返し言われていたところ・技法の絞り込みは上のボタンで。</p>
     <div class="form"><label>問題数<select id="mn"><option value="10">10問</option><option value="20">20問</option><option value="all">全部</option></select></label>
     <label>出題タイプ<select id="mt"><option value="all">すべて</option><option value="terms">用語・概念・技法</option><option value="works">作品の作者・所在</option></select></label></div>
     <div class="acts"><button class="btn pri" id="go"${n?"":" disabled"}>出題する</button></div></div>`+mreset();
