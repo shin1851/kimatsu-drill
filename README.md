@@ -5,7 +5,7 @@ It is one HTML file, one script for the moving pictures, and images: no framewor
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797956317-ebf7` (2026-12-23)
+- This copy matches version `1797956565-f053` (2026-12-23)
 
 ## Files
 
