@@ -1,29 +1,39 @@
 # 美学美術史学基礎 期末ドリル — reference copy
 
 An exam-prep study page for a Japanese art-history course (Northern Renaissance to Neoclassicism).
-It is one self-contained HTML file plus images: no framework, no build step, no dependencies.
+It is one HTML file, one script for the moving pictures, and images: no framework, no build step, no dependencies.
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797955077-01ce` (2026-12-23)
+- This copy matches version `1797956317-ebf7` (2026-12-23)
 
 ## Files
 
 | Path | What it is |
 |---|---|
 | `index.html` | The whole app: CSS, question data and logic |
+| `motion.js` | Makes the people in 99 of the pictures move. Engine and per-picture motion scripts, see below |
 | `img/*.jpg` | 128 images, max 800px. The page uses 116; the 12 unused ones are listed at the end |
 | `画像候補リスト.md` | Source link, licence and photographer for the Wikimedia Commons images. The only record of photo credits, so keep it |
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder:
+Serve the folder. Opening `index.html` directly also works, but the pictures stay still, because browsers do not let WebGL read local image files:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Fonts come from Google Fonts. Offline, the page falls back to system Japanese fonts.
+
+## Moving pictures (`motion.js`)
+
+Each picture is split into a fine mesh, and WebGL bends only the parts named in its script. No image files are changed.
+
+- `MOVES` has one line per picture, keyed by the image name. The comment at the top of the file explains every command (`h` head, `r` arm or limb, `s` standing figure, `y` eyes, `w` cloth, and so on).
+- `GAIN` sets how strong all motion is.
+- Pictures without a line in `MOVES` stay still. These are the 5 photos of sculptures (`sabine`, `teresa`, `laocoon`, `cellini`, `apollo_g`) and the 12 pictures with no people in them, such as still lifes and furniture. The 72px thumbnails in the lists also stay still.
+- Only pictures on screen are drawn, at about 30 frames a second. Nothing moves when the system setting "reduce motion" is on.
 
 ## Where things are in `index.html`
 
