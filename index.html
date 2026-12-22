@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>美学美術史学基礎 期末ドリル</title>
-<meta name="claude:search" content="西洋美術史（北方ルネサンスからバロック、ロココ、新古典主義まで）の期末試験対策ドリル。講義で繰り返し扱われた内容と授業課題に絞った一問一答カード、四択クイズ、記述問題の答案練習と模範解答、作品一覧を全範囲から学習でき、課題テーマ・講義で繰り返し言われていたところ・技法で絞り込める。主要な作品と画家・思想家の画像を問題と答えの両方に載せている。群青の帯に白いカードが載る、単語帳と問題集を合わせたような学習ページ。">
+<meta name="claude:search" content="西洋美術史（北方ルネサンスからバロック、ロココ、新古典主義まで）の期末試験対策ドリル。講義で繰り返し扱われた内容と授業課題に絞った一問一答カード、四択クイズ、記述問題の答案練習と模範解答、作品一覧を全範囲から学習できる。主要な作品と画家・思想家の画像を問題と答えの両方に載せている。群青の帯に白いカードが載る、単語帳と問題集を合わせたような学習ページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;overflow-x:clip}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1040px;margin:0 auto}
-header{background:var(--ul);color:#fff;padding-top:clamp(22px,3.5vw,44px);padding-bottom:6px}
+header{background:var(--ul);color:#fff;padding-top:clamp(22px,3.5vw,44px);padding-bottom:16px}
 h1,h2,.q,.stat b{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
 h1{position:relative;width:fit-content;font-size:clamp(20px,6.4vw,42px);line-height:1.2;margin:0;font-weight:700}
 .gold{color:#ffd86b;background:linear-gradient(105deg,#f0c14b 0 18%,#ffe9a6 30%,#e5ac35 42%,#fffdf0 50%,#e5ac35 58%,#ffe9a6 70%,#f0c14b 82% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -30,10 +30,6 @@ h1{position:relative;width:fit-content;font-size:clamp(20px,6.4vw,42px);line-hei
 .tabs{display:flex;gap:4px;margin-top:22px;padding:4px;border-radius:12px;background:rgb(255 255 255/.12);width:fit-content;max-width:100%;overflow-x:auto}
 .tabs button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .tabs button[aria-selected=true]{background:#fff;color:#1d3b91}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 10px}
-.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgb(255 255 255/.4);background:none;color:#fff;font-family:inherit;font-size:14px;cursor:pointer}
-.chip[aria-pressed=true]{background:#fff;color:#1d3b91;border-color:#fff;font-weight:700}
-.chip.kdc[aria-pressed=true],.chip.tqc[aria-pressed=true],.chip.rpc[aria-pressed=true]{background:var(--ver);color:#fff;border-color:var(--ver)}
 #stage{display:flow-root;background:linear-gradient(var(--ul) 0 96px,var(--bg) 96px);padding-bottom:48px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:clamp(18px,3vw,34px);margin-top:16px;box-shadow:0 12px 32px rgb(10 20 60/.14)}
 #panel>.card:first-child{margin-top:6px}
@@ -132,19 +128,19 @@ pre,.scroll{overflow-x:auto}
 .rt.ng:hover:not(:disabled){background:color-mix(in srgb,var(--ver) 18%,var(--card))}
 .rt:disabled{opacity:.45;cursor:not-allowed}
 .hint.ctr{text-align:center}
-.btn,.opt,.chip,.rt,.tabs button{position:relative;-webkit-tap-highlight-color:transparent}
-@media(hover:hover){:is(.btn,.opt,.chip,.rt,.tabs button):hover:not(:disabled){translate:0 -4px;scale:1.015;z-index:1;box-shadow:var(--lift)}
+.btn,.opt,.rt,.tabs button{position:relative;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){:is(.btn,.opt,.rt,.tabs button):hover:not(:disabled){translate:0 -4px;scale:1.015;z-index:1;box-shadow:var(--lift)}
 :is(.btn:not(.pri),.opt):hover:not(:disabled){background:var(--up);border-color:var(--ul2)}.btn.pri:hover:not(:disabled){filter:brightness(1.15)}
-:is(.btn,.opt,.chip,.rt):hover:not(:disabled)::after{content:"";position:absolute;inset:0 0 -6px}
-.tabs button:hover:not(:disabled){translate:0 -2px;scale:1.03}.tabs button:hover:not([aria-selected=true]),.chip:hover:not([aria-pressed=true]){background:rgb(255 255 255/.22)}}
-:is(.btn,.opt,.chip,.rt,.tabs button):active:not(:disabled){translate:0 -2px;scale:1.03;z-index:1;box-shadow:var(--lift)}
+:is(.btn,.opt,.rt):hover:not(:disabled)::after{content:"";position:absolute;inset:0 0 -6px}
+.tabs button:hover:not(:disabled){translate:0 -2px;scale:1.03}.tabs button:hover:not([aria-selected=true]){background:rgb(255 255 255/.22)}}
+:is(.btn,.opt,.rt,.tabs button):active:not(:disabled){translate:0 -2px;scale:1.03;z-index:1;box-shadow:var(--lift)}
 .tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:360px;margin-top:16px}
 .tally div{border:1px solid var(--ln);border-radius:10px;padding:8px 14px}
 .tally span{display:block;font-size:13px;color:var(--mu)}
 .tally b{font:700 26px/1.2 "Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){.gold{animation:shine 4.5s linear infinite}.spk i{animation:twinkle var(--t) ease-in-out var(--d) infinite}
-.btn,.opt,.chip,.rt,.tabs button{transition:background .15s,border-color .15s,translate .18s cubic-bezier(.2,.9,.3,1.3),scale .18s cubic-bezier(.2,.9,.3,1.3),box-shadow .18s}.face.flip{animation:flip .26s cubic-bezier(.22,1,.36,1)}
+.btn,.opt,.rt,.tabs button{transition:background .15s,border-color .15s,translate .18s cubic-bezier(.2,.9,.3,1.3),scale .18s cubic-bezier(.2,.9,.3,1.3),box-shadow .18s}.face.flip{animation:flip .26s cubic-bezier(.22,1,.36,1)}
 .star>svg{animation:star .75s cubic-bezier(.2,.9,.3,1) both}.star i{display:block;opacity:0;animation:spark .8s ease-out var(--d) both}
 .star.fly>svg{animation:star .75s cubic-bezier(.2,.9,.3,1) both,fade .4s ease-in .8s forwards}}
 @media(max-width:600px){.tabs button{padding:0 11px;font-size:14px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}.pos{margin-left:0}}
@@ -164,7 +160,6 @@ pre,.scroll{overflow-x:auto}
    <button role="tab" data-mode="essay">記述・課題</button>
    <button role="tab" data-mode="works">作品一覧</button>
   </div>
-  <div class="chips" id="chips" role="group" aria-label="絞り込み"></div>
  </div>
 </header>
 <p id="live" class="sr" aria-live="polite"></p>
@@ -541,12 +536,10 @@ const ask=(x,full)=>{const r=rule(x),ks=askKeys(x);return ks.length?`<div class=
 const thumbs=x=>{const ks=askKeys(x);return ks.length?`<span class="ths">${ks.map(k=>`<img class="th" src="img/${k}.jpg" alt="" width="72" height="72" loading="lazy" decoding="async">`).join("")}</span>`:""};
 
 const ARS=[...new Set(W.map(w=>w.ar))],PLS=[...new Set(W.map(w=>w.p).filter(Boolean))];
-let S={mode:"flash",kd:false,tq:false,rp:false,weak:false,order:shuf(F.map(x=>x.id)),view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{}};
+let S={mode:"flash",weak:false,order:shuf(F.map(x=>x.id)),view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{}};
 document.addEventListener("touchstart",()=>{},{passive:true}); // iPhone で押している間の :active を効かせる
 let marks=ld("bk-marks",{}),mst=ld("bk-mst",{c:0,n:0}),drafts=ld("bk-drafts",{});
 let armed=false;
-const filt=()=>S.kd||S.tq||S.rp;
-const inR=x=>(!S.kd||x.k)&&(!S.tq||x.t)&&(!S.rp||x.r);
 
 const stats=()=>{
   const kn=F.filter(x=>marks[x.id]===1).length;
@@ -554,22 +547,21 @@ const stats=()=>{
   const wr=E.filter(x=>(drafts[x.id]||"").trim()).length;
   $("#stats").innerHTML=[[kn+" / "+F.length,"覚えたカード"],[rate,"四択の正答率（累計"+mst.n+"問）"],[wr+" / "+E.length,"書いた記述"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 };
-const chips=()=>{
-  $("#chips").innerHTML=`<button class="chip kdc" id="kd" aria-pressed="${S.kd}">課題テーマ</button><button class="chip rpc" id="rp" aria-pressed="${S.rp}">講義で繰り返し言われていたところ</button><button class="chip tqc" id="tq" aria-pressed="${S.tq}">技法</button>`;
+const tabs=()=>{
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.mode===S.mode));
 };
 const st=x=>marks[x.id]===1?'<span class="st ok">覚えた</span>':marks[x.id]===2?'<span class="st ng">要復習</span>':"";
 
 const flist=()=>{
-  let a=F.filter(inR);
+  let a=F;
   if(S.weak)a=a.filter(x=>marks[x.id]!==1);
   if(S.sub){const s=new Set(S.sub);a=a.filter(x=>s.has(x.id))}
   if(S.order){const o=new Map(S.order.map((id,i)=>[id,i]));a=a.slice().sort((p,q)=>(o.get(p.id)??0)-(o.get(q.id)??0))}
   return a;
 };
 const flash=()=>{
-  const all=F.filter(inR),kn=all.filter(x=>marks[x.id]===1).length,a=flist();
-  const tools=`<div class="tools"><label class="sw"><input type="checkbox" id="weak"${S.weak?" checked":""}> 覚えたカードを隠す</label><button class="btn sm" id="shuf">${S.order?"順番に戻す":"シャッフル"}</button><button class="btn sm" id="view">${S.view==="card"?"一覧で見る":"カードで見る"}</button><button class="btn sm" id="reset">${filt()?"絞り込み中のカードの記録を消す":"すべてのカードの記録を消す"}</button></div>`;
+  const all=F,kn=all.filter(x=>marks[x.id]===1).length,a=flist();
+  const tools=`<div class="tools"><label class="sw"><input type="checkbox" id="weak"${S.weak?" checked":""}> 覚えたカードを隠す</label><button class="btn sm" id="shuf">${S.order?"順番に戻す":"シャッフル"}</button><button class="btn sm" id="view">${S.view==="card"?"一覧で見る":"カードで見る"}</button><button class="btn sm" id="reset">すべてのカードの記録を消す</button></div>`;
   const prog=`<div class="prog"><div class="bar"><i style="width:${all.length?kn/all.length*100:0}%"></i></div><span>覚えた ${kn} / ${all.length}</span></div>`;
   const rated=Object.values(S.sess);
   if(S.view==="card"&&rated.length&&a.every(x=>S.sess[x.id])){
@@ -579,7 +571,7 @@ const flash=()=>{
     <div class="acts"><button class="btn pri" id="redoweak"${ng?"":" disabled"}>「もう一度」の ${ng} 枚を復習</button><button class="btn" id="restart">最初からやり直す</button></div>${prog}</div>`+tools;
     return;
   }
-  if(!a.length){$("#panel").innerHTML=`<div class="card"><p class="q">この条件のカードはありません</p><p class="lead">上の絞り込みか、「覚えたカードを隠す」を外してください。</p>${prog}</div>`+tools;return}
+  if(!a.length){$("#panel").innerHTML=`<div class="card"><p class="q">出題するカードがありません</p><p class="lead">「覚えたカードを隠す」を外すと、覚えたカードも出てきます。</p>${prog}</div>`+tools;return}
   if(S.view==="list"){
     $("#panel").innerHTML=`<div class="card"><p class="lead">${a.length}問。問題を押すと答えが開きます。</p>${prog}<ol class="list">${a.map(x=>`<li><details><summary><span class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${st(x)}</span>${esc(x.q)}${thumbs(x)}</summary><p>${esc(x.a)}</p>${figs(x.pk)}</details></li>`).join("")}</ol></div>`+tools;
     return;
@@ -606,8 +598,8 @@ const genW=w=>{
 const genP=w=>({l:w.l,k:w.k,r:w.r,t:0,q:`${w.ar}《${w.ti}》の所蔵・所在は？`,c:[w.p,...shuf(PLS.filter(p=>p!==w.p)).slice(0,3)],e:`${w.ar}《${w.ti}》${w.y}、${w.p}`,im:w.ar+" "+w.ti,pk:w.wk?[w.wk]:[]});
 const pool=()=>{
   let p=[];
-  if(S.mt!=="works")p=p.concat(M.filter(inR));
-  if(S.mt!=="terms")W.filter(inR).forEach(w=>{p.push(genW(w));if(w.p&&(w.k||w.r))p.push(genP(w))});
+  if(S.mt!=="works")p=p.concat(M);
+  if(S.mt!=="terms")W.forEach(w=>{p.push(genW(w));if(w.p&&(w.k||w.r))p.push(genP(w))});
   return p;
 };
 const mk=x=>({l:x.l,k:x.k,r:x.r||0,t:x.t||0,q:x.q,c:x.c,e:x.e||"",im:x.im||"",pk:x.pk||[],o:shuf(x.c)});
@@ -618,7 +610,7 @@ const mcq=()=>{
   const m=S.mq;
   if(!m){
     const n=pool().length;
-    $("#panel").innerHTML=`<div class="card"><p class="q">四択で腕試し</p><p class="lead">${filt()?"絞り込んだ中":"全範囲"}から ${n} 問を出題できます。課題テーマ・講義で繰り返し言われていたところ・技法の絞り込みは上のボタンで。</p>
+    $("#panel").innerHTML=`<div class="card"><p class="q">四択で腕試し</p><p class="lead">全範囲から ${n} 問を出題できます。</p>
     <div class="form"><label>問題数<select id="mn"><option value="10">10問</option><option value="20">20問</option><option value="all">全部</option></select></label>
     <label>出題タイプ<select id="mt"><option value="all">すべて</option><option value="terms">用語・概念・技法</option><option value="works">作品の作者・所在</option></select></label></div>
     <div class="acts"><button class="btn pri" id="go"${n?"":" disabled"}>出題する</button></div></div>`+mreset();
@@ -664,13 +656,12 @@ const upd=x=>{
 };
 const fill=x=>{$("#d-"+x.id).value=drafts[x.id]||"";upd(x)};
 const essay=()=>{
-  const a=E.filter(inR);
-  $("#panel").innerHTML=`<div class="card"><p class="q">記述・課題の答案練習</p><p class="lead">答案を書くと、字数と採点の目安になるキーワードの網羅を自動でチェックします。書いた答案はこのブラウザに保存されます。</p></div>`+(a.length?a.map(esHTML).join(""):'<div class="card"><p class="lead">この条件の記述問題はありません。上の絞り込みを外してください。</p></div>');
-  a.forEach(fill);
+  $("#panel").innerHTML=`<div class="card"><p class="q">記述・課題の答案練習</p><p class="lead">答案を書くと、字数と採点の目安になるキーワードの網羅を自動でチェックします。書いた答案はこのブラウザに保存されます。</p></div>`+E.map(esHTML).join("");
+  E.forEach(fill);
 };
 
 const wbody=()=>{
-  const q=S.wq.trim(),a=W.filter(inR).filter(w=>!q||[w.ti,w.ar,w.y,w.p].join(" ").includes(q));
+  const q=S.wq.trim(),a=W.filter(w=>!q||[w.ti,w.ar,w.y,w.p].join(" ").includes(q));
   $("#wn").textContent=a.length?a.length+"件（画像付き "+a.filter(w=>w.wk).length+"件）。作品名を押すと画像検索が別に開きます。":"該当する作品はありません。";
   $("#wb").innerHTML=a.map(w=>`<tr><td>${w.l===11?"課題":w.l}</td><td>${w.wk?`<img class="th" src="img/${w.wk}.jpg" alt="${esc(w.ti)}" width="72" height="72" loading="lazy" decoding="async">`:""}</td><td>${esc(w.ar)}</td><td><a href="${img(w.ar+" "+w.ti)}" target="_blank" rel="noopener">《${esc(w.ti)}》</a></td><td>${esc(w.y)}</td><td>${esc(w.p||"—")}</td></tr>`).join("");
 };
@@ -681,7 +672,7 @@ const works=()=>{
 };
 
 const VIEWS={flash,mcq,essay,works};
-const render=()=>{armed=false;stats();chips();VIEWS[S.mode]();S.anim=false};
+const render=()=>{armed=false;stats();tabs();VIEWS[S.mode]();S.anim=false};
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,30)};
 
 const mark=v=>{
@@ -704,9 +695,6 @@ document.addEventListener("click",e=>{
   if(b.dataset.open){const x=E.find(v=>v.id===b.dataset.open);S.open[x.id]=!S.open[x.id];$("#es-"+x.id).outerHTML=esHTML(x);fill(x);return}
   if(b.dataset.i!==undefined&&m){answer(+b.dataset.i);return}
   const A={
-    kd:()=>{S.kd=!S.kd;newSess()},
-    tq:()=>{S.tq=!S.tq;newSess()},
-    rp:()=>{S.rp=!S.rp;newSess()},
     reveal:()=>{S.show=true;S.anim=true},
     hide:()=>{S.show=false;S.anim=true},
     redoweak:()=>{const ids=Object.keys(S.sess).filter(k=>S.sess[k]===2);newSess();S.sub=ids;say(ids.length+"枚をもう一度出題します")},
@@ -717,7 +705,7 @@ document.addEventListener("click",e=>{
     prev:()=>step(-1),
     shuf:()=>{S.order=S.order?null:shuf(F.map(x=>x.id));S.fi=0;S.show=false},
     view:()=>{S.view=S.view==="card"?"list":"card"},
-    reset:()=>{if(!armed){armed=true;b.textContent="もう一度押すと消去";return "stay"}F.filter(inR).forEach(x=>delete marks[x.id]);sv("bk-marks",marks);newSess()},
+    reset:()=>{if(!armed){armed=true;b.textContent="もう一度押すと消去";return "stay"}F.forEach(x=>delete marks[x.id]);sv("bk-marks",marks);newSess()},
     mzero:()=>{if(!armed){armed=true;b.textContent="もう一度押すとリセット";return "stay"}mst={c:0,n:0};sv("bk-mst",mst);say("正答率をリセットしました")},
     go:()=>fresh(),
     mnext:()=>{m.i++},
@@ -757,9 +745,9 @@ document.addEventListener("keydown",e=>{
 addEventListener("claude:export",e=>{
   const s="#panel";
   if(S.mode==="flash")e.detail.setRows(s,flist().map(x=>({回:tag(x.l),問題:x.q,答え:x.a,記録:marks[x.id]===1?"覚えた":marks[x.id]===2?"要復習":""})));
-  else if(S.mode==="essay")e.detail.setRows(s,E.filter(inR).map(x=>({回:tag(x.l),問題:x.tt+"："+x.q,模範解答:x.a,自分の答案:drafts[x.id]||""})));
-  else if(S.mode==="works")e.detail.setRows(s,W.filter(inR).map(w=>({回:tag(w.l),作家:w.ar,作品:w.ti,年:w.y,所在:w.p||""})));
-  else e.detail.setRows(s,M.filter(inR).map(x=>({回:tag(x.l),問題:x.q,正解:x.c[0],解説:x.e})));
+  else if(S.mode==="essay")e.detail.setRows(s,E.map(x=>({回:tag(x.l),問題:x.tt+"："+x.q,模範解答:x.a,自分の答案:drafts[x.id]||""})));
+  else if(S.mode==="works")e.detail.setRows(s,W.map(w=>({回:tag(w.l),作家:w.ar,作品:w.ti,年:w.y,所在:w.p||""})));
+  else e.detail.setRows(s,M.map(x=>({回:tag(x.l),問題:x.q,正解:x.c[0],解説:x.e})));
 });
 
 const start=d=>{if(d&&d.S)Object.assign(S,d.S);if(d&&d.drafts)Object.assign(drafts,d.drafts);render()};

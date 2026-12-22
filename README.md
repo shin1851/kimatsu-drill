@@ -5,7 +5,7 @@ It is one HTML file, one script for the moving pictures, and images: no framewor
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797956857-0be8` (2026-12-23)
+- This copy matches version `1797957212-14ae` (2026-12-23)
 
 ## Files
 
@@ -51,12 +51,11 @@ Search for these strings; line numbers will drift as you edit.
 | `const PQ=` / `WP=` / `EP=` | Which images go with which question, work or essay |
 | `const QV=` | Exceptions for the pictures shown with the question (see below) |
 | `let S=` | All UI state |
-| `const inR=` | The one filter every mode uses |
 | `const STAR=` | The star that flashes on a correct 四択 answer. `glint` floats the same star over 覚えた when a flashcard is marked as known |
 | `.gold{` / `.spk{` | The gold title and its sparkles |
 | `--lift:` | The raised look of a button under the pointer or finger |
 | `const flash=` / `mcq=` / `essay=` / `works=` | One render function per tab |
-| `const render=` | Redraws the stats, chips and current tab |
+| `const render=` | Redraws the stats and current tab |
 | `document.addEventListener("click"` | All button actions, mapped by element id |
 
 ## Data formats
@@ -81,7 +80,7 @@ Each row is an array that a trailing `.map()` turns into an object.
 // f, l and a are kept as a record. The page does not show them
 ```
 
-Flags are `0`/`1`, and trailing ones can be left off. They drive the badges and filter chips:
+Flags are `0`/`1`, and trailing ones can be left off. They drive the badges on each card:
 `k` 課題 (assignment), `r` 繰り返し (repeated across lectures), `t` 技法 (technique).
 
 Pictures appear with the question, without their caption, and the caption appears with the answer. `QV` lists the
@@ -89,7 +88,7 @@ exceptions by a substring of the question (every question must keep at least one
 away or mislead; a string is a short note shown under it.
 
 Lecture numbers follow the course handouts. Two are special: `11` is the Neoclassicism assignment and
-`12` is 講義横断 (cross-lecture summaries). There is no per-lecture filter: every mode draws from the full range, and
+`12` is 講義横断 (cross-lecture summaries). There are no filters: every mode draws from the full range, and
 flashcards start in a random order. "順番に戻す" puts them back in lecture order.
 
 The 四択 tab also generates questions from `W`: "who made this?" for every work, and "where is it?" only for
