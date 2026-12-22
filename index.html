@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>美学美術史学基礎 期末ドリル</title>
-<meta name="claude:search" content="西洋美術史（北方ルネサンスからバロック、ロココ、新古典主義まで）の期末試験対策ドリル。講義で繰り返し扱われた内容と授業課題に絞った一問一答カード、四択クイズ、記述問題の答案練習と模範解答、作品一覧を、回ごと・課題テーマ・講義で繰り返し・技法で絞り込んで学習できる。主要な作品と画家・思想家の画像を答えの側に載せている。群青の帯に白いカードが載る、単語帳と問題集を合わせたような学習ページ。">
+<meta name="claude:search" content="西洋美術史（北方ルネサンスからバロック、ロココ、新古典主義まで）の期末試験対策ドリル。講義で繰り返し扱われた内容と授業課題に絞った一問一答カード、四択クイズ、記述問題の答案練習と模範解答、作品一覧を全範囲から学習でき、課題テーマ・講義で繰り返し・技法で絞り込める。主要な作品と画家・思想家の画像を問題と答えの両方に載せている。群青の帯に白いカードが載る、単語帳と問題集を合わせたような学習ページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
@@ -31,7 +31,6 @@ h1{font-size:clamp(26px,4.2vw,42px);line-height:1.1;margin:0;font-weight:700}
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgb(255 255 255/.4);background:none;color:#fff;font-family:inherit;font-size:14px;cursor:pointer}
 .chip[aria-pressed=true]{background:#fff;color:#1d3b91;border-color:#fff;font-weight:700}
 .chip.kdc[aria-pressed=true],.chip.tqc[aria-pressed=true],.chip.rpc[aria-pressed=true]{background:var(--ver);color:#fff;border-color:var(--ver)}
-.sep{flex:none;width:1px;background:rgb(255 255 255/.3);margin:4px}
 #stage{display:flow-root;background:linear-gradient(var(--ul) 0 96px,var(--bg) 96px);padding-bottom:48px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:clamp(18px,3vw,34px);margin-top:16px;box-shadow:0 12px 32px rgb(10 20 60/.14)}
 #panel>.card:first-child{margin-top:6px}
@@ -95,14 +94,13 @@ a{color:var(--lk)}
 .pic img{display:block;max-width:100%;max-height:460px;width:auto;height:auto;border-radius:6px;background:var(--soft)}
 .pic figcaption{font-size:13px;color:var(--mu);margin-top:6px;line-height:1.55}
 .cr{font-size:12px}
+.ask .pic{flex:0 1 auto;width:min(100%,calc(min(340px,40vh)*var(--r)))}
+.ask .pic img{width:100%;max-height:none}
+.ask+.opts,.ask+textarea{margin-top:18px}
+.ths{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+details[open] .ths{display:none}
 .th{display:block;width:72px;height:72px;object-fit:cover;border-radius:6px;background:var(--soft)}
-.credits{margin-top:14px}
-.credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--ink)}
-.credits ul{padding-left:1.2em;margin:6px 0 0}
-.credits li{margin:6px 0}
 .hasimg{font-size:12px;color:var(--mu)}
-footer{padding-top:26px;padding-bottom:40px;color:var(--mu);font-size:13px}
-footer p{max-width:70ch;margin:0}
 pre,.scroll{overflow-x:auto}
 .sbar{margin-top:14px;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
 .sbar .row{display:flex;justify-content:space-between;gap:12px}
@@ -144,12 +142,11 @@ pre,.scroll{overflow-x:auto}
    <button role="tab" data-mode="essay">記述・課題</button>
    <button role="tab" data-mode="works">作品一覧</button>
   </div>
-  <div class="chips" id="chips" aria-label="出題範囲"></div>
+  <div class="chips" id="chips" role="group" aria-label="絞り込み"></div>
  </div>
 </header>
 <p id="live" class="sr" aria-live="polite"></p>
 <main id="stage" class="band"><div class="wrap" id="panel"><div class="card"><p class="q">読み込み中…</p></div></div></main>
-<footer class="band"><div class="wrap"><p>出典：秋学期の配布資料と講義ノート（第2・3・5〜10回）、および授業で出された課題（アナモルフォーズ、ヴァザーリ、クアドラトゥーラ、ラス・メニーナス、ルーベンス《十字架降下》、ヴァニタス、デコールム、ロココ、雅宴画、ヴィンケルマン）。第1回（ヴェネツィア派）と第4回（イタリア・バロック）は、課題のクアドラトゥーラと、講義で何度も参照されたカラヴァッジョだけを残しています。「繰り返し」の印は、複数の回の講義で繰り返し登場したテーマです。「〔補足〕」と記した内容と新古典主義（ヴィンケルマン）は、配布資料にない一般的な美術史の知識で補っています。学習の記録と答案はこのブラウザにだけ保存されます。</p><details class="credits"><summary>画像の出典とライセンス</summary><p>画像は Wikimedia Commons から取得してページ用に縮小したものと、利用者が添付した2点（ブロンズィーノ、ルーベンス《十字架昇架》）です。写真の撮影者とライセンスは各項目のとおりです。</p><ul id="credits"></ul></details></div></footer>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -511,16 +508,24 @@ const WP={"自画像": "durerself", "メランコリアI（エングレーヴィ
 const EP={"anam": ["ambassadors"], "vasari": ["p_vasari"], "quad": ["pozzo", "cortona"], "menin": ["meninas"], "rubens": ["descent", "raising"], "vanit": ["vanitas"], "decor": ["deathvirgin", "arcadia"], "rococo": ["swing"], "fete": ["cythera", "p_watteau"], "winck": ["p_winck", "laocoon"]};
 const pics=q=>[...new Set(PQ.filter(([s])=>q.includes(s)).flatMap(([,k])=>k))];
 F.forEach(x=>x.pk=pics(x.q));M.forEach(x=>x.pk=pics(x.q));W.forEach(w=>w.wk=WP[w.ti]||"");E.forEach(x=>x.pk=EP[x.id]||[]);
-const fig=k=>{const p=P[k];return `<figure class="pic"><img src="img/${k}.jpg" alt="${esc(p.c)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"><figcaption>${esc(p.c)}${p.a?`<br><span class="cr">写真：${esc(p.a)}／${esc(p.l)}</span>`:""}</figcaption></figure>`};
+const cred=p=>p.a?`<span class="cr">写真：<a href="${p.f}" target="_blank" rel="noopener">${esc(p.a)}</a>／<a href="${LIC[p.l]}" target="_blank" rel="noopener">${esc(p.l)}</a></span>`:"";
+const fig=k=>{const p=P[k];return `<figure class="pic"><img src="img/${k}.jpg" alt="${esc(p.c)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"><figcaption>${esc(p.c)}${p.a?"<br>"+cred(p):""}</figcaption></figure>`};
 const figs=ks=>ks&&ks.length?`<div class="pics">${ks.map(fig).join("")}</div>`:"";
+/* 問題の側に出す画像： [問題文の一部, {画像: 0=答えまで出さない / "文"=問題の側に添える一言}]。書いていない画像は説明文なしで出る */
+const QV=[["《十字架降架》の所在",{raising:0}],["ルーベンス《十字架降下》",{raising:0}],["1610-11年の三連祭壇画",{raising:0}],["デコールムに反する",{deathvirgin:0}],["の考え方が表れた作品",{ambassadors:0,arcadia:0}],["修復で判明した",{letter:0}],["国立西洋美術館所蔵",{vanitas:"参考図（西洋美術館のものとは別の作品）"}],["スペインの宗教彫刻の素材",{teresa:"比較：ベルニーニの大理石彫刻"}]];
+const rule=x=>Object.assign({},...QV.filter(([t])=>x.q.includes(t)).map(v=>v[1]));
+const askKeys=x=>{const r=rule(x);return x.pk.filter(k=>r[k]!==0)};
+const rest=x=>{const a=askKeys(x);return x.pk.filter(k=>!a.includes(k))};
+const ask=(x,full)=>{const r=rule(x),ks=askKeys(x);return ks.length?`<div class="pics ask">${ks.map(k=>{const p=P[k],c=[esc(full?p.c:r[k]||""),cred(p)].filter(Boolean).join("<br>");return `<figure class="pic" style="--r:${(p.w/p.h).toFixed(4)}"><img src="img/${k}.jpg" alt="${full?esc(p.c):"問題の画像"}" width="${p.w}" height="${p.h}" decoding="async">${c?`<figcaption>${c}</figcaption>`:""}</figure>`}).join("")}</div>`:""};
+const thumbs=x=>{const ks=askKeys(x);return ks.length?`<span class="ths">${ks.map(k=>`<img class="th" src="img/${k}.jpg" alt=""${P[k].a?` title="写真：${esc(P[k].a)}／${esc(P[k].l)}"`:""} width="72" height="72" loading="lazy" decoding="async">`).join("")}</span>`:""};
 const LIC={"CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/deed.ja","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/deed.ja","CC0":"https://creativecommons.org/publicdomain/zero/1.0/deed.ja"};
 
-const HAS=new Set([0,...[...F,...M,...W,...E].map(x=>x.l)]);
 const ARS=[...new Set(W.map(w=>w.ar))],PLS=[...new Set(W.map(w=>w.p).filter(Boolean))];
-let S={mode:"flash",lec:0,kd:false,tq:false,rp:false,weak:false,order:null,view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{}};
+let S={mode:"flash",kd:false,tq:false,rp:false,weak:false,order:shuf(F.map(x=>x.id)),view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{}};
 let marks=ld("bk-marks",{}),mst=ld("bk-mst",{c:0,n:0}),drafts=ld("bk-drafts",{});
 let armed=false;
-const inR=x=>(S.lec===0||x.l===S.lec)&&(!S.kd||x.k)&&(!S.tq||x.t)&&(!S.rp||x.r);
+const filt=()=>S.kd||S.tq||S.rp;
+const inR=x=>(!S.kd||x.k)&&(!S.tq||x.t)&&(!S.rp||x.r);
 
 const stats=()=>{
   const kn=F.filter(x=>marks[x.id]===1).length;
@@ -529,7 +534,7 @@ const stats=()=>{
   $("#stats").innerHTML=[[kn+" / "+F.length,"覚えたカード"],[rate,"四択の正答率（累計"+mst.n+"問）"],[wr+" / "+E.length,"書いた記述"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 };
 const chips=()=>{
-  $("#chips").innerHTML=LEC.map((n,i)=>HAS.has(i)?`<button class="chip" data-lec="${i}" aria-pressed="${S.lec===i}">${i===0?n:i>=11?n:i+" "+n}</button>`:"").join("")+`<span class="sep"></span><button class="chip kdc" id="kd" aria-pressed="${S.kd}">課題テーマ</button><button class="chip rpc" id="rp" aria-pressed="${S.rp}">講義で繰り返し</button><button class="chip tqc" id="tq" aria-pressed="${S.tq}">技法</button>`;
+  $("#chips").innerHTML=`<button class="chip kdc" id="kd" aria-pressed="${S.kd}">課題テーマ</button><button class="chip rpc" id="rp" aria-pressed="${S.rp}">講義で繰り返し</button><button class="chip tqc" id="tq" aria-pressed="${S.tq}">技法</button>`;
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.mode===S.mode));
 };
 const st=x=>marks[x.id]===1?'<span class="st ok">覚えた</span>':marks[x.id]===2?'<span class="st ng">要復習</span>':"";
@@ -543,8 +548,8 @@ const flist=()=>{
 };
 const flash=()=>{
   const all=F.filter(inR),kn=all.filter(x=>marks[x.id]===1).length,a=flist();
-  const tools=`<div class="tools"><label class="sw"><input type="checkbox" id="weak"${S.weak?" checked":""}> 覚えたカードを隠す</label><button class="btn sm" id="shuf">${S.order?"順番に戻す":"シャッフル"}</button><button class="btn sm" id="view">${S.view==="card"?"一覧で見る":"カードで見る"}</button><button class="btn sm" id="reset">この範囲の記録を消す</button></div>`;
-  const prog=`<div class="prog"><div class="bar"><i style="width:${all.length?kn/all.length*100:0}%"></i></div><span>この範囲で覚えた ${kn} / ${all.length}</span></div>`;
+  const tools=`<div class="tools"><label class="sw"><input type="checkbox" id="weak"${S.weak?" checked":""}> 覚えたカードを隠す</label><button class="btn sm" id="shuf">${S.order?"順番に戻す":"シャッフル"}</button><button class="btn sm" id="view">${S.view==="card"?"一覧で見る":"カードで見る"}</button><button class="btn sm" id="reset">${filt()?"絞り込み中のカードの記録を消す":"すべてのカードの記録を消す"}</button></div>`;
+  const prog=`<div class="prog"><div class="bar"><i style="width:${all.length?kn/all.length*100:0}%"></i></div><span>覚えた ${kn} / ${all.length}</span></div>`;
   const rated=Object.values(S.sess);
   if(S.view==="card"&&rated.length&&a.every(x=>S.sess[x.id])){
     const ok=rated.filter(v=>v===1).length,ng=rated.length-ok;
@@ -553,18 +558,18 @@ const flash=()=>{
     <div class="acts"><button class="btn pri" id="redoweak"${ng?"":" disabled"}>「もう一度」の ${ng} 枚を復習</button><button class="btn" id="restart">最初からやり直す</button></div>${prog}</div>`+tools;
     return;
   }
-  if(!a.length){$("#panel").innerHTML=`<div class="card"><p class="q">この条件のカードはありません</p><p class="lead">範囲を変えるか、「覚えたカードを隠す」を外してください。</p>${prog}</div>`+tools;return}
+  if(!a.length){$("#panel").innerHTML=`<div class="card"><p class="q">この条件のカードはありません</p><p class="lead">上の絞り込みか、「覚えたカードを隠す」を外してください。</p>${prog}</div>`+tools;return}
   if(S.view==="list"){
-    $("#panel").innerHTML=`<div class="card"><p class="lead">${a.length}問。問題を押すと答えが開きます。</p>${prog}<ol class="list">${a.map(x=>`<li><details><summary><span class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${st(x)}</span>${esc(x.q)}</summary><p>${esc(x.a)}</p>${figs(x.pk)}</details></li>`).join("")}</ol></div>`+tools;
+    $("#panel").innerHTML=`<div class="card"><p class="lead">${a.length}問。問題を押すと答えが開きます。</p>${prog}<ol class="list">${a.map(x=>`<li><details><summary><span class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${st(x)}</span>${esc(x.q)}${thumbs(x)}</summary><p>${esc(x.a)}</p>${figs(x.pk)}</details></li>`).join("")}</ol></div>`+tools;
     return;
   }
   if(S.fi>=a.length)S.fi=0;
   const x=a[S.fi],done=a.filter(v=>S.sess[v.id]).length,pct=Math.round(done/a.length*100),dis=S.show?"":" disabled";
-  $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${st(x)}${x.pk.length&&!S.show?'<span class="hasimg">画像あり</span>':""}<span class="pos">${done} / ${a.length} 枚を評価済み</span></div>
+  $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${st(x)}${rest(x).length&&!S.show?'<span class="hasimg">答えに画像あり</span>':""}<span class="pos">${done} / ${a.length} 枚を評価済み</span></div>
   <div class="sbar"><div class="row"><span>カード ${S.fi+1} / ${a.length}</span><span>${pct}%</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="このセッションの進み具合"><i style="width:${pct}%"></i></div></div>
   <div class="face${S.anim?" flip":""}" role="group" aria-label="カード ${S.fi+1} / ${a.length}">
   <p class="q">${esc(x.q)}</p>
-  ${S.show?`<div class="ans"><span class="lb">答え</span><p>${esc(x.a)}</p>${figs(x.pk)}</div>`:""}</div>
+  ${S.show?`<div class="ans"><span class="lb">答え</span><p>${esc(x.a)}</p>${figs(x.pk)}</div>`:ask(x)}</div>
   <div class="acts"><button class="btn ic" id="prev" aria-label="前のカード">←</button><button class="btn ic" id="next" aria-label="次のカード">→</button>${S.show?'<button class="btn" id="hide">問題に戻る</button>':'<button class="btn pri" id="reveal">答えを見る</button>'}<span class="sp"></span><span class="mu">スペース＝めくる　← → 移動　1・2 評価</span></div>
   <div class="rate"><button class="rt ok" id="known"${dis}><b>1　覚えた</b><span>覚えた印をつけて次へ</span></button><button class="rt ng" id="again"${dis}><b>2　もう一度</b><span>要復習の印をつけて次へ</span></button></div>
   ${S.show?"":'<p class="hint ctr">答えを見ると評価ボタンが押せます。</p>'}
@@ -591,7 +596,7 @@ const mcq=()=>{
   const m=S.mq;
   if(!m){
     const n=pool().length;
-    $("#panel").innerHTML=`<div class="card"><p class="q">四択で腕試し</p><p class="lead">いまの範囲から ${n} 問を出題できます。回・課題テーマ・講義で繰り返し・技法の絞り込みは上のボタンで。</p>
+    $("#panel").innerHTML=`<div class="card"><p class="q">四択で腕試し</p><p class="lead">${filt()?"絞り込んだ中":"全範囲"}から ${n} 問を出題できます。課題テーマ・講義で繰り返し・技法の絞り込みは上のボタンで。</p>
     <div class="form"><label>問題数<select id="mn"><option value="10">10問</option><option value="20">20問</option><option value="all">全部</option></select></label>
     <label>出題タイプ<select id="mt"><option value="all">すべて</option><option value="terms">用語・概念・技法</option><option value="works">作品の作者・所在</option></select></label></div>
     <div class="acts"><button class="btn pri" id="go"${n?"":" disabled"}>出題する</button></div></div>`;
@@ -609,17 +614,17 @@ const mcq=()=>{
   const x=m.qs[m.i],a=m.p[m.i],done=a!==undefined,right=done&&x.o[a]===x.c[0];
   $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}<span class="pos">${m.i+1} / ${N}</span></div>
   <p class="q">${esc(x.q)}</p>
-  <div class="opts">${x.o.map((o,i)=>{let c="opt";if(done){if(o===x.c[0])c+=" ok";else if(i===a)c+=" ng"}return `<button class="${c}" data-i="${i}"${done?" disabled":""}><span class="n">${i+1}</span><span>${esc(o)}</span></button>`}).join("")}</div>
-  ${done?`<div class="ans"><span class="lb ${right?"okc":"ngc"}">${right?"正解":"不正解　正解は「"+esc(x.c[0])+"」"}</span>${x.e?`<p>${esc(x.e)}</p>`:""}${figs(x.pk)}${x.im&&!x.pk.length?`<p><a href="${img(x.im)}" target="_blank" rel="noopener">作品の画像を検索する</a></p>`:""}</div><div class="acts"><button class="btn pri" id="mnext">${m.i+1<N?"次の問題":"結果を見る"}</button><button class="btn" id="quit">やめる</button></div>`:'<p class="hint">キー操作：1〜4 で解答、Enter で次へ</p>'}</div>`;
+  ${ask(x,done)}<div class="opts">${x.o.map((o,i)=>{let c="opt";if(done){if(o===x.c[0])c+=" ok";else if(i===a)c+=" ng"}return `<button class="${c}" data-i="${i}"${done?" disabled":""}><span class="n">${i+1}</span><span>${esc(o)}</span></button>`}).join("")}</div>
+  ${done?`<div class="ans"><span class="lb ${right?"okc":"ngc"}">${right?"正解":"不正解　正解は「"+esc(x.c[0])+"」"}</span>${x.e?`<p>${esc(x.e)}</p>`:""}${figs(rest(x))}${x.im&&!x.pk.length?`<p><a href="${img(x.im)}" target="_blank" rel="noopener">作品の画像を検索する</a></p>`:""}</div><div class="acts"><button class="btn pri" id="mnext">${m.i+1<N?"次の問題":"結果を見る"}</button><button class="btn" id="quit">やめる</button></div>`:'<p class="hint">キー操作：1〜4 で解答、Enter で次へ</p>'}</div>`;
 };
 const answer=i=>{const m=S.mq,x=m.qs[m.i];if(!x||m.p[m.i]!==undefined||i>=x.o.length)return;m.p[m.i]=i;mst.n++;if(x.o[i]===x.c[0])mst.c++;sv("bk-mst",mst);render()};
 
 const esHTML=x=>`<article class="card es" id="es-${x.id}"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}<span class="pos">目安 ${x.n}字</span></div>
-<h2>${esc(x.tt)}</h2><p class="lead">${esc(x.q)}</p>
+<h2>${esc(x.tt)}</h2><p class="lead">${esc(x.q)}</p>${ask(x,S.open[x.id])}
 <textarea id="d-${x.id}" data-id="${x.id}" rows="7" placeholder="ここに答案を書く" aria-label="${esc(x.tt)}の答案"></textarea>
 <div class="cnt" id="c-${x.id}"></div><div class="kws" id="k-${x.id}"></div>
 <div class="acts"><button class="btn${S.open[x.id]?"":" pri"}" data-open="${x.id}">${S.open[x.id]?"模範解答を閉じる":"模範解答を見る"}</button></div>
-${S.open[x.id]?`<div class="ans"><span class="lb">模範解答（${len(x.a)}字）</span><p>${esc(x.a)}</p>${figs(x.pk)}</div>`:""}</article>`;
+${S.open[x.id]?`<div class="ans"><span class="lb">模範解答（${len(x.a)}字）</span><p>${esc(x.a)}</p>${figs(rest(x))}</div>`:""}</article>`;
 const upd=x=>{
   const v=drafts[x.id]||"",hit=x.kw.filter(k=>v.includes(k)).length;
   $("#c-"+x.id).textContent=`${len(v)}字／目安${x.n}字　キーワード ${hit} / ${x.kw.length}`;
@@ -628,14 +633,14 @@ const upd=x=>{
 const fill=x=>{$("#d-"+x.id).value=drafts[x.id]||"";upd(x)};
 const essay=()=>{
   const a=E.filter(inR);
-  $("#panel").innerHTML=`<div class="card"><p class="q">記述・課題の答案練習</p><p class="lead">答案を書くと、字数と採点の目安になるキーワードの網羅を自動でチェックします。書いた答案はこのブラウザに保存されます。</p></div>`+(a.length?a.map(esHTML).join(""):'<div class="card"><p class="lead">この範囲の記述問題はありません。範囲を変えてください。</p></div>');
+  $("#panel").innerHTML=`<div class="card"><p class="q">記述・課題の答案練習</p><p class="lead">答案を書くと、字数と採点の目安になるキーワードの網羅を自動でチェックします。書いた答案はこのブラウザに保存されます。</p></div>`+(a.length?a.map(esHTML).join(""):'<div class="card"><p class="lead">この条件の記述問題はありません。上の絞り込みを外してください。</p></div>');
   a.forEach(fill);
 };
 
 const wbody=()=>{
   const q=S.wq.trim(),a=W.filter(inR).filter(w=>!q||[w.ti,w.ar,w.y,w.p].join(" ").includes(q));
   $("#wn").textContent=a.length?a.length+"件（画像付き "+a.filter(w=>w.wk).length+"件）。作品名を押すと画像検索が別に開きます。":"該当する作品はありません。";
-  $("#wb").innerHTML=a.map(w=>`<tr><td>${w.l===11?"課題":w.l}</td><td>${w.wk?`<img class="th" src="img/${w.wk}.jpg" alt="${esc(w.ti)}" width="72" height="72" loading="lazy" decoding="async">`:""}</td><td>${esc(w.ar)}</td><td><a href="${img(w.ar+" "+w.ti)}" target="_blank" rel="noopener">《${esc(w.ti)}》</a></td><td>${esc(w.y)}</td><td>${esc(w.p||"—")}</td></tr>`).join("");
+  $("#wb").innerHTML=a.map(w=>`<tr><td>${w.l===11?"課題":w.l}</td><td>${w.wk?`<img class="th" src="img/${w.wk}.jpg" alt="${esc(w.ti)}"${P[w.wk].a?` title="写真：${esc(P[w.wk].a)}／${esc(P[w.wk].l)}"`:""} width="72" height="72" loading="lazy" decoding="async">`:""}</td><td>${esc(w.ar)}</td><td><a href="${img(w.ar+" "+w.ti)}" target="_blank" rel="noopener">《${esc(w.ti)}》</a></td><td>${esc(w.y)}</td><td>${esc(w.p||"—")}</td></tr>`).join("");
 };
 const works=()=>{
   $("#panel").innerHTML=`<div class="card"><div class="form"><label class="grow">作品名・作家・所在・年で検索<input id="wq" type="search" placeholder="例：ルーヴル、ベラスケス、1656"></label></div><p class="hint" id="wn"></p>
@@ -663,7 +668,6 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;
   const m=S.mq;
   if(b.dataset.mode){S.mode=b.dataset.mode;render();return}
-  if(b.dataset.lec!==undefined){S.lec=+b.dataset.lec;newSess();render();return}
   if(b.dataset.open){const x=E.find(v=>v.id===b.dataset.open);S.open[x.id]=!S.open[x.id];$("#es-"+x.id).outerHTML=esHTML(x);fill(x);return}
   if(b.dataset.i!==undefined&&m){answer(+b.dataset.i);return}
   const A={
@@ -724,7 +728,6 @@ addEventListener("claude:export",e=>{
   else e.detail.setRows(s,M.filter(inR).map(x=>({回:tag(x.l),問題:x.q,正解:x.c[0],解説:x.e})));
 });
 
-$("#credits").innerHTML=Object.values(P).map(p=>`<li>${esc(p.c)}　${p.f?`<a href="${p.f}" target="_blank" rel="noopener">Commons のファイル</a>`:"利用者が添付した画像"}　${p.a?`写真：${esc(p.a)}、`:""}${LIC[p.l]?`<a href="${LIC[p.l]}" target="_blank" rel="noopener">${esc(p.l)}</a>`:esc(p.l)}</li>`).join("");
 const start=d=>{if(d&&d.S)Object.assign(S,d.S);if(d&&d.drafts)Object.assign(drafts,d.drafts);render()};
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});

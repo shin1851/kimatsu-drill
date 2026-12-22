@@ -5,7 +5,7 @@ It is one self-contained HTML file plus images: no framework, no build step, no 
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797944225-8a5f` (2026-12-22)
+- This copy matches version `1797952682-fc9d` (2026-12-23)
 
 ## Files
 
@@ -32,13 +32,14 @@ Search for these strings; line numbers will drift as you edit.
 | Search for | Contents |
 |---|---|
 | `:root{color-scheme` | Colour tokens, light and dark through `light-dark()` |
-| `const LEC=` | Lecture names; the array index is the lecture number |
+| `const LEC=` | Lecture names, used for the label on each card; the array index is the lecture number |
 | `const F=[` | 143 flashcards (一問一答) |
 | `const W=[` | 81 artworks (作品一覧) |
 | `const M=[` | 59 multiple-choice questions (四択) |
 | `const E=[` | 10 essay questions (記述・課題) |
 | `const P=` | Image metadata. This and the next three are each one long line of JSON |
 | `const PQ=` / `WP=` / `EP=` | Which images go with which question, work or essay |
+| `const QV=` | Exceptions for the pictures shown with the question (see below) |
 | `let S=` | All UI state |
 | `const inR=` | The one filter every mode uses |
 | `const flash=` / `mcq=` / `essay=` / `works=` | One render function per tab |
@@ -63,14 +64,19 @@ Each row is an array that a trailing `.map()` turns into an object.
 {id, l, k, t, r, n, tt, q, a, kw}
 
 // P: image, keyed by filename without .jpg
-{c: caption, w: width, h: height, f: CommonsURL, l: licence, a: photographer, u: 1 if user-supplied}
+{c: caption, w: width, h: height, f: CommonsURL, l: licence, a: photographer (adds the photo credit; needs f and a CC licence in LIC), u: 1 if user-supplied}
 ```
 
 Flags are `0`/`1`, and trailing ones can be left off. They drive the badges and filter chips:
 `k` 課題 (assignment), `r` 繰り返し (repeated across lectures), `t` 技法 (technique).
 
+Pictures appear with the question, without their caption, and the caption appears with the answer. `QV` lists the
+exceptions by a substring of the question: `0` holds a picture back until the answer, because it would give the answer
+away or mislead; a string is a short note shown under it.
+
 Lecture numbers follow the course handouts. Two are special: `11` is the Neoclassicism assignment and
-`12` is 講義横断 (cross-lecture summaries). A lecture with no items gets no chip, which is why 1 is hidden.
+`12` is 講義横断 (cross-lecture summaries). There is no per-lecture filter: every mode draws from the full range, and
+flashcards start in a random order. "順番に戻す" puts them back in lecture order.
 
 The 四択 tab also generates questions from `W`: "who made this?" for every work, and "where is it?" only for
 works flagged `k` or `r`. With the 59 written questions, that makes 177 in total.
@@ -79,6 +85,7 @@ works flagged `k` or `r`. With the 59 written questions, that makes 177 in total
 
 - **Editing a question's text resets its progress.** A card's id is `hash(question)`.
 - **Editing a question's text can drop its image.** `PQ` matches substrings of the question, in both `F` and `M`.
+- **A new picture can give its question away.** It shows before the answer unless you add it to `QV`.
 - **`WP` matches the exact work title.** Two works with the same title would share an image.
 - **Every key used in `PQ`, `WP` or `EP` needs an entry in `P` and a file in `img/`.** A missing `P` entry
   throws when that card renders.
@@ -100,7 +107,7 @@ works flagged `k` or `r`. With the 59 written questions, that makes 177 in total
 
 1. Add a row to `F`, for example `[7,0,"質問？","答え。",0,1],`.
 2. For an image, put a JPEG in `img/`, add its entry to `P`, then add `["substring of the question", ["key"]]` to `PQ`.
-3. Reload. Counts, chips, badges and image credits update themselves.
+3. Reload. Counts and badges update themselves.
 
 To shrink an image the way the existing ones were made:
 
@@ -117,7 +124,7 @@ that version as `base_version`, and `index.html` plus any new images. Files you 
 
 - Answers marked 〔補足〕, and the Winckelmann material, come from general art history rather than the handouts.
 - Most images are public domain. Some photographs are CC BY-SA, which requires credit to the photographer and
-  the same licence on adaptations. Keep the credits list in the footer if you reuse them.
+  the same licence on adaptations. The credit under each of those photos is the only one on the page, so keep it.
 - `lucrezia.jpg` and `raising.jpg` were supplied by the user, so they have no Commons link.
 
 ## Images not used by the current page
