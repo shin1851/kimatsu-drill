@@ -1,0 +1,128 @@
+# 美学美術史学基礎 期末ドリル — reference copy
+
+An exam-prep study page for a Japanese art-history course (Northern Renaissance to Neoclassicism).
+It is one self-contained HTML file plus images: no framework, no build step, no dependencies.
+
+- Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
+- Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
+- This copy matches version `1797944225-8a5f` (2026-12-22)
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole app: CSS, question data and logic |
+| `img/*.jpg` | 60 images, max 800px. The page uses 46; the 14 unused ones are listed at the end |
+| `画像候補リスト.md` | Source link, licence and photographer for the 58 Wikimedia Commons images |
+
+## Run it
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Fonts come from Google Fonts. Offline, the page falls back to system Japanese fonts.
+
+## Where things are in `index.html`
+
+Search for these strings; line numbers will drift as you edit.
+
+| Search for | Contents |
+|---|---|
+| `:root{color-scheme` | Colour tokens, light and dark through `light-dark()` |
+| `const LEC=` | Lecture names; the array index is the lecture number |
+| `const F=[` | 143 flashcards (一問一答) |
+| `const W=[` | 81 artworks (作品一覧) |
+| `const M=[` | 59 multiple-choice questions (四択) |
+| `const E=[` | 10 essay questions (記述・課題) |
+| `const P=` | Image metadata. This and the next three are each one long line of JSON |
+| `const PQ=` / `WP=` / `EP=` | Which images go with which question, work or essay |
+| `let S=` | All UI state |
+| `const inR=` | The one filter every mode uses |
+| `const flash=` / `mcq=` / `essay=` / `works=` | One render function per tab |
+| `const render=` | Redraws the stats, chips and current tab |
+| `document.addEventListener("click"` | All button actions, mapped by element id |
+
+## Data formats
+
+Each row is an array that a trailing `.map()` turns into an object.
+
+```js
+// F: flashcard
+[lecture, isAssignment, question, answer, isTechnique, isRepeated]
+
+// W: artwork
+[lecture, isAssignment, title, artist, year, location, isRepeated]
+
+// M: multiple choice. The correct option is always first; options are shuffled when shown
+[lecture, isAssignment, question, [correct, wrong, wrong, wrong], explanation, isTechnique, isRepeated]
+
+// E: essay. n = target length in characters, kw = keywords checked against the draft
+{id, l, k, t, r, n, tt, q, a, kw}
+
+// P: image, keyed by filename without .jpg
+{c: caption, w: width, h: height, f: CommonsURL, l: licence, a: photographer, u: 1 if user-supplied}
+```
+
+Flags are `0`/`1`, and trailing ones can be left off. They drive the badges and filter chips:
+`k` 課題 (assignment), `r` 繰り返し (repeated across lectures), `t` 技法 (technique).
+
+Lecture numbers follow the course handouts. Two are special: `11` is the Neoclassicism assignment and
+`12` is 講義横断 (cross-lecture summaries). A lecture with no items gets no chip, which is why 1 is hidden.
+
+The 四択 tab also generates questions from `W`: "who made this?" for every work, and "where is it?" only for
+works flagged `k` or `r`. With the 59 written questions, that makes 177 in total.
+
+## Things that break quietly
+
+- **Editing a question's text resets its progress.** A card's id is `hash(question)`.
+- **Editing a question's text can drop its image.** `PQ` matches substrings of the question, in both `F` and `M`.
+- **`WP` matches the exact work title.** Two works with the same title would share an image.
+- **Every key used in `PQ`, `WP` or `EP` needs an entry in `P` and a file in `img/`.** A missing `P` entry
+  throws when that card renders.
+- **Edit `P`, `PQ`, `WP` and `EP` with a script.** Parse the JSON, change it and write it back.
+
+## Saved data
+
+`localStorage`, per browser and per origin, so progress on claude.ai does not carry over to a local copy.
+
+| Key | Contents |
+|---|---|
+| `bk-marks` | Card id → `1` 覚えた, `2` 要復習 |
+| `bk-mst` | Multiple-choice totals: `{c: correct, n: answered}` |
+| `bk-drafts` | Essay id → draft text |
+
+`window.claude.hot` and the `claude:export` listener only do something inside claude.ai. Elsewhere they are inert.
+
+## Adding a flashcard
+
+1. Add a row to `F`, for example `[7,0,"質問？","答え。",0,1],`.
+2. For an image, put a JPEG in `img/`, add its entry to `P`, then add `["substring of the question", ["key"]]` to `PQ`.
+3. Reload. Counts, chips, badges and image credits update themselves.
+
+To shrink an image the way the existing ones were made:
+
+```bash
+sips -s format jpeg -s formatOptions 66 -Z 800 input.png --out img/key.jpg
+```
+
+## Updating the live artifact
+
+With the claude-artifacts connector: call `list_files` for the current version, then `publish_files` with the slug,
+that version as `base_version`, and `index.html` plus any new images. Files you don't name are kept.
+
+## Content and image rights
+
+- Answers marked 〔補足〕, and the Winckelmann material, come from general art history rather than the handouts.
+- Most images are public domain. Some photographs are CC BY-SA, which requires credit to the photographer and
+  the same licence on adaptations. Keep the credits list in the footer if you reuse them.
+- `lucrezia.jpg` and `raising.jpg` were supplied by the user, so they have no Commons link.
+
+## Images not used by the current page
+
+Left from an earlier version that covered lectures 1 and 4 in full. Safe to delete:
+
+`assunta` `colonnade` `daphne` `davidb` `grace` `hare` `levi` `p_bernini` `p_titian` `rotonda` `tempest`
+`tintolast` `transparente` `urbino`
