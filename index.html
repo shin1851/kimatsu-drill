@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>美学美術史学基礎 期末ドリル</title>
+<link rel="icon" type="image/png" sizes="96x96" href="icon.png">
+<link rel="apple-touch-icon" href="icon-touch.png">
 <meta name="claude:search" content="西洋美術史（北方ルネサンスからバロック、ロココ、新古典主義まで）の期末試験対策ドリル。講義で繰り返し扱われた内容と授業課題に絞った一問一答カード、四択クイズ、記述問題の答案練習と模範解答、作品一覧を全範囲から学習できる。主要な作品と画家・思想家の画像を問題と答えの両方に載せている。群青の帯に白いカードが載る、単語帳と問題集を合わせたような学習ページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -771,6 +773,18 @@ const start=d=>{if(d&&d.S)Object.assign(S,d.S);if(d&&d.drafts)Object.assign(draf
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
 if(hot&&hot.snapshot)hot.snapshot(()=>({S,drafts}));
+}
+</script>
+<script>
+// ブラウザのタブに出る「美」のアイコンを、約3秒ごとにキラリと光らせる。icon-shine.png は 64px のコマを横に並べたもの
+{
+const l=document.querySelector("link[rel=icon]"),im=new Image,rest=l.href,calm=matchMedia("(prefers-reduced-motion:reduce)");
+im.onload=()=>{
+  const c=document.createElement("canvas"),x=c.getContext("2d"),f=[];c.width=c.height=64;
+  try{for(let i=0;i<im.width/64;i++){x.clearRect(0,0,64,64);x.drawImage(im,-64*i,0);f.push(c.toDataURL())}}catch(e){return}
+  const step=i=>{const on=i<f.length&&!document.hidden&&!calm.matches;if(on||i)l.href=on?f[i]:rest;setTimeout(step,on?75:2400,on?i+1:0)};
+  step(0)};
+if(self===top)im.src="icon-shine.png";
 }
 </script>
 <script src="motion.js"></script>

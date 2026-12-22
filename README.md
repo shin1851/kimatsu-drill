@@ -5,7 +5,7 @@ It is one HTML file, one script for the moving pictures, and images: no framewor
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797957507-681d` (2026-12-23)
+- This copy matches version `1797958095-16c6` (2026-12-23)
 
 ## Files
 
@@ -13,6 +13,7 @@ It is one HTML file, one script for the moving pictures, and images: no framewor
 |---|---|
 | `index.html` | The whole app: CSS, question data and logic |
 | `motion.js` | Makes the people in 99 of the pictures move. Engine and per-picture motion scripts, see below |
+| `icon.png`, `icon-shine.png`, `icon-touch.png` | The 「美」 icon: the browser tab, the 12 frames of its gleam (64px each, side by side), and the phone home screen |
 | `img/*.jpg` | 128 images, max 800px. The page uses 116; the 12 unused ones are listed at the end |
 | `画像候補リスト.md` | Source link, licence and photographer for the Wikimedia Commons images. The only record of photo credits, so keep it |
 
