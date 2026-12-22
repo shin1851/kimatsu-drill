@@ -5,15 +5,15 @@ It is one self-contained HTML file plus images: no framework, no build step, no 
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797952682-fc9d` (2026-12-23)
+- This copy matches version `1797954691-4012` (2026-12-23)
 
 ## Files
 
 | Path | What it is |
 |---|---|
 | `index.html` | The whole app: CSS, question data and logic |
-| `img/*.jpg` | 60 images, max 800px. The page uses 46; the 14 unused ones are listed at the end |
-| `画像候補リスト.md` | Source link, licence and photographer for the 58 Wikimedia Commons images |
+| `img/*.jpg` | 128 images, max 800px. The page uses 116; the 12 unused ones are listed at the end |
+| `画像候補リスト.md` | Source link, licence and photographer for the Wikimedia Commons images. The only record of photo credits, so keep it |
 
 ## Run it
 
@@ -42,6 +42,9 @@ Search for these strings; line numbers will drift as you edit.
 | `const QV=` | Exceptions for the pictures shown with the question (see below) |
 | `let S=` | All UI state |
 | `const inR=` | The one filter every mode uses |
+| `const STAR=` | The star that flashes on a correct 四択 answer |
+| `.gold{` / `.spk{` | The gold title and its sparkles |
+| `--lift:` | The raised look of a button under the pointer or finger |
 | `const flash=` / `mcq=` / `essay=` / `works=` | One render function per tab |
 | `const render=` | Redraws the stats, chips and current tab |
 | `document.addEventListener("click"` | All button actions, mapped by element id |
@@ -64,14 +67,15 @@ Each row is an array that a trailing `.map()` turns into an object.
 {id, l, k, t, r, n, tt, q, a, kw}
 
 // P: image, keyed by filename without .jpg
-{c: caption, w: width, h: height, f: CommonsURL, l: licence, a: photographer (adds the photo credit; needs f and a CC licence in LIC), u: 1 if user-supplied}
+{c: caption, w: width, h: height, f: CommonsURL, l: licence, a: photographer, u: 1 if user-supplied}
+// f, l and a are kept as a record. The page does not show them
 ```
 
 Flags are `0`/`1`, and trailing ones can be left off. They drive the badges and filter chips:
 `k` 課題 (assignment), `r` 繰り返し (repeated across lectures), `t` 技法 (technique).
 
 Pictures appear with the question, without their caption, and the caption appears with the answer. `QV` lists the
-exceptions by a substring of the question: `0` holds a picture back until the answer, because it would give the answer
+exceptions by a substring of the question (every question must keep at least one picture that is not held back): `0` holds a picture back until the answer, because it would give the answer
 away or mislead; a string is a short note shown under it.
 
 Lecture numbers follow the course handouts. Two are special: `11` is the Neoclassicism assignment and
@@ -98,7 +102,7 @@ works flagged `k` or `r`. With the 59 written questions, that makes 177 in total
 | Key | Contents |
 |---|---|
 | `bk-marks` | Card id → `1` 覚えた, `2` 要復習 |
-| `bk-mst` | Multiple-choice totals: `{c: correct, n: answered}` |
+| `bk-mst` | Multiple-choice totals: `{c: correct, n: answered}`. "正答率をリセット" on the 四択 tab clears only this |
 | `bk-drafts` | Essay id → draft text |
 
 `window.claude.hot` and the `claude:export` listener only do something inside claude.ai. Elsewhere they are inert.
@@ -123,13 +127,13 @@ that version as `base_version`, and `index.html` plus any new images. Files you 
 ## Content and image rights
 
 - Answers marked 〔補足〕, and the Winckelmann material, come from general art history rather than the handouts.
-- Most images are public domain. Some photographs are CC BY-SA, which requires credit to the photographer and
-  the same licence on adaptations. The credit under each of those photos is the only one on the page, so keep it.
+- Most images are public domain. Some photographs are CC BY or CC BY-SA, which require credit to the photographer.
+  The page shows no photo credits, by request; they are recorded in `画像候補リスト.md`.
 - `lucrezia.jpg` and `raising.jpg` were supplied by the user, so they have no Commons link.
 
 ## Images not used by the current page
 
 Left from an earlier version that covered lectures 1 and 4 in full. Safe to delete:
 
-`assunta` `colonnade` `daphne` `davidb` `grace` `hare` `levi` `p_bernini` `p_titian` `rotonda` `tempest`
-`tintolast` `transparente` `urbino`
+`assunta` `colonnade` `daphne` `davidb` `grace` `hare` `levi` `p_bernini` `p_titian` `rotonda` `tintolast`
+`transparente`
