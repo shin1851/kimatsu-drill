@@ -235,10 +235,14 @@ function draw(k,img,out,t,amp=1,fix){
   (out.c2||(out.c2=out.getContext("2d",{alpha:false}))).drawImage(cv,0,0,w,h,0,0,w,h);
   return true}
 const LINES={};for(const l of MOVES.trim().split("\n")){const i=l.indexOf(":");LINES[l.slice(0,i)]=l.slice(i+1)}
-self.Motion={LINES,draw,parse,mesh:k=>MS.get(k)};
+self.Motion={LINES,draw,parse,mesh:k=>MS.get(k),get on(){return play}};
 
-/* ここから画面側。見えている絵だけを、1秒に約30コマで動かす */
-const still=matchMedia("(prefers-reduced-motion:reduce)"),L=new Map;let raf=0,last=0;
+/* ここから画面側。見えている絵だけを、1秒に約30コマで動かす。
+   ダイヤのボタン（#mvb）でオン・オフを切り替え、選んだ方を保存する。まだ選んでいなければ、端末の「視差効果を減らす」に従う。
+   lv は全体の動きの強さ（0〜1）。切り替えたときに急に止まったり動いたりしないよう、少しずつ変える */
+const still=matchMedia("(prefers-reduced-motion:reduce)"),L=new Map,KEY="bk-mv",B=document.querySelector("#mvb");let raf=0,last=0;
+const saved=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+play=saved()?saved()==="1":!still.matches;let lv=play?1:0;
 const fit=(img,o)=>{const w=img.offsetWidth,h=img.offsetHeight,k=Math.min(1,img.naturalWidth/(w*(devicePixelRatio||1)||1)),W=Math.round(w*(devicePixelRatio||1)*k),H=Math.round(h*(devicePixelRatio||1)*k);
   if(!W||!H)return;Object.assign(o.c.style,{left:img.offsetLeft+"px",top:img.offsetTop+"px",width:w+"px",height:h+"px",borderRadius:getComputedStyle(img).borderRadius});
   if(o.c.width!==W||o.c.height!==H){o.c.width=W;o.c.height=H;if(o.on)paint(img,o,performance.now())}};
@@ -248,25 +252,33 @@ function drop(img){const o=L.get(img);if(!o)return;IO.unobserve(img);RO.unobserv
 function paint(img,o,now){
   if(!img.complete||!img.naturalWidth||!o.c.width)return;
   o.t0??=now;
-  try{if(!draw(o.k,img,o.c,now/1000,sm((now-o.t0)/1200)))return off();if(!o.on){o.on=true;o.c.style.visibility="visible"}}
-  catch(e){console.warn("motion:",e.message);bad=true;off()}}
+  try{if(!draw(o.k,img,o.c,now/1000,sm(Math.min((now-o.t0)/1200,lv)))){off();show();return}if(!o.on){o.on=true;o.c.style.visibility="visible"}}
+  catch(e){console.warn("motion:",e.message);bad=true;off();show()}}
 function off(){for(const i of[...L.keys()])drop(i)}
-function tick(now){raf=0;if(document.hidden||still.matches)return;
-  if(now-last>30){last=now;for(const[i,o]of L)if(o.vis)paint(i,o,now)}
+function tick(now){raf=0;if(document.hidden)return;
+  const d=Math.min(now-last,100);
+  if(now-last>30){last=now;lv=play?Math.min(1,lv+d/900):Math.max(0,lv-d/450);if(!lv)return off();for(const[i,o]of L)if(o.vis)paint(i,o,now)}
   go()}
-function go(){if(!raf&&!document.hidden&&!still.matches)for(const o of L.values())if(o.vis){raf=requestAnimationFrame(tick);return}}
+function go(){if(!raf&&!document.hidden&&(play||lv))for(const o of L.values())if(o.vis){raf=requestAnimationFrame(tick);return}}
 function scan(){
   for(const i of[...L.keys()])if(!i.isConnected)drop(i);
-  if(bad||still.matches)return;
+  if(bad||!play)return;
   for(const img of document.querySelectorAll(".pic img")){
     const k=(img.getAttribute("src")||"").replace(/^.*\/|\.\w+$/g,"");if(L.has(img)||!LINES[k])continue;
     const c=document.createElement("canvas");c.className="mv";c.width=c.height=0;c.setAttribute("aria-hidden","true");c.style.visibility="hidden";
     const o={k,c,vis:false,on:false};L.set(img,o);img.after(c);fit(img,o);
     img.addEventListener("load",()=>fit(img,o),{once:true});IO.observe(img);RO.observe(img)}
   go()}
-document.addEventListener("visibilitychange",go);
-still.addEventListener("change",()=>still.matches?off():scan());
+function show(){if(!B)return;B.hidden=bad;B.setAttribute("aria-pressed",play);B.title="絵の中の人物の動き："+(play?"オン":"オフ")}
+const halt=()=>{lv=0;off()};let late=0;
+function set(v){play=v;show();clearTimeout(late);if(v)scan();else if([...L.values()].some(o=>o.vis)){late=setTimeout(halt,900);go()}else halt()} // 描画の遅い端末でも、0.9秒後には必ず静止画に戻す
 if(self.MOTION_TEST)return;
+document.addEventListener("visibilitychange",go);
+still.addEventListener("change",()=>{if(!saved())set(!still.matches)});
+if(B)B.addEventListener("click",()=>{
+  set(!play);try{localStorage.setItem(KEY,play?"1":"0")}catch(e){}
+  const m=B.querySelector(".gemt");m.textContent="絵の動き："+(play?"オン":"オフ");m.classList.remove("go");void m.offsetWidth;m.classList.add("go")});
+show();
 new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1&&!n.classList.contains("mv"))))scan()}).observe(document.body,{childList:true,subtree:true});
 scan();
 })();

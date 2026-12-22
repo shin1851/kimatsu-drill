@@ -5,7 +5,7 @@ It is one HTML file, one script for the moving pictures, and images: no framewor
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797957212-14ae` (2026-12-23)
+- This copy matches version `1797957507-681d` (2026-12-23)
 
 ## Files
 
@@ -33,7 +33,8 @@ Each picture is split into a fine mesh, and WebGL bends only the parts named in 
 - `MOVES` has one line per picture, keyed by the image name. The comment at the top of the file explains every command (`h` head, `r` arm or limb, `s` standing figure, `y` eyes, `w` cloth, and so on).
 - `GAIN` sets how strong all motion is.
 - Pictures without a line in `MOVES` stay still. These are the 5 photos of sculptures (`sabine`, `teresa`, `laocoon`, `cellini`, `apollo_g`) and the 12 pictures with no people in them, such as still lifes and furniture. The 72px thumbnails in the lists also stay still.
-- Only pictures on screen are drawn, at about 30 frames a second. Nothing moves when the system setting "reduce motion" is on.
+- Only pictures on screen are drawn, at about 30 frames a second.
+- The diamond button beside the tabs (`#mvb`, styles under `.gem{`) turns the motion on and off. The choice is saved in the browser as `bk-mv`. Until someone presses it, the system setting "reduce motion" decides. The button hides itself where WebGL does not work.
 
 ## Where things are in `index.html`
 
@@ -112,6 +113,7 @@ works flagged `k` or `r`. With the 59 written questions, that makes 177 in total
 |---|---|
 | `bk-marks` | Card id → `1` 覚えた, `2` 要復習 |
 | `bk-mst` | Multiple-choice totals: `{c: correct, n: answered}`. "正答率をリセット" on the 四択 tab clears only this |
+| `bk-mv` | Moving pictures: `1` on, `0` off. Written only when the diamond button is pressed |
 | `bk-drafts` | Essay id → draft text |
 
 `window.claude.hot` and the `claude:export` listener only do something inside claude.ai. Elsewhere they are inert.
