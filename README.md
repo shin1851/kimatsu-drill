@@ -1,11 +1,11 @@
 # 美学美術史学基礎 期末ドリル — reference copy
 
 An exam-prep study page for a Japanese art-history course (Northern Renaissance to Neoclassicism).
-It is one HTML file, two small scripts for the moving pictures and the pointer effect, and images: no framework, no build step, no dependencies.
+It is one HTML file, small scripts for the moving pictures and the pointer effect, and images: no framework, no build step, no dependencies.
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797958571-d161` (2026-12-23)
+- This copy matches version `1797981438-491b` (2026-12-23)
 
 ## Files
 
@@ -13,6 +13,7 @@ It is one HTML file, two small scripts for the moving pictures and the pointer e
 |---|---|
 | `index.html` | The whole app: CSS, question data and logic |
 | `motion.js` | Makes the people in 99 of the pictures move. Engine and per-picture motion scripts, see below |
+| `masks.js` | Outlines of the people in 67 of those pictures, so the background stays still when they move |
 | `dust.js` | The diamond dust that scatters from the pointer or finger. `STEP` sets how densely it falls and `MAX` how many grains can exist at once. Off when "reduce motion" is on |
 | `icon.png`, `icon-shine.png`, `icon-touch.png` | The 「美」 icon: the browser tab, the 12 frames of its gleam (64px each, side by side), and the phone home screen |
 | `img/*.jpg` | 128 images, max 800px. The page uses 116; the 12 unused ones are listed at the end |
@@ -30,10 +31,13 @@ Fonts come from Google Fonts. Offline, the page falls back to system Japanese fo
 
 ## Moving pictures (`motion.js`)
 
-Each picture is split into a fine mesh, and WebGL bends only the parts named in its script. No image files are changed.
+Each picture is split into a fine mesh, and WebGL bends only the people and parts named in its script. No image files are changed.
 
-- `MOVES` has one line per picture, keyed by the image name. The comment at the top of the file explains every command (`h` head, `r` arm or limb, `s` standing figure, `y` eyes, `w` cloth, and so on).
-- `GAIN` sets how strong all motion is.
+Each main figure is a small skeleton: breathing lifts the torso, the head turns and the torso follows a little later, and arms move shoulder, elbow, hand. A figure moves, holds the pose, then moves again. A final smoothing step (`soften`) removes seams where two movements meet.
+
+- `MOVES` has one line per picture, keyed by the image name. The comment at the top of the file explains every command (`A` a figure, `L` its arm or leg, `y` eyes, `h` a head in a crowd, `w` cloth, and so on).
+- `GAIN` sets how strong all motion is (1 is the current strength).
+- `masks.js` holds one line per picture: a 100-cell-wide black and white outline, run-length encoded. It was made on a Mac with the Vision framework. Pictures without a line, mostly crowds and distant figures, still move, but the ground right next to a figure moves with it. A `~` in front of a command ignores the outline.
 - Pictures without a line in `MOVES` stay still. These are the 5 photos of sculptures (`sabine`, `teresa`, `laocoon`, `cellini`, `apollo_g`) and the 12 pictures with no people in them, such as still lifes and furniture. The 72px thumbnails in the lists also stay still.
 - Only pictures on screen are drawn, at about 30 frames a second.
 - The diamond button beside the tabs (`#mvb`, styles under `.gem{`) turns the motion on and off. The choice is saved in the browser as `bk-mv`. Until someone presses it, the system setting "reduce motion" decides. The button hides itself where WebGL does not work.
