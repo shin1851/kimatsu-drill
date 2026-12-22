@@ -5,7 +5,7 @@ It is one HTML file, small scripts for the moving pictures and the pointer effec
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797981438-491b` (2026-12-23)
+- This copy matches version `1797981765-35ee` (2026-12-23)
 
 ## Files
 
@@ -60,6 +60,7 @@ Search for these strings; line numbers will drift as you edit.
 | `let S=` | All UI state |
 | `const STAR=` | The star that flashes on a correct 四択 answer. `glint` floats the same star over 覚えた when a flashcard is marked as known |
 | `.gold{` / `.spk{` | The gold title and its sparkles |
+| `#reveal{` | The glint on 答えを見る: `sweep` (light band), `glow` (gold edge) and `wink` (stars) share one 3.6 s cycle. Off when "reduce motion" is on |
 | `--lift:` | The raised look of a button under the pointer or finger |
 | `const flash=` / `mcq=` / `essay=` / `works=` | One render function per tab |
 | `const render=` | Redraws the stats and current tab |
