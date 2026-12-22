@@ -5,7 +5,7 @@ It is one HTML file, one script for the moving pictures, and images: no framewor
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797956565-f053` (2026-12-23)
+- This copy matches version `1797956857-0be8` (2026-12-23)
 
 ## Files
 
@@ -52,7 +52,7 @@ Search for these strings; line numbers will drift as you edit.
 | `const QV=` | Exceptions for the pictures shown with the question (see below) |
 | `let S=` | All UI state |
 | `const inR=` | The one filter every mode uses |
-| `const STAR=` | The star that flashes on a correct 四択 answer |
+| `const STAR=` | The star that flashes on a correct 四択 answer. `glint` floats the same star over 覚えた when a flashcard is marked as known |
 | `.gold{` / `.spk{` | The gold title and its sparkles |
 | `--lift:` | The raised look of a button under the pointer or finger |
 | `const flash=` / `mcq=` / `essay=` / `works=` | One render function per tab |

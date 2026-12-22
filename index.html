@@ -80,6 +80,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .star{position:relative;flex:none;width:30px;height:30px;margin-left:auto;color:var(--star)}
 .star svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;filter:drop-shadow(0 0 6px var(--star))}
 .star i{display:none;position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px}
+.star.fly{position:fixed;z-index:9;width:44px;height:44px;margin:-22px;pointer-events:none}
+.star.fly svg{filter:drop-shadow(0 0 1px light-dark(#b87400,transparent)) drop-shadow(0 0 8px var(--star))}
 .form{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:16px}
 .form label{display:grid;gap:6px;font-size:14px;font-weight:700}
 .form .grow{flex:1 1 260px}
@@ -115,6 +117,7 @@ pre,.scroll{overflow-x:auto}
 .face .q{margin:0}
 .face .ans{margin-top:16px}
 @keyframes star{0%{opacity:0;transform:scale(0) rotate(-90deg)}45%{opacity:1;transform:scale(2.1) rotate(10deg);filter:brightness(1.7) drop-shadow(0 0 16px var(--star))}100%{transform:none}}
+@keyframes fade{to{opacity:0;transform:scale(.3) rotate(40deg)}}
 @keyframes spark{0%{opacity:0;transform:scale(0)}35%{opacity:1;transform:translate(calc(var(--x)*.6),calc(var(--y)*.6)) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.2) rotate(60deg)}}
 @keyframes shine{from{background-position:100% 0}to{background-position:-66.7% 0}}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.2)}30%,55%{opacity:1}45%{transform:scale(1.15) rotate(20deg)}}
@@ -142,7 +145,8 @@ pre,.scroll{overflow-x:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){.gold{animation:shine 4.5s linear infinite}.spk i{animation:twinkle var(--t) ease-in-out var(--d) infinite}
 .btn,.opt,.chip,.rt,.tabs button{transition:background .15s,border-color .15s,translate .18s cubic-bezier(.2,.9,.3,1.3),scale .18s cubic-bezier(.2,.9,.3,1.3),box-shadow .18s}.face.flip{animation:flip .26s cubic-bezier(.22,1,.36,1)}
-.star>svg{animation:star .75s cubic-bezier(.2,.9,.3,1) both}.star i{display:block;opacity:0;animation:spark .8s ease-out var(--d) both}}
+.star>svg{animation:star .75s cubic-bezier(.2,.9,.3,1) both}.star i{display:block;opacity:0;animation:spark .8s ease-out var(--d) both}
+.star.fly>svg{animation:star .75s cubic-bezier(.2,.9,.3,1) both,fade .4s ease-in .8s forwards}}
 @media(max-width:600px){.tabs button{padding:0 11px;font-size:14px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}.pos{margin-left:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -637,6 +641,14 @@ const mcq=()=>{
 };
 const SV='<svg viewBox="0 0 24 24"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg>';
 const STAR=`<span class="star" aria-hidden="true">${SV}${[[-46,-26],[-14,-44],[30,-34],[42,12],[10,42],[-38,26]].map(([x,y],i)=>`<i style="--x:${x}px;--y:${y}px;--d:${.12+i*.05}s">${SV}</i>`).join("")}</span>`;
+// 「覚えた」を押した場所に星を浮かべる。すぐ次のカードに描き変わるので、パネルの外に置いて光りきってから消す
+const glint=b=>{
+  if(!b)return;
+  const r=b.getBoundingClientRect(),t=document.createElement("template");t.innerHTML=STAR;
+  const s=t.content.firstChild;s.classList.add("fly");
+  s.style.left=r.right-44+"px";s.style.top=Math.max(60,Math.min(innerHeight-60,r.top+r.height/2))+"px";
+  document.body.append(s);setTimeout(()=>s.remove(),1250);
+};
 const answer=i=>{const m=S.mq,x=m.qs[m.i];if(!x||m.p[m.i]!==undefined||i>=x.o.length)return;m.p[m.i]=i;mst.n++;if(x.o[i]===x.c[0])mst.c++;sv("bk-mst",mst);render()};
 
 const esHTML=x=>`<article class="card es" id="es-${x.id}"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}<span class="pos">目安 ${x.n}字</span></div>
@@ -675,6 +687,7 @@ const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t
 const mark=v=>{
   const x=flist()[S.fi];if(!x)return;
   marks[x.id]=v;sv("bk-marks",marks);S.sess[x.id]=v;S.show=false;
+  if(v===1)glint($("#known"));
   say(v===1?"覚えたに記録しました":"もう一度に記録しました");
   const a=flist(),n=a.length;if(!n){S.fi=0;return}
   const at=a.indexOf(x),from=at<0?S.fi:at+1;
