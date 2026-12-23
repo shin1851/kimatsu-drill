@@ -246,6 +246,21 @@ input[type=text]{width:100%;font-family:inherit;font-size:16px;color:var(--ink);
 .czp .ask{gap:10px;margin-top:10px}.czp .ask .pic{width:min(100%,calc(min(150px,18vh)*var(--r)))}.czp .ask .pic:has(figcaption){width:min(100%,max(150px,calc(200px*var(--r))))}
 
 td:first-child:has(.nm){min-width:6.4em}
+
+/* 正解した項目のキラリ */
+.ora li{position:relative}.ora li.ok{padding-right:40px}.ora li>.star{position:absolute;right:4px;top:18px;width:26px;height:26px}
+.bl{position:relative}.bl>.star{position:absolute;right:-9px;top:-13px;width:22px;height:22px;margin:0;opacity:0;pointer-events:none}
+.ora li:not(.kira)>.star>svg,.ora li:not(.kira)>.star i,.kira:not(.go)>.star>svg,.kira:not(.go)>.star i{animation:none}
+@media(prefers-reduced-motion:no-preference){
+.kira:not(.go)>.star{opacity:0}
+.kira.go>.star>svg,.kira.go>.star i{animation-delay:calc(var(--k) + var(--d,0s) + .15s)}
+.kira.go{background-image:linear-gradient(105deg,transparent 42%,color-mix(in srgb,var(--star) 62%,transparent) 50%,transparent 58%);background-size:300% 100%;background-repeat:no-repeat;background-position:110% 0;animation:kira .95s ease-out var(--k) both}
+.bl.kira.go{animation:kira .95s ease-out var(--k) both,kiraglow 1.1s ease-out var(--k) both}
+.bl.kira.go>.star{animation:kirastar 1.5s ease-out calc(var(--k) + .1s) both}
+}
+@keyframes kira{from{background-position:110% 0}to{background-position:-10% 0}}
+@keyframes kiraglow{35%{box-shadow:0 0 0 2px var(--star),0 0 18px 3px var(--star)}}
+@keyframes kirastar{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}
 @media(max-width:600px){.tabs button{padding:0 clamp(3px,(100vw - 320px)*.1,11px);font-size:14px}.gem{width:44px}.gem svg{width:28px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}.pos{margin-left:0}}
 @media(max-width:900px){.lg{display:none}.tabs button{padding:0 11px}}
 @media(max-width:640px){.nav{position:relative;display:block}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;overflow:visible}.tabs button{padding:0;font-size:14px}.gem{position:absolute;right:4px;bottom:4px;width:calc((100% - 20px)/4);height:44px;background:none}.gem svg{width:28px}}
@@ -1062,14 +1077,25 @@ const order=()=>{
     <p class="hint" id="oh"></p><div class="acts"><button class="btn pri" id="ochk">答え合わせ</button><button class="btn" id="oclr">選び直す</button><button class="btn" id="oquit">やめる</button></div></div>`;
     oupd();return;
   }
-  const r=oright(o),all=r.every((v,i)=>o.tap[i]===v),hit=r.filter((v,i)=>o.tap[i]===v).length,hide=i=>o.ask.includes(i)&&!o.chk;
+  const r=oright(o),all=r.every((v,i)=>o.tap[i]===v),hit=r.filter((v,i)=>o.tap[i]===v).length,hide=i=>o.ask.includes(i)&&!o.chk,sh=o.sh;o.sh=false;
   $("#panel").innerHTML=`<div class="card">${head}<div class="res"><span class="lb ${all?"okc":"ngc"}">${all?"全部正解":`${o.its.length}つのうち ${hit}つの位置が合っています`}</span>${all?STAR:""}</div>
-  <ol class="ora">${r.map((v,i)=>{const x=o.its[v],at=o.tap.indexOf(v);return `<li class="${at===i?"ok":"ng"}"><span class="nn">${i+1}</span>${th(x.pk,x.kd||"画像なし")}<div><b class="yy">${esc(x.y)}</b><br><b>${esc(x.n)}</b>${x.s?`<br>${hide(v)?'<span class="mu">作者は下で答えます</span>':esc(x.s)}`:""}${hide(v)?"":`<br><span class="mu">${esc(x.kw)}</span>`}${at===i?"":`<br><span class="lb">あなたは${at+1}番目</span>`}</div></li>`}).join("")}</ol>
+  <ol class="ora">${r.map((v,i)=>{const x=o.its[v],at=o.tap.indexOf(v);return `<li class="${at===i?"ok"+(sh?" kira":""):"ng"}"><span class="nn">${i+1}</span>${th(x.pk,x.kd||"画像なし")}<div><b class="yy">${esc(x.y)}</b><br><b>${esc(x.n)}</b>${x.s?`<br>${hide(v)?'<span class="mu">作者は下で答えます</span>':esc(x.s)}`:""}${hide(v)?"":`<br><span class="mu">${esc(x.kw)}</span>`}${at===i?"":`<br><span class="lb">あなたは${at+1}番目</span>`}</div>${at===i?STAR:""}</li>`}).join("")}</ol>
   ${o.ask.length?`<div class="ans"><p class="lead">仕上げに、次の2点の作者と特徴を書きます。</p>${o.ask.map((v,j)=>{const x=o.its[v],a=o.wr["a"+j]||"",f=o.wr["f"+j]||"",ok=o.chk&&nameOK(a,x.s);
     return `<div class="aw"><p><b>${esc(x.n)}</b>（${esc(x.y)}）</p>${o.chk?`<div class="res"><span class="lb ${ok?"okc":"ngc"}">${ok?"正解":"不正解"}　${esc(x.s)}</span>${ok?STAR:""}</div><p class="mu">あなたの答え：${esc(a)||"（空欄）"}${f?"　"+esc(f):""}</p><div class="kws">${x.ks.map(k=>`<span class="kw${f.includes(k)?" on":""}">${esc(k)}</span>`).join("")}</div>`
     :`<div class="form"><label>作者<input type="text" data-w="a${j}" value="${esc(a)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="grow">特徴<input type="text" data-w="f${j}" value="${esc(f)}" autocomplete="off" placeholder="思い出せる語を並べる"></label></div>`}</div>`}).join("")}
     ${o.chk?'<p class="hint">色のついた語は、あなたの答えに入っていた特徴です。</p>':'<div class="acts"><button class="btn pri" id="owr">作者と特徴を答え合わせ</button></div>'}</div>`:""}
   <div class="acts"><button class="btn${o.ask.length&&!o.chk?"":" pri"}" id="onext">次の問題</button>${all?"":'<button class="btn" id="oredo">この組をもう一度</button>'}<button class="btn" id="oquit">条件を変える</button></div></div>`+oreset();
+  kira();
+};
+/* 正解した項目を、見えたところから順にキラリと光らせる（並べ替えと穴埋めで使う）。光らせるのは採点した直後だけ */
+let kio=null;
+const kira=()=>{
+  if(kio)kio.disconnect();let at=0;const els=document.querySelectorAll("#panel .kira");if(!els.length)return;
+  kio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;kio.unobserve(e.target);
+    const now=performance.now();at=Math.max(at,now);e.target.style.setProperty("--k",Math.round(at-now)+"ms");at+=130;e.target.classList.add("go");
+  }),{threshold:.6});
+  els.forEach(x=>kio.observe(x));
 };
 const oupd=()=>{ // 番号だけを書きかえる（描き直すと、絵の動きが最初に戻ってしまう）
   const o=S.oq;
@@ -1077,7 +1103,7 @@ const oupd=()=>{ // 番号だけを書きかえる（描き直すと、絵の動
   $("#ochk").disabled=o.tap.length<o.its.length;$("#oclr").disabled=!o.tap.length;$("#oh").textContent=ohint(o);
 };
 const otap=i=>{const o=S.oq,k=o.tap.indexOf(i);if(k<0)o.tap.push(i);else o.tap.splice(k,1);oupd();say(ohint(o))};
-const ograde=()=>{const o=S.oq,r=oright(o);o.done=true;ord.n++;if(r.every((v,i)=>o.tap[i]===v))ord.c++;sv("bk-ord",ord)};
+const ograde=()=>{const o=S.oq,r=oright(o);o.done=true;o.sh=true;ord.n++;if(r.every((v,i)=>o.tap[i]===v))ord.c++;sv("bk-ord",ord)};
 
 /* ===== 語群穴埋め ===== */
 const KN="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ";
@@ -1097,15 +1123,16 @@ const cloze=()=>{
     $("#panel").innerHTML=`<div class="card"><p class="q">語群から選んで、文を完成させよう</p><p class="lead">全${CZ.length}題。語群には、使わない語もまざっています。</p><div class="acts"><button class="btn pri" id="cgo">${Object.keys(clz).length?"続きから解く":"最初の題から解く"}</button></div>
     <div class="tl">${CZ.map((c,i)=>`<button class="opt" data-cz="${i}"><span>${esc(c.t)}<small>${tag(c.l)}　空欄${c.a.length}</small></span>${cst(c)}</button>`).join("")}</div></div>`+creset();return;
   }
-  const c=CZ[z.i],N=c.a.length,v=k=>z.a[k]===null?"":z.w[z.a[k]],hit=c.a.filter((a,k)=>v(k)===a).length;
-  const gap=k=>{const ok=v(k)===c.a[k];return z.done||z.fix.includes(k)?`<span class="bl ${ok?"ok":"ng"}"><small>${k+1}</small>${ok||!v(k)?"":`<s>${esc(v(k))}</s>`}${esc(c.a[k])}</span>`:`<button class="bl" data-b="${k}"></button>`};
+  const c=CZ[z.i],N=c.a.length,v=k=>z.a[k]===null?"":z.w[z.a[k]],hit=c.a.filter((a,k)=>v(k)===a).length,sh=z.sh;z.sh=false;
+  const gap=k=>{const ok=v(k)===c.a[k];return z.done||z.fix.includes(k)?`<span class="bl ${ok?"ok"+(sh&&!z.fix.includes(k)?" kira":""):"ng"}"><small>${k+1}</small>${ok||!v(k)?"":`<s>${esc(v(k))}</s>`}${esc(c.a[k])}${ok&&sh&&!z.fix.includes(k)?STAR:""}</span>`:`<button class="bl" data-b="${k}"></button>`};
+  const pic=`<div class="czp">${ask({q:"",pk:c.p,pn:{}},z.done)}</div>`; // 答え合わせのあとは、光る空欄がすぐ見えるように、絵を文の下へ回す
   $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(c.l)}</span>${cst(c)}<span class="pos">${z.i+1} / ${CZ.length} 題</span></div><p class="q">${esc(c.t)}</p>
-  <div class="czp">${ask({q:"",pk:c.p,pn:{}},z.done)}</div>
+  ${z.done?"":pic}
   ${z.done?`<div class="ans"><div class="res"><span class="lb ${hit===N?"okc":"ngc"}">${hit} / ${N}　${hit===N?"全部正解":"赤い空欄を見直しましょう"}</span>${hit===N?STAR:""}</div></div>`:""}
   <p class="cz">${c.g.map((t,i)=>i%2?gap((i-1)/2):esc(t)).join("")}</p>
-  ${z.done?`<div class="acts">${hit<N?'<button class="btn pri" id="cfix">間違えた空欄だけもう一度</button>':""}<button class="btn${hit<N?"":" pri"}" id="cnx">次の題</button><button class="btn" id="cre">この題を最初から</button><button class="btn" id="clist">題の一覧</button></div>`
+  ${z.done?`${pic}<div class="acts">${hit<N?'<button class="btn pri" id="cfix">間違えた空欄だけもう一度</button>':""}<button class="btn${hit<N?"":" pri"}" id="cnx">次の題</button><button class="btn" id="cre">この題を最初から</button><button class="btn" id="clist">題の一覧</button></div>`
   :`<div class="words"><div class="tools" style="margin-top:0"><span class="mu" id="ch"></span><span class="sp"></span><button class="btn sm pri" id="cchk">答え合わせ</button><button class="btn sm" id="clist">一覧</button></div><div class="wds">${z.w.map((w,i)=>`<button class="wd" data-wd="${i}"><small>${KN[i]}</small>${esc(w)}</button>`).join("")}</div></div>`}</div>`;
-  if(!z.done)cupd();
+  if(!z.done)cupd();else kira();
 };
 const cupd=()=>{ // 空欄と語群だけを書きかえる
   const z=S.cz,c=CZ[z.i],left=z.a.filter(a=>a===null).length;
@@ -1121,7 +1148,7 @@ const cword=i=>{
   for(let d=1;d<n;d++)if(z.a[(z.sel+d)%n]===null){z.sel=(z.sel+d)%n;break}
   cupd();cshow();
 };
-const cgrade=()=>{const z=S.cz,c=CZ[z.i],r=clz[c.id]||{b:0,n:0},hit=c.a.filter((a,k)=>z.a[k]!==null&&z.w[z.a[k]]===a).length;z.done=true;if(!z.fix.length){clz[c.id]={b:Math.max(r.b,hit),n:r.n+1};sv("bk-clz",clz)}say(`${c.a.length}のうち${hit}正解`)};
+const cgrade=()=>{const z=S.cz,c=CZ[z.i],r=clz[c.id]||{b:0,n:0},hit=c.a.filter((a,k)=>z.a[k]!==null&&z.w[z.a[k]]===a).length;z.done=true;z.sh=true;if(!z.fix.length){clz[c.id]={b:Math.max(r.b,hit),n:r.n+1};sv("bk-clz",clz)}say(`${c.a.length}のうち${hit}正解`)};
 
 /* ===== 記述 ===== */
 /* ===== Claudeで採点（claude.ai の中だけ。使えない所ではボタンを出さない） ===== */
