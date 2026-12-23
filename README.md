@@ -1,11 +1,11 @@
-# 美学美術史学基礎 期末ドリル — reference copy
+# 美学美術史学演習 期末ドリル — reference copy
 
-An exam-prep study page for a Japanese art-history course (Venetian school to Neoclassicism).
+An exam-prep study page for a Japanese art-history course (Venetian school to Neoclassicism and Goya).
 It is one HTML file, one data file (`study.js`), small scripts for the moving pictures and the pointer effect, and images: no framework, no build step, no dependencies.
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797996130-8f82` (2026-12-23)
+- This copy matches version `1798000377-0440` (2026-12-23)
 
 ## Files
 
@@ -17,7 +17,7 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 | `masks.js` | Outlines of the people in 67 of those pictures, so the background stays still when they move |
 | `dust.js` | The diamond dust that scatters from the pointer or finger. `STEP` sets how densely it falls and `MAX` how many grains can exist at once. Off when "reduce motion" is on |
 | `icon.png`, `icon-shine.png`, `icon-touch.png` | The 「美」 icon: the browser tab, the 12 frames of its gleam (64px each, side by side), and the phone home screen |
-| `img/*.jpg` | 128 images, max 800px. The page uses all of them |
+| `img/*.jpg` | 211 images, max 800px. The page uses all of them |
 | `画像候補リスト.md` | Source link, licence and photographer for the Wikimedia Commons images. The only record of photo credits, so keep it |
 
 ## Run it
@@ -51,9 +51,9 @@ Search for these strings; line numbers will drift as you edit.
 |---|---|
 | `:root{color-scheme` | Colour tokens, light and dark through `light-dark()` |
 | `const LEC=` | Lecture names, used for the label on each card; the array index is the lecture number |
-| `const F=[` | 200 flashcards (一問一答) |
-| `const W=[` | 156 artworks (99 with a picture) (作品一覧) |
-| `const M=[` | 89 multiple-choice questions (四択) |
+| `const F=[` | 218 flashcards (一問一答) |
+| `const W=[` | 182 artworks, all with a picture (作品一覧) |
+| `const M=[` | 99 multiple-choice questions (四択) |
 | `const E=[` | 10 essay questions (記述・課題) |
 | `const P=` | Image metadata. This and the next three are each one long line of JSON |
 | `const PQ=` / `WP=` / `EP=` | Which images go with which question, work or essay |
@@ -102,7 +102,7 @@ Lecture numbers follow the course handouts. Two are special: `11` is the Neoclas
 flashcards start in a random order. "順番に戻す" puts them back in lecture order.
 
 The 四択 tab also generates questions from `W`: "who made this?" for every work, and "where is it?" only for
-works flagged `k` or `r`. "すべて" mixes the 89 written questions, one generated question per artwork and one per person: 330 in total. Other types: keywords, year, person, and typing the artist's name (`nameOK` forgives small spelling differences).
+works flagged `k` or `r`. "すべて" mixes the 99 written questions, one generated question per artwork and one per person: 377 in total. Other types: keywords, year, person, and typing the artist's name (`nameOK` forgives small spelling differences).
 
 `study.js` sets `window.STUDY`. Each list starts with a comment that gives its format: `GN` generic keywords, `AR` people,
 `EV` timeline, `CZ` cloze passages (`{answer}` marks a blank), `CT` comparison essays, `TM` glossary, `NT` notes in a small markup.
@@ -160,7 +160,3 @@ that version as `base_version`, and `index.html` plus any new images. Files you 
 - Most images are public domain. Some photographs are CC BY or CC BY-SA, which require credit to the photographer.
   The page shows no photo credits, by request; they are recorded in `画像候補リスト.md`.
 - `lucrezia.jpg` and `raising.jpg` were supplied by the user, so they have no Commons link.
-
-## Artworks still without a picture
-
-57 of the 156 artworks have no image yet and show a labelled placeholder. To add one, put `img/key.jpg` in place, then add it to `P` and `WP`.
