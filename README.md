@@ -5,7 +5,7 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1798001492-ef24` (2026-12-23)
+- This copy matches version `1798002807-fc2c` (2026-12-23)
 
 ## Files
 
@@ -16,7 +16,7 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 | `motion.js` | Makes 188 of the pictures move. Engine and per-picture motion scripts, see below |
 | `masks.js` | Outlines of the people in 103 of those pictures, so the background stays still when they move |
 | `dust.js` | The diamond dust that scatters from the pointer or finger. `STEP` sets how densely it falls and `MAX` how many grains can exist at once. Off when "reduce motion" is on |
-| `icon.png`, `icon-shine.png`, `icon-touch.png` | The 「美」 icon: the browser tab, the 12 frames of its gleam (64px each, side by side), and the phone home screen |
+| `icon.png`, `icon-shine.png`, `icon-touch.png` | The 「美」 icon: the browser tab, the 12 frames of its gleam (64px each, side by side), and the phone home screen. The gleam on opening the page is `#hello` in `index.html`, with its own copy of the icon |
 | `img/*.jpg` | 211 images, max 800px. The page uses all of them |
 | `画像候補リスト.md` | Source link, licence and photographer for the Wikimedia Commons images. The only record of photo credits, so keep it |
 
