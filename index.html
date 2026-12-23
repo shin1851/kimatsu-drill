@@ -283,6 +283,10 @@ td:first-child:has(.nm){min-width:6.4em}
 @keyframes helloout{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#hello{display:none}}
 @media print{#hello{display:none}}
+
+/* 出題の順番 */
+.oms{align-items:center;margin:14px 0 4px}.oms .mu{margin-right:2px}.oms.fl{margin:0 0 14px;gap:6px}.oms.fl .chip{padding:0 12px;font-size:14px}.fst{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}.fst i{font-style:normal;opacity:.28}
+.opt .fst{display:block;margin-top:2px}.omn{font-size:13px;color:var(--mu);margin:6px 0 10px}
 @media(max-width:600px){.tabs button{padding:0 clamp(3px,(100vw - 320px)*.1,11px);font-size:14px}.gem{width:44px}.gem svg{width:28px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;white-space:normal;color:var(--mu)}.stack td:empty{display:none}.pos{margin-left:0}}
 @media(max-width:900px){.lg{display:none}.tabs button{padding:0 11px}}
 @media(max-width:640px){.nav{position:relative;display:block}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;overflow:visible}.tabs button{padding:0;font-size:14px}.gem{position:absolute;right:4px;bottom:4px;width:calc((100% - 20px)/4);height:44px;background:none}.gem svg{width:28px}}
@@ -927,10 +931,35 @@ const nameOK=(v,ar)=>{
 };
 const th=(k,t)=>k?`<img class="th" src="img/${k}.jpg" alt="" width="72" height="72" loading="lazy" decoding="async">`:`<span class="nop">${esc(t||"")}</span>`;
 const up=()=>{const t=$("#panel").getBoundingClientRect().top;if(t<0)scrollTo({top:scrollY+t-12})}; // 次の問題を出したとき、問題の頭が見えるところまで戻る
-let S={mode:"flash",weak:false,order:shuf(F.map(x=>x.id)),view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{},ot:"works",on:"5",ok:"all",oq:null,cz:null,eg:"k",ei:0,nt:"all",nq:""};
+/* ===== 出題の順番（頻出度順） ===== */
+/* 頻出度の点数（講義での繰り返し・課題・配布資料に出る回数・美術史での一般的な重要度から計算）。文を書きかえた問題は 0 点になる */
+const FQ={"f108b6tg":68,"fbohb56":77,"f5d1u01":77,"f1mqn7v0":69,"frgk6a0":54,"f1vf302e":65,"f1ig3y1h":91,"f1rk9x22":77,"f1bkj8x3":80,"f1j32bg9":47,"fram2o3":48,"f152ntqq":41,"f1e08qcp":72,"f1k6zf8u":69,"f1croqoz":83,"f8whm6i":62,"ffgrudj":63,"fy2ip3h":40,"f1u14jvx":89,"f1km3nlp":73,"fg0q6tw":118,"fmn3z8z":76,"f9hx7y6":77,"f1wxshiz":60,"fu8wxi8":93,"f1d2sn8t":57,"fl402z":86,"fg2b1km":50,"f198pqns":53,"fh1xdi3":31,"f9800yn":47,"fd4r8fc":72,"f1m47qkx":72,"fht93di":55,"f1u7u4ca":57,"f17eb6ko":48,"f1akt3pz":49,"f66u0ka":44,"f2q8ign":105,"ftd12gp":73,"fa4dr3r":86,"fz9imj4":106,"f1y01h7f":60,"f19llznx":112,"f1igrx3":48,"foeu4hq":50,"fjv8gjm":67,"f1vigfb3":33,"fiao5gt":60,"fu010ya":39,"f18paog8":95,"fu7uwdy":67,"f1ky9i02":88,"f5k1ajq":79,"f1ewuwah":52,"f1gty0dw":67,"f19tefl1":136,"f3ewxip":151,"fh4ryrx":90,"f15z8qqq":27,"fmnl45o":50,"f1tlo1wz":101,"fqe4wms":60,"fpim9at":91,"f1i2pjsl":63,"fnfsh8z":42,"f183mzm9":95,"f1y721a6":95,"f1be3fra":72,"f11u52nf":114,"f559jxf":95,"fit8a4u":89,"f1u98uf9":90,"fwj8elw":128,"f17uep1n":90,"f6dtr54":125,"f12ara3o":84,"fintr1e":92,"f1hzjq58":69,"f1xlud8p":108,"f97xuvm":113,"f1lh3mwy":104,"f8wj1w2":74,"f1o0nzes":74,"f1hp6id3":74,"f1yrxs7v":111,"fl2w8qj":70,"f1oxknwx":139,"fzpx1la":59,"fo1rmff":104,"f1a4angu":109,"ff30fw6":120,"f19z7p6m":115,"f1cuof3v":62,"f130sn27":88,"fzl8tzi":32,"fzyh1jb":107,"f1r5h6fr":89,"flyhdsn":59,"f1e7n5uo":59,"f108lggb":82,"fd7nijx":100,"f6q3ubx":74,"f6nvajl":108,"f1kagt3h":78,"f1amenqm":92,"f1d0lajz":91,"f1weko0f":89,"fny7n6r":29,"f1oxbca5":47,"f3iisq6":36,"f11kqfm0":83,"fpm4nx0":70,"fdca295":66,"f1w3bx7l":75,"f1dkl61v":103,"falzaax":85,"fo05q96":71,"f1kcb4ku":77,"f1nnmnoo":73,"f19db1sq":63,"fgcvcuu":95,"f148b30w":95,"f1ecjv3z":70,"f11m25ou":78,"f1aailw2":52,"f1xbebrz":65,"f1ryzfwf":101,"f1rbeior":103,"fsv8ara":109,"f1cg0yy7":122,"f10ekm1z":99,"f1x5jhnx":92,"f1kkdsbh":90,"fe3go8p":45,"fp5ieth":82,"f7scaf8":72,"f15z5t8z":82,"f1jt710l":46,"f40ws01":30,"f1ixa8pp":59,"fl3k7vm":29,"f1d5wmhk":101,"fhqtrx3":99,"f1myvlts":82,"fcm9b74":124,"fg5q8nq":88,"f1gaj77q":125,"f10gzeo2":63,"fnpi0m8":84,"foqkbea":100,"f13ftwnd":61,"f8bqc97":56,"f1bwy7s4":96,"f1lstxu0":42,"fa4n0t0":58,"f1uaef94":92,"f1imu88j":111,"f3uih0a":99,"f18ma730":148,"f17irrx9":118,"f6uuhc7":92,"ffelew9":95,"f1psxifh":74,"f1gy0556":77,"ftop9qk":120,"f1mgw1p3":118,"fdxz6u3":82,"fa4kqq2":87,"f138ek9k":99,"f5rcaar":104,"f12hdsxj":70,"f4ya1x0":100,"f7a0o24":58,"fd238fc":80,"frc8t19":121,"fslhah2":104,"fhx7ytt":88,"flm6cus":69,"f1lm6glf":57,"f60gj0n":55,"f1heg3gx":77,"f1skvdrq":72,"f1sk42fe":72,"f18spryy":76,"f16v0xsn":95,"f72diyq":65,"fcshh9j":73,"f1p9juhp":61,"fjkl5e9":61,"f1u4ty7t":75,"f7mqu0o":64,"fd3ckqt":72,"fmhov7e":61,"f87jkw":62,"f1w09y2g":71,"f1hzr6dv":65,"fnoy7r1":62,"f1jckijm":62,"fr72c4c":58,"fc1gv9p":80,"fqclebu":79,"f16bxrfd":65,"f4b6f9z":72,"fc831gw":135,"f1em6iow":135,"f9d6ngp":96,"f1p9fo3o":95,"f4nvcsr":122,"fytvj0h":102,"fiecmrf":93,"f1oyuy7b":76,"f11yrjfq":70,"f1tawvau":70,"f15i0q41":82,"flheb9":73,"fp5bl0n":63,"f16mzim2":58,"m1kyhv0u":71,"m1yz4w91":37,"mn4kf0w":48,"m1k38vo8":79,"mm6ba17":40,"mcdvlng":73,"m22sg7f":62,"m6azsdm":68,"mrp649y":53,"m183q2xs":78,"m798612":33,"m1iudzju":42,"m1wd8z8t":60,"m18ytnmh":110,"mq1kczz":61,"m1nphh31":87,"m1by9v4b":44,"m1622xw3":41,"m2pbjmu":70,"mzcf0w":74,"m1mt8byx":50,"mzht3cg":30,"mqn5o1o":67,"m1hj1ga0":78,"mi18a0h":59,"mg5ugqq":126,"m8dawq8":70,"m1nte0of":50,"mlucmdf":42,"mizxmdz":87,"mjqucam":86,"m1jlliw":98,"mt8lk6e":73,"mo2ik1u":75,"m1elugsi":112,"mslita6":88,"m1j7i09v":74,"m1bz497y":119,"mge57p3":101,"m1cbx9ol":24,"m14bddk8":87,"mlya8ra":100,"m1dmhghd":142,"mv5dqha":96,"mxsqvp8":59,"m1vzvphf":32,"mwo37bd":59,"m1nmg4zb":49,"mhlx9o5":88,"m6pm9ka":93,"m1l2fcya":112,"m1uo0obq":98,"m1s7743z":36,"m1te7bar":34,"meq4t2y":90,"mn3495u":70,"mkz4si3":70,"m1b4xi93":59,"m1gyexr0":80,"m1wgl6ad":95,"m1nh2fvn":51,"my4kmxl":91,"m1amkzeq":80,"mjzu8fb":88,"m11atfdz":92,"m1ynxw14":82,"mwa3rpm":26,"m19dbl0r":33,"m198f3rk":124,"mujoyq3":100,"m1j0k0ap":84,"m7fjmbs":122,"m3yp0n2":82,"m2rs2e7":49,"my5t0x4":76,"m18csov":125,"mrj8d4d":99,"m1d7sdom":88,"mrq6d5u":120,"mtgyzie":66,"m1d83ws6":85,"mz7uzkh":49,"m1wnft6z":37,"mofts65":70,"mzz8wmb":88,"m1srhusb":72,"m1pveoe3":88,"mqlcaud":52,"m1lyfovy":68,"m11s2dqu":52,"mr0ohfw":38,"m1hip13t":55,"mi6mpti":22,"m1319tda":29,"m1qzyf4h":60,"m1cwj5bd":72,"m11cmv14":57,"m1xp8srx":135,"mesyh0t":63,"w1db4mw1":47,"w2fsf06":49,"wltjhvj":39,"w1e2a2sn":56,"wf3sg5z":43,"wkce14w":66,"wm1zfzj":72,"wnkrwef":74,"wb7te2h":56,"w7ihdw":56,"w1r5e2gy":45,"wax25wp":45,"w1bfcdng":50,"w1at3lar":50,"wjpvxz":66,"w146rki2":58,"w1ysrgaw":58,"wgsh3n2":66,"w11i9e3k":50,"w1vu5o8p":34,"w1rryx5i":39,"w6g3ur9":39,"w1v57z92":39,"w1xwhhvs":57,"wboja1t":110,"wz7khxx":61,"w1ko9ofr":46,"w10zgtby":47,"wywm45c":45,"wwznpqb":53,"w1yu5jnk":43,"wtgre94":43,"w1bhyeeu":39,"w4kz1qa":47,"wycsn0a":42,"wuswf0j":38,"w6g2foo":38,"w1552fig":46,"w1gwzin3":30,"w8dr5js":62,"w6gm0jj":54,"w84f6t5":54,"w1y8v23v":62,"w1mkkbec":59,"w1jffsx4":46,"w11lfmcs":46,"wkinf7a":42,"w165opua":72,"wntjem2":42,"w14bwwy0":42,"wdnajnh":64,"w1r2z757":72,"wgqlwi3":121,"w1ayjr58":70,"w5rfyd8":71,"wb1qybw":63,"w200fhs":63,"wy07kiu":37,"wglskk3":70,"w1wfmgm":34,"w1j0em9i":33,"wjcub4":33,"w1eomlnt":33,"wkvs3jj":35,"w4ubvw2":34,"w7kxacb":65,"w1fsgf05":38,"wjdza48":46,"w5yrxqb":52,"wcueyzn":90,"w1hk84rw":82,"wlmld7o":90,"wjd03av":134,"w1ko1lwo":99,"w1ko9tia":124,"w9avkik":61,"w1mpw9cy":53,"w1ogcn57":61,"w1617ppl":63,"wyi8ekx":37,"w1prqmmb":45,"wula1a":33,"woybrtd":63,"w10x51ut":33,"w1lnjsbn":39,"wlioxth":69,"w1ejwcp2":33,"wr43z8y":37,"w1hqoeih":63,"w1xffs16":33,"wb5gvwj":63,"wb08q1v":33,"wmjssly":86,"w1i5jo8q":81,"wsu7w3r":63,"w1d8033i":33,"w1oco1g5":83,"wwyppdr":50,"w1ythfnc":61,"w1b87ivr":61,"wsqbojq":50,"wg2dt":98,"wjdc94":50,"w1rgq1xu":50,"wmt77mz":33,"w1c1qiog":39,"w1gjgmhr":47,"w1xgytv5":47,"w1xwpds1":63,"wbw7emd":63,"w4z5kkk":30,"wi0dx":33,"war2vj5":63,"wi73jjm":33,"w1hiqlth":33,"wnnzj7g":79,"w1lfbekr":79,"whj69j9":76,"w3q1sx1":117,"whtdxz0":97,"wnmemch":97,"w138unts":54,"wcbrn6w":84,"w9p0cn4":44,"w1g7l4ky":40,"w1gff68q":40,"w1l75ftf":48,"w16q2mz7":33,"w1t0g91s":33,"weq5ovr":94,"w1msv5kf":47,"wosafxp":33,"wan7gve":87,"w1p5z8b3":107,"wv7un5y":36,"w1qrlc22":47,"wgz6unp":69,"wh5dm58":68,"w6gzvzu":84,"w1ry8wzk":68,"w1luoe4y":38,"wel6ci2":39,"wfd5u66":39,"w17dsmez":47,"wrumfrd":39,"wdcozp0":45,"wepxqc9":37,"wxu5o4r":37,"w1cijyre":75,"wl4fta4":37,"wv0ibx1":37,"w1ylrksj":37,"wdbmw7y":33,"w2otka":37,"wyye0ll":38,"w1nbpkxm":35,"w1cjtyb0":33,"w1dt0gvz":63,"w1tdm7zk":55,"w1mp3iwn":63,"wmf2yq0":58,"w1ayvfi2":46,"w69fo4z":38,"w1yd80zi":49,"wvjjdl1":57,"wc0d57v":41,"w5mlrne":49,"w4d4g67":41,"w6kv6r3":45,"w12tfvl7":35,"w1b6l8de":45,"wgfvrf3":33,"w1swyhd7":33,"w1qjgv35":33,"w16xb4cn":45,"w11vznui":42,"wufnuar":42,"wu9d1mo":58,"w141lwtu":53,"w1tjw31a":61,"w16w0t5o":53,"w1f0rsti":53,"ad9ujs2":34,"a154o9f3":30,"aij108l":42,"a1d5frkh":68,"a1dvz7h4":30,"a1h8fvay":30,"a1mcdgp6":56,"a1frjd4f":24,"a1xdcuaj":35,"axfhjlr":34,"a1uz8ta1":57,"ayglzn4":47,"a1ubsc6v":32,"a1moot1e":35,"a1xfeh04":30,"aiamxly":43,"azmx5qo":34,"a1mzvcts":54,"at2ex9f":32,"amsrcpu":32,"a6h4aib":22,"a1mmcldt":47,"a16arjtb":32,"aiivumq":50,"a15vtee8":90,"a6h3jle":40,"axa6ajr":34,"a17yttqn":34,"a1471m2w":34,"a1izqua0":40,"a1m92agm":24,"a1yqipl2":22,"a14ei20k":22,"a19ulkdy":22,"a6hc50h":26,"a6hcc4j":24,"a1m4r9oh":44,"a1mq7ih4":32,"a1mh6oh3":24,"a1mmaw96":83,"a1mwk0zr":84,"adtw44v":30,"a1ckin58":22,"awgexni":34,"a1y5bmoi":22,"a7if9y":47,"a7holq":22,"a1dujnuc":30,"aopgmef":34,"auzt51l":22,"a7irqq":34,"a6gdkgd":46,"a1mcqs5d":30,"abpi6le":34,"atk2lqm":22,"a12k0pz2":58,"a1elh53q":68,"a1h53ak2":22,"a1dagao5":35,"a7j73t":34,"a1mvepru":22,"a1e8s62j":34,"a23ay9x":22,"a6gzpdd":77,"a1k7j71q":57,"a1mwjbl5":36,"a1mp3f6n":22,"a1mvfo30":22,"a1mwjwb4":34,"a1c6xvv3":42,"a1e8p4nc":30,"a6h3awa":32,"a6gb0aq":22,"a6hhj8o":66,"a6h08n1":47,"a13jbjsw":44,"a1m3j3mz":34,"a6gbo74":30,"a6goubr":34,"a6h1tx1":42,"alxwubd":22,"a1malsdw":30,"a1lwhmmj":32,"a1mjkdwt":32,"aeqp17w":38,"a6hhjt3":22,"a1m8qmem":51,"a8ozo":32,"a6g2uj7":38,"a1lwkjkv":30,"a13j7zju":26,"a7hyh6":30,"a1m3hwvb":22,"a1mzx1vl":22,"a6g8gup":22,"a8p2v":47,"e1lwtfg1":27,"e1tkoab":22,"e1aghhmz":44,"e43thcc":27,"ehb252m":61,"exxpf42":65,"e1255snk":40,"e1kf0bd5":69,"e1hjh5ah":69,"eg0src1":19,"e14o4xoe":61,"efg7enk":66,"e1fefzvd":61,"e11oipb8":40,"e1608ge8":62,"e1xv3nli":55,"e1p7owfb":45,"e162tyyt":62,"e1q35jt":81,"epbf0l":78,"eu1hzpz":62,"e132nqva":71,"eaku4xn":73,"eo1jzd2":62,"efm20cx":72,"e1mzny":73,"edwojzp":61,"e17q6gs":57,"ejwcjuq":54,"eeihfr":32,"e7seaql":27,"eeyffiw":46,"e6s6ycu":34,"e17hhcq7":52,"e6je9sg":61,"epj9mid":42,"e4c4fqk":45,"q5mtuo":121,"qi3atx3":120,"q5x6tq":111,"q513r9w":156,"qghtgb6":157,"q55zco7":133,"q4w5dxa":138,"qgejivw":133,"q5puk7":154,"q56o90d":109,"cg2aa32":90,"cs5aq7e":97,"c1mrwe2u":91,"c1mcdgp6":84,"c12yndmx":72,"c1dr8y82":58,"c1w1p1wv":95,"c1l41hdj":82,"c10nrmb2":104,"cktuqk8":117,"chvb569":95,"c1ysr0yq":114,"c63hywb":53,"c95k7af":87,"c1ecp419":100,"c12eac1":125,"c1309lk0":122,"c3sfokn":81,"c1fvjda6":110,"c1nrl6k9":99,"c110fj8x":77,"c1n4op1a":124,"cbvtupq":117,"cgysl81":85,"ceq5ovr":70,"c7j06e":128,"c1t7fle7":106,"ceqp17w":84,"c1bjqh5g":108,"c67ogzy":115,"c2cbp3a":84,"capddtj":76,"c8p2v":79,"q5o721":90,"q5o722":93,"q5o723":87,"q5o724":92,"q5o725":103,"q5o726":106,"q5o727":110,"q5o728":68,"q5o729":115,"q5o72v":114,"q5o72w":110,"q5o72x":91,"q5o72y":101,"q5o72z":99,"q5o730":101,"q5o731":130,"q5o732":107,"q5o733":115,"q5o734":115,"q5o73q":114,"q5o73r":152,"q5o73s":111,"q5o73t":91,"q5o73v":129,"q5o73w":91};
+const fqk=(t,k)=>FQ[t+hash(k)]||0;
+F.forEach(x=>x.fq=fqk("f",x.q));M.forEach(x=>x.fq=fqk("m",x.q));W.forEach(x=>x.fq=fqk("w",x.ti));E.forEach(x=>x.fq=fqk("q",x.id));
+AR.forEach(x=>x.fq=fqk("a",x.n));EV.forEach(x=>x.fq=fqk("e",x.t));CZ.forEach(x=>x.fq=fqk("c",x.t));CT.forEach(x=>x.fq=fqk("q",x.id));
+const byF=a=>a.slice().sort((p,q)=>q.fq-p.fq); // 点の高い順。同じ点なら講義の順のまま
+let oms=ld("bk-om",{}),fsn=ld("bk-fsn",{}); // 形式ごとの順番の選択と、頻出度順でもう解いた問題
+if(oms.flash===undefined)oms.flash="s"; // 一問一答は、はじめはシャッフル
+const om=m=>oms[m]==="f";
+const omNote=m=>om(m)?'<p class="omn">頻出度順：講義で繰り返された内容と課題、配布資料に出る回数、美術史での一般的な重要度をもとに、上から並べています。</p>':"";
+const omHTML=(m,t,q)=>`<div class="chips oms${q?" fl":""}" role="group" aria-label="出題の順番"><span class="mu">順番</span>${(m==="flash"?[["","講義の順"],["s","シャッフル"],["f","頻出度順"]]:[["",t],["f","頻出度順"]]).map(([k,n])=>`<button class="chip" data-om="${m}:${k}" aria-pressed="${(oms[m]||"")===k}">${n}</button>`).join("")}</div>${q?"":omNote(m)}`;
+/* ★の数。形式ごとに、上から2割が★3つ、次の4割が★2つ */
+const fcut={};
+const fstar=(m,v)=>{
+  if(!om(m))return "";
+  const c=fcut[m]=fcut[m]||(()=>{const a=(m==="flash"?F:m==="mcq"?M.concat(W,AR):m==="order"?W.concat(AR,EV):m==="cloze"?CZ:EA).map(x=>x.fq).sort((p,q)=>q-p);return [a[Math.floor(a.length*.2)],a[Math.floor(a.length*.6)]]})();
+  const n=v>=c[0]?3:v>=c[1]?2:1;return `<span class="fst" role="img" aria-label="頻出度 3段階の${n}">頻出度 ${"★".repeat(n)}<i>${"★".repeat(3-n)}</i></span>`;
+};
+/* まだ解いていないものを、点の高い順に先へ出す。全部解いたら最初に戻る */
+const fdone=(ids,k)=>{fsn[k]=[...new Set([...(fsn[k]||[]),...ids])];sv("bk-fsn",fsn)};
+const fid=x=>x.fi||x.key||x.id;
+const ftodo=(a,k)=>{const s=new Set(fsn[k]||[]),b=byF(a),n=b.filter(x=>!s.has(fid(x)));if(!n.length&&b.length){delete fsn[k];sv("bk-fsn",fsn);return b}return n.concat(b.filter(x=>s.has(fid(x))))};
+const frest=(a,k)=>{const s=new Set(fsn[k]||[]),n=a.filter(x=>s.has(fid(x))).length;return n&&n<a.length?`<p class="omn">前の続きから出します（解いた ${n} / ${a.length}）。<button class="btn sm" data-fz="${esc(k)}">いちばん上からやり直す</button></p>`:""};
+let S={mode:"flash",weak:false,order:null,view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{},ot:"works",on:"5",ok:"all",oq:null,cz:null,eg:"k",ei:-1,nt:"all",nq:""};
 document.addEventListener("touchstart",()=>{},{passive:true}); // iPhone で押している間の :active を効かせる
 let marks=ld("bk-marks",{}),mst=ld("bk-mst",{c:0,n:0}),drafts=ld("bk-drafts",{});
 let mng=ld("bk-mng",{}); // 四択で間違えた問題
+if(oms.flash==="s")S.order=shuf(F.map(x=>x.id));
 let armed=false;
 
 const stats=()=>{
@@ -949,13 +978,14 @@ const flist=()=>{
   let a=F;
   if(S.weak)a=a.filter(x=>marks[x.id]!==1);
   if(S.sub){const s=new Set(S.sub);a=a.filter(x=>s.has(x.id))}
-  if(S.order){const o=new Map(S.order.map((id,i)=>[id,i]));a=a.slice().sort((p,q)=>(o.get(p.id)??0)-(o.get(q.id)??0))}
-  return a;
+  if(oms.flash==="s"&&S.order){const o=new Map(S.order.map((id,i)=>[id,i]));a=a.slice().sort((p,q)=>(o.get(p.id)??0)-(o.get(q.id)??0))}
+  return om("flash")?byF(a):a;
 };
 const flash=()=>{
   const all=F,kn=all.filter(x=>marks[x.id]===1).length,a=flist();
-  const tools=`<div class="tools"><label class="sw"><input type="checkbox" id="weak"${S.weak?" checked":""}> 覚えたカードを隠す</label><button class="btn sm" id="shuf">${S.order?"順番に戻す":"シャッフル"}</button><button class="btn sm" id="view">${S.view==="card"?"一覧で見る":"カードで見る"}</button><button class="btn sm" id="reset">すべてのカードの記録を消す</button></div>`;
+  const tools=`<div class="tools"><label class="sw"><input type="checkbox" id="weak"${S.weak?" checked":""}> 覚えたカードを隠す</label><button class="btn sm" id="view">${S.view==="card"?"一覧で見る":"カードで見る"}</button><button class="btn sm" id="reset">すべてのカードの記録を消す</button></div>${omNote("flash")}`;
   const prog=`<div class="prog"><div class="bar"><i style="width:${all.length?kn/all.length*100:0}%"></i></div><span>覚えた ${kn} / ${all.length}</span></div>`;
+  const top=omHTML("flash",0,1);
   const rated=Object.values(S.sess);
   if(S.view==="card"&&rated.length&&a.every(x=>S.sess[x.id])){
     const ok=rated.filter(v=>v===1).length,ng=rated.length-ok;
@@ -964,14 +994,14 @@ const flash=()=>{
     <div class="acts"><button class="btn pri" id="redoweak"${ng?"":" disabled"}>「もう一度」の ${ng} 枚を復習</button><button class="btn" id="restart">最初からやり直す</button></div>${prog}</div>`+tools;
     return;
   }
-  if(!a.length){$("#panel").innerHTML=`<div class="card"><p class="q">出題するカードがありません</p><p class="lead">「覚えたカードを隠す」を外すと、覚えたカードも出てきます。</p>${prog}</div>`+tools;return}
+  if(!a.length){$("#panel").innerHTML=`<div class="card">${top}<p class="q">出題するカードがありません</p><p class="lead">「覚えたカードを隠す」を外すと、覚えたカードも出てきます。</p>${prog}</div>`+tools;return}
   if(S.view==="list"){
-    $("#panel").innerHTML=`<div class="card"><p class="lead">${a.length}問。問題を押すと答えが開きます。</p>${prog}<ol class="list">${a.map(x=>`<li><details><summary><span class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${st(x)}</span>${esc(x.q)}${thumbs(x)}</summary><p>${esc(x.a)}</p>${figs(x.pk)}</details></li>`).join("")}</ol></div>`+tools;
+    $("#panel").innerHTML=`<div class="card">${top}<p class="lead">${a.length}問。問題を押すと答えが開きます。</p>${prog}<ol class="list">${a.map(x=>`<li><details><summary><span class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${fstar("flash",x.fq)}${st(x)}</span>${esc(x.q)}${thumbs(x)}</summary><p>${esc(x.a)}</p>${figs(x.pk)}</details></li>`).join("")}</ol></div>`+tools;
     return;
   }
   if(S.fi>=a.length)S.fi=0;
   const x=a[S.fi],done=a.filter(v=>S.sess[v.id]).length,pct=Math.round(done/a.length*100),dis=S.show?"":" disabled";
-  $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${st(x)}${rest(x).length&&!S.show?'<span class="hasimg">答えに画像あり</span>':""}<span class="pos">${done} / ${a.length} 枚を評価済み</span></div>
+  $("#panel").innerHTML=`<div class="card">${top}<div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${fstar("flash",x.fq)}${st(x)}${rest(x).length&&!S.show?'<span class="hasimg">答えに画像あり</span>':""}<span class="pos">${done} / ${a.length} 枚を評価済み</span></div>
   <div class="sbar"><div class="row"><span>カード ${S.fi+1} / ${a.length}</span><span>${pct}%</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="このセッションの進み具合"><i style="width:${pct}%"></i></div></div>
   <div class="face${S.anim?" flip":""}" role="group" aria-label="カード ${S.fi+1} / ${a.length}">
   <p class="q">${esc(x.q)}</p>
@@ -1014,17 +1044,18 @@ const again=k=>{const t=k[0],v=k.slice(2);if(t==="m")return M.find(x=>x.key===k)
 M.forEach(x=>x.key="m:"+hash(x.q));
 const MT={all:"すべて",terms:"用語・概念・技法",works:"作品の作者・所在",kw:"作品とキーワード",year:"制作年",who:"人物当て",write:"作者名を書く（入力）"};
 const MP={all:()=>M.concat(W.map(mixed),AR.map(genN)),terms:()=>M,works:()=>W.flatMap(w=>hasP(w)?[genW(w),genP(w)]:[genW(w)]),kw:()=>W.map(w=>(clue(w)&&Math.random()<.5?genR:genK)(w)),year:()=>W.filter(w=>yr(w.y)).map(genY),who:()=>AR.map(genN),write:()=>W.map(genI),weak:()=>Object.keys(mng).map(again).filter(Boolean)};
-const pool=()=>MP[S.mt]();
+const fqm=x=>x.fq??(x.key[0]==="n"?fqk("a",x.key.slice(2)):fqk("w",x.key.slice(2)));
+const pool=()=>{const a=MP[S.mt]();a.forEach(x=>{x.fq=fqm(x);x.fi=(S.mt==="all"||S.mt==="kw")&&!/^[mn]/.test(x.key)?"w"+x.key.slice(1):x.key});return a};
 const mk=x=>({im:"",e:"",...x,o:x.inp?[]:shuf(x.c)});
-const startM=list=>{S.mq={qs:list.map(mk),i:0,p:[],r:[]}};
-const fresh=()=>{const p=shuf(pool());startM(p.slice(0,S.mn==="all"?p.length:+S.mn))};
+const startM=list=>{S.mq={fk:"m"+S.mt,qs:list.map(mk),i:0,p:[],r:[]}};
+const fresh=()=>{const p=om("mcq")?ftodo(pool(),"m"+S.mt):shuf(pool());startM(p.slice(0,S.mn==="all"?p.length:+S.mn))};
 const mreset=()=>`<div class="tools"><span class="mu">四択の正答率：${mst.n?`${Math.round(mst.c/mst.n*100)}%（${mst.n}問中 ${mst.c}問正解）`:"まだ記録がありません"}</span><button class="btn sm" id="mzero"${mst.n?"":" disabled"}>正答率をリセット</button></div>`;
 const mcq=()=>{
   const m=S.mq;
   if(!m){
     const wn=Object.keys(mng).length;if(S.mt==="weak"&&!wn)S.mt="all";
     const n=pool().length;
-    $("#panel").innerHTML=`<div class="card"><p class="q">四択で腕試し</p><p class="lead">全範囲から ${n} 問を出題できます。</p>
+    $("#panel").innerHTML=`<div class="card"><p class="q">四択で腕試し</p><p class="lead">全範囲から ${n} 問を出題できます。</p>${omHTML("mcq","ランダム")}${om("mcq")?frest(pool(),"m"+S.mt):""}
     <div class="form"><label>問題数<select id="mn"><option value="10">10問</option><option value="20">20問</option><option value="all">全部</option></select></label>
     <label>出題タイプ<select id="mt">${Object.entries(MT).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}${wn?`<option value="weak">前に間違えた問題（${wn}問）</option>`:""}</select></label></div>
     <div class="acts"><button class="btn pri" id="go"${n?"":" disabled"}>出題する</button></div></div>`+mreset();
@@ -1041,7 +1072,7 @@ const mcq=()=>{
   const x=m.qs[m.i],a=m.p[m.i],done=a!==undefined,right=m.r[m.i];
   const body=x.inp?(done?`<p class="lead">あなたの答え：${esc(a)||"（空欄）"}</p>`:`<form class="form" id="wf"><label class="grow">作者名<input id="wi" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label></form><p class="hint" id="wh" hidden>手がかり：${esc(x.h.join("、"))}</p><div class="acts"><button class="btn pri" type="submit" form="wf">答え合わせ</button><button class="btn" id="hint">手がかりを見る</button><button class="btn" id="quit">やめる</button></div>`)
     :`<div class="opts${x.ot?" op":""}">${x.o.map((o,i)=>{let c="opt";if(done){if(o===x.c[0])c+=" ok";else if(i===a)c+=" ng"}return `<button class="${c}" data-i="${i}"${done?" disabled":""}><span class="n">${i+1}</span>${x.ot?th(x.ot[o]==="-"?"":x.ot[o],"画像なし"):""}<span>${esc(o)}</span>${right&&o===x.c[0]?STAR:""}</button>`}).join("")}</div>`;
-  $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}<span class="pos">${m.i+1} / ${N}</span></div>
+  $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${fstar("mcq",x.fq)}<span class="pos">${m.i+1} / ${N}</span></div>
   <p class="q">${esc(x.q)}</p>
   ${ask(x,done)}${body}
   ${done?`<div class="ans"><div class="res"><span class="lb ${right?"okc":"ngc"}">${right?"正解"+(x.inp?"　"+esc(x.c[0]):""):"不正解　正解は「"+esc(x.c[0])+"」"}</span>${right&&x.inp?STAR:""}</div>${x.e?`<p>${esc(x.e)}</p>`:""}${figs(rest(x))}${x.im&&!x.pk.length?`<p><a href="${img(x.im)}" target="_blank" rel="noopener">作品の画像を検索する</a></p>`:""}</div><div class="acts"><button class="btn pri" id="mnext">${m.i+1<N?"次の問題":"結果を見る"}</button>${x.inp&&!right&&a.trim()?'<button class="btn" id="mfix">合っていたので正解にする</button>':""}<button class="btn" id="quit">やめる</button></div>`:x.inp?"":'<p class="hint">キー操作：1〜4 で解答、Enter で次へ</p>'}</div>`;
@@ -1061,28 +1092,29 @@ const keep=(x,ok)=>{if(!x.key)return;if(ok)delete mng[x.key];else mng[x.key]=1;s
 const answer=i=>{
   const m=S.mq,x=m.qs[m.i];if(!x||m.p[m.i]!==undefined||!x.inp&&i>=x.o.length)return;
   const ok=x.inp?nameOK(i,x.c[0]):x.o[i]===x.c[0];m.p[m.i]=i;m.r[m.i]=ok;
-  mst.n++;if(ok)mst.c++;sv("bk-mst",mst);keep(x,ok);render();
+  mst.n++;if(ok)mst.c++;sv("bk-mst",mst);keep(x,ok);if(om("mcq")&&x.key)fdone([fid(x)],m.fk);render();
   if(x.inp){say(ok?"正解":"不正解　正解は"+x.c[0]);$("#mnext").focus({preventScroll:true})}
 };
 
 /* ===== 時代並べ替え ===== */
 const OT={works:["作品の制作年","作品を、制作年の古い順に押してください","いちばん古いと思う作品"],birth:["画家の生年","人物を、生まれた年の早い順に押してください","いちばん早く生まれたと思う人"],event:["歴史の出来事","出来事を、起こった順に押してください","最初に起こったと思う出来事"]};
 const OK={all:"すべて","絵画":"絵画","彫刻":"彫刻","建築":"建築","版画":"版画・素描"};
-const osrc=()=>S.ot==="birth"?AR.filter(a=>yr(a.b)).map(a=>({id:"b"+a.n,n:a.n,y:`${a.b}–${a.d}`,iv:yr(a.b),pk:apic(a),s:a.sc,kw:a.g}))
-  :S.ot==="event"?EV.map(e=>({id:"e"+e.t,n:e.t,y:e.y+"年",iv:[e.y,e.y],pk:e.pk,s:"",kw:e.s}))
-  :W.filter(w=>yr(w.y)&&(S.ok==="all"||w.kind===S.ok||S.ok==="版画"&&w.kind==="素描")).map(w=>({id:"w"+w.ti,n:`《${w.ti}》`,y:w.y,iv:yr(w.y),pk:w.wk,s:w.ar,kw:w.kw.join("、"),kd:w.kind,ks:w.kw}));
+const osrc=()=>S.ot==="birth"?AR.filter(a=>yr(a.b)).map(a=>({fq:a.fq,id:"b"+a.n,n:a.n,y:`${a.b}–${a.d}`,iv:yr(a.b),pk:apic(a),s:a.sc,kw:a.g}))
+  :S.ot==="event"?EV.map(e=>({fq:e.fq,id:"e"+e.t,n:e.t,y:e.y+"年",iv:[e.y,e.y],pk:e.pk,s:"",kw:e.s}))
+  :W.filter(w=>yr(w.y)&&(S.ok==="all"||w.kind===S.ok||S.ok==="版画"&&w.kind==="素描")).map(w=>({fq:w.fq,id:"w"+w.ti,n:`《${w.ti}》`,y:w.y,iv:yr(w.y),pk:w.wk,s:w.ar,kw:w.kw.join("、"),kd:w.kind,ks:w.kw}));
 let oseen=new Set(),ord=ld("bk-ord",{c:0,n:0});
+const okey=()=>"o"+S.ot+(S.ot==="works"?S.ok:"");
 /* 年の幅が重ならないものだけを1組にする（順番が決まらない組を出さない）。まだ出ていないものを先に使う */
 const opick=n=>{
-  const src=osrc(),g=S.ot==="works"&&S.ok==="all"?3:1;let best=[];
-  for(let t=0;t<30&&best.length<n;t++){
-    const p=[];for(const x of shuf(src).sort((a,b)=>oseen.has(a.id)-oseen.has(b.id)))if(p.length<n&&p.every(v=>apart(v.iv,x.iv,g))&&(S.ok!=="all"||p.filter(v=>v.s&&v.s===x.s).length<2))p.push(x);
+  const top=om("order"),src=top?ftodo(osrc(),okey()):osrc(),g=S.ot==="works"&&S.ok==="all"?3:1;let best=[];
+  for(let t=0;t<(top?1:30)&&best.length<n;t++){
+    const p=[];for(const x of top?src:shuf(src).sort((a,b)=>oseen.has(a.id)-oseen.has(b.id)))if(p.length<n&&p.every(v=>apart(v.iv,x.iv,g))&&(S.ok!=="all"||p.filter(v=>v.s&&v.s===x.s).length<2))p.push(x);
     if(p.length>best.length)best=p;
   }
-  best.forEach(x=>oseen.add(x.id));if(src.every(x=>oseen.has(x.id)))oseen.clear();
+  if(!top)best.forEach(x=>oseen.add(x.id));if(src.every(x=>oseen.has(x.id)))oseen.clear();
   return shuf(best);
 };
-const onew=its=>{its=its||opick(+S.on);S.oq={t:S.ot,its,tap:[],done:false,chk:false,wr:{},ask:S.ot==="works"?shuf([...its.keys()]).slice(0,2):[]}};
+const onew=its=>{its=its||opick(+S.on);S.oq={fk:okey(),t:S.ot,its,tap:[],done:false,chk:false,wr:{},ask:S.ot==="works"?shuf([...its.keys()]).slice(0,2):[]}};
 const oright=o=>[...o.its.keys()].sort((a,b)=>o.its[a].iv[0]-o.its[b].iv[0]);
 const oreset=()=>`<div class="tools"><span class="mu">全部の順番が合った割合：${ord.n?`${Math.round(ord.c/ord.n*100)}%（${ord.n}組中 ${ord.c}組）`:"まだ記録がありません"}</span><button class="btn sm" id="ozero"${ord.n?"":" disabled"}>記録をリセット</button></div>`;
 const ohint=o=>o.tap.length===o.its.length?"全部に番号がつきました。直したいカードは、もう一度押すと外せます。":o.tap.length?`次は${o.tap.length+1}番目です。もう一度押すと取り消せます。`:OT[o.t][2]+"から押します。";
@@ -1090,6 +1122,7 @@ const order=()=>{
   const o=S.oq;
   if(!o){
     $("#panel").innerHTML=`<div class="card"><p class="q">時代の順に並べよう</p><p class="lead">古いと思う順にカードを押すと、番号がつきます。作品の問題では、最後に作者と特徴も書きます。</p>
+    ${omHTML("order","ランダム")}${om("order")?frest(osrc(),okey()):""}
     <div class="form"><label>並べるもの<select id="ot">${Object.entries(OT).map(([k,t])=>`<option value="${k}">${t[0]}</option>`).join("")}</select></label><label>数<select id="on">${[4,5,6,8].map(n=>`<option value="${n}">${n}つ</option>`).join("")}</select></label>${S.ot==="works"?`<label>作品の種類<select id="ok">${Object.entries(OK).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></label>`:""}</div>
     <div class="acts"><button class="btn pri" id="ogo">出題する</button></div></div>`+oreset();
     $("#ot").value=S.ot;$("#on").value=S.on;if($("#ok"))$("#ok").value=S.ok;return;
@@ -1103,7 +1136,7 @@ const order=()=>{
   }
   const r=oright(o),all=r.every((v,i)=>o.tap[i]===v),hit=r.filter((v,i)=>o.tap[i]===v).length,hide=i=>o.ask.includes(i)&&!o.chk,sh=o.sh;o.sh=false;
   $("#panel").innerHTML=`<div class="card">${head}<div class="res"><span class="lb ${all?"okc":"ngc"}">${all?"全部正解":`${o.its.length}つのうち ${hit}つの位置が合っています`}</span>${all?STAR:""}</div>
-  <ol class="ora">${r.map((v,i)=>{const x=o.its[v],at=o.tap.indexOf(v);return `<li class="${at===i?"ok"+(sh?" kira":""):"ng"}"><span class="nn">${i+1}</span>${th(x.pk,x.kd||"画像なし")}<div><b class="yy">${esc(x.y)}</b><br><b>${esc(x.n)}</b>${x.s?`<br>${hide(v)?'<span class="mu">作者は下で答えます</span>':esc(x.s)}`:""}${hide(v)?"":`<br><span class="mu">${esc(x.kw)}</span>`}${at===i?"":`<br><span class="lb">あなたは${at+1}番目</span>`}</div>${at===i?STAR:""}</li>`}).join("")}</ol>
+  <ol class="ora">${r.map((v,i)=>{const x=o.its[v],at=o.tap.indexOf(v);return `<li class="${at===i?"ok"+(sh?" kira":""):"ng"}"><span class="nn">${i+1}</span>${th(x.pk,x.kd||"画像なし")}<div><b class="yy">${esc(x.y)}</b><br><b>${esc(x.n)}</b>${fstar("order",x.fq)}${x.s?`<br>${hide(v)?'<span class="mu">作者は下で答えます</span>':esc(x.s)}`:""}${hide(v)?"":`<br><span class="mu">${esc(x.kw)}</span>`}${at===i?"":`<br><span class="lb">あなたは${at+1}番目</span>`}</div>${at===i?STAR:""}</li>`}).join("")}</ol>
   ${o.ask.length?`<div class="ans"><p class="lead">仕上げに、次の2点の作者と特徴を書きます。</p>${o.ask.map((v,j)=>{const x=o.its[v],a=o.wr["a"+j]||"",f=o.wr["f"+j]||"",ok=o.chk&&nameOK(a,x.s);
     return `<div class="aw"><p><b>${esc(x.n)}</b>（${esc(x.y)}）</p>${o.chk?`<div class="res"><span class="lb ${ok?"okc":"ngc"}">${ok?"正解":"不正解"}　${esc(x.s)}</span>${ok?STAR:""}</div><p class="mu">あなたの答え：${esc(a)||"（空欄）"}${f?"　"+esc(f):""}</p><div class="kws">${x.ks.map(k=>`<span class="kw${f.includes(k)?" on":""}">${esc(k)}</span>`).join("")}</div>`
     :`<div class="form"><label>作者<input type="text" data-w="a${j}" value="${esc(a)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label class="grow">特徴<input type="text" data-w="f${j}" value="${esc(f)}" autocomplete="off" placeholder="思い出せる語を並べる"></label></div>`}</div>`}).join("")}
@@ -1127,7 +1160,7 @@ const oupd=()=>{ // 番号だけを書きかえる（描き直すと、絵の動
   $("#ochk").disabled=o.tap.length<o.its.length;$("#oclr").disabled=!o.tap.length;$("#oh").textContent=ohint(o);
 };
 const otap=i=>{const o=S.oq,k=o.tap.indexOf(i);if(k<0)o.tap.push(i);else o.tap.splice(k,1);oupd();say(ohint(o))};
-const ograde=()=>{const o=S.oq,r=oright(o);o.done=true;o.sh=true;ord.n++;if(r.every((v,i)=>o.tap[i]===v))ord.c++;sv("bk-ord",ord)};
+const ograde=()=>{const o=S.oq,r=oright(o);o.done=true;o.sh=true;ord.n++;if(r.every((v,i)=>o.tap[i]===v))ord.c++;sv("bk-ord",ord);if(om("order"))fdone(o.its.map(x=>x.id),o.fk)};
 
 /* ===== 語群穴埋め ===== */
 const KN="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ";
@@ -1138,19 +1171,20 @@ const cstart=(i,fix)=>{ // fix＝正解だった空欄の番号。間違えた�
   S.cz={i,w:fix?z.w:shuf([...c.a,...c.d]),a:c.a.map((_,k)=>fix&&fix.includes(k)?z.a[k]:null),fix:fix||[],sel:0,done:false};
   S.cz.sel=Math.max(0,S.cz.a.indexOf(null));
 };
-const cnext=()=>{const n=CZ.length,f=k=>CZ[k%n],i=S.cz?S.cz.i:-1;for(let k=1;k<=n;k++)if(!clz[f(i+k).id])return (i+k)%n;for(let k=1;k<=n;k++)if(clz[f(i+k).id].b<f(i+k).a.length)return (i+k)%n;return (i+1)%n};
+const cord=()=>om("cloze")?byF(CZ).map(c=>CZ.indexOf(c)):[...CZ.keys()]; // 題を並べる順
+const cnext=()=>{const o=cord(),n=o.length,g=k=>o[k%n],i=S.cz?o.indexOf(S.cz.i):-1;for(let k=1;k<=n;k++)if(!clz[CZ[g(i+k)].id])return g(i+k);for(let k=1;k<=n;k++){const c=CZ[g(i+k)];if(clz[c.id].b<c.a.length)return g(i+k)}return g(i+1)};
 const cst=c=>{const r=clz[c.id],n=c.a.length;return !r?"":r.b===n?'<span class="st ok">満点</span>':`<span class="st ng">${r.b} / ${n}</span>`};
 const creset=()=>`<div class="tools"><span class="mu">満点の題：${cfull()} / ${CZ.length}</span><button class="btn sm" id="czero"${Object.keys(clz).length?"":" disabled"}>記録をリセット</button></div>`;
 const cloze=()=>{
   const z=S.cz;
   if(!z){
-    $("#panel").innerHTML=`<div class="card"><p class="q">語群から選んで、文を完成させよう</p><p class="lead">全${CZ.length}題。語群には、使わない語もまざっています。</p><div class="acts"><button class="btn pri" id="cgo">${Object.keys(clz).length?"続きから解く":"最初の題から解く"}</button></div>
-    <div class="tl">${CZ.map((c,i)=>`<button class="opt" data-cz="${i}"><span>${esc(c.t)}<small>${tag(c.l)}　空欄${c.a.length}</small></span>${cst(c)}</button>`).join("")}</div></div>`+creset();return;
+    $("#panel").innerHTML=`<div class="card"><p class="q">語群から選んで、文を完成させよう</p><p class="lead">全${CZ.length}題。語群には、使わない語もまざっています。</p>${omHTML("cloze","講義の順")}<div class="acts"><button class="btn pri" id="cgo">${Object.keys(clz).length?"続きから解く":"最初の題から解く"}</button></div>
+    <div class="tl">${cord().map(i=>[CZ[i],i]).map(([c,i])=>`<button class="opt" data-cz="${i}"><span>${esc(c.t)}<small>${tag(c.l)}　空欄${c.a.length}</small>${fstar("cloze",c.fq)}</span>${cst(c)}</button>`).join("")}</div></div>`+creset();return;
   }
   const c=CZ[z.i],N=c.a.length,v=k=>z.a[k]===null?"":z.w[z.a[k]],hit=c.a.filter((a,k)=>v(k)===a).length,sh=z.sh;z.sh=false;
   const gap=k=>{const ok=v(k)===c.a[k];return z.done||z.fix.includes(k)?`<span class="bl ${ok?"ok"+(sh&&!z.fix.includes(k)?" kira":""):"ng"}"><small>${k+1}</small>${ok||!v(k)?"":`<s>${esc(v(k))}</s>`}${esc(c.a[k])}${ok&&sh&&!z.fix.includes(k)?STAR:""}</span>`:`<button class="bl" data-b="${k}"></button>`};
   const pic=`<div class="czp">${ask({q:"",pk:c.p,pn:{}},z.done)}</div>`; // 答え合わせのあとは、光る空欄がすぐ見えるように、絵を文の下へ回す
-  $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(c.l)}</span>${cst(c)}<span class="pos">${z.i+1} / ${CZ.length} 題</span></div><p class="q">${esc(c.t)}</p>
+  $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(c.l)}</span>${fstar("cloze",c.fq)}${cst(c)}<span class="pos">${cord().indexOf(z.i)+1} / ${CZ.length} 題</span></div><p class="q">${esc(c.t)}</p>
   ${z.done?"":pic}
   ${z.done?`<div class="ans"><div class="res"><span class="lb ${hit===N?"okc":"ngc"}">${hit} / ${N}　${hit===N?"全部正解":"赤い空欄を見直しましょう"}</span>${hit===N?STAR:""}</div></div>`:""}
   <p class="cz">${c.g.map((t,i)=>i%2?gap((i-1)/2):esc(t)).join("")}</p>
@@ -1200,7 +1234,7 @@ const grade=async id=>{
 };
 if(window.claude&&claude.use)claude.use("sample").then(f=>{AI=f;if(f)document.querySelectorAll("[data-ai]").forEach(b=>b.hidden=false)}).catch(()=>{});
 const cmpT=x=>`<div class="scroll"><table class="cmp"><thead><tr><th>くらべる点</th><th>${esc(x.A)}</th><th>${esc(x.B)}</th></tr></thead><tbody>${x.v.map(r=>`<tr>${r.map(t=>`<td>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-const esHTML=x=>`<article class="card es" id="es-${x.id}"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}<span class="pos">目安 ${x.n}字</span></div>
+const esHTML=x=>`<article class="card es" id="es-${x.id}"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${fstar("essay",x.fq)}<span class="pos">目安 ${x.n}字</span></div>
 <h2>${esc(x.tt)}</h2><p class="lead">${esc(x.q)}</p>${ask(x,S.open[x.id])}
 <textarea id="d-${x.id}" data-id="${x.id}" rows="7" placeholder="ここに答案を書く" aria-label="${esc(x.tt)}の答案"></textarea>
 <div class="cnt" id="c-${x.id}"></div><div class="kws" id="k-${x.id}"></div>
@@ -1213,12 +1247,16 @@ const upd=x=>{
 };
 const fill=x=>{$("#d-"+x.id).value=drafts[x.id]||"";upd(x)};
 const wrote=x=>(drafts[x.id]||"").trim();
+const eord=a=>om("essay")?byF(a).map(x=>a.indexOf(x)):[...a.keys()]; // 題を並べる順
+const estep=d=>{const o=eord(CT),n=o.length;S.ei=o[(o.indexOf(S.ei)+d+n)%n]};
 const essay=()=>{
-  const c=S.eg==="c"&&CT.length>0,a=c?CT:E,list=c?[CT[S.ei]]:E;
+  const c=S.eg==="c"&&CT.length>0,a=c?CT:E;if(S.ei<0)S.ei=eord(CT)[0];
+  const o=eord(a),list=c?[CT[S.ei]]:o.map(i=>E[i]);
   $("#panel").innerHTML=`<div class="card"><p class="q">記述・課題の答案練習</p><p class="lead">答案を書くと、字数と採点の目安になるキーワードの網羅を自動でチェックします。書いた答案はこのブラウザに保存されます。</p>
   ${CT.length?`<div class="chips"><button class="chip" data-eg="k" aria-pressed="${!c}">課題　${E.length}題</button><button class="chip" data-eg="c" aria-pressed="${c}">くらべて書く　${CT.length}題</button></div>`:""}
-  <div class="form"><label class="grow">題を選ぶ<select id="ej">${c?"":'<option value="">押すと、その題まで移動します</option>'}${a.map((x,i)=>`<option value="${i}">${esc(x.tt)}${wrote(x)?"（書きかけあり）":""}</option>`).join("")}</select></label></div></div>`
-  +list.map(esHTML).join("")+(c?`<div class="acts"><button class="btn" id="eprev">前の題</button><button class="btn pri" id="enext">次の題</button><span class="mu">${S.ei+1} / ${CT.length}</span></div>`:"");
+  ${omHTML("essay","講義の順")}
+  <div class="form"><label class="grow">題を選ぶ<select id="ej">${c?"":'<option value="">押すと、その題まで移動します</option>'}${o.map(i=>[a[i],i]).map(([x,i])=>`<option value="${i}">${esc(x.tt)}${wrote(x)?"（書きかけあり）":""}</option>`).join("")}</select></label></div></div>`
+  +list.map(esHTML).join("")+(c?`<div class="acts"><button class="btn" id="eprev">前の題</button><button class="btn pri" id="enext">次の題</button><span class="mu">${o.indexOf(S.ei)+1} / ${CT.length}</span></div>`:"");
   if(c)$("#ej").value=S.ei;list.forEach(fill);
 };
 
@@ -1378,6 +1416,8 @@ document.addEventListener("click",e=>{
   if(d.nt){nopen(d.nt,d.hl);return}
   if(d.cz){cstart(+d.cz);render();up();return}
   if(d.ct){S.mode="essay";S.eg="c";S.ei=+d.ct;render();up();return}
+  if(d.om){const [k,v]=d.om.split(":");oms[k]=v;sv("bk-om",oms);if(k==="flash"){S.order=v==="s"?shuf(F.map(x=>x.id)):null;S.fi=0;S.show=false;S.sess={};S.sub=null}if(k==="essay")S.ei=-1;render();const n=document.querySelector(`[data-om="${d.om}"]`);if(n)n.focus({preventScroll:true});say(b.textContent+"にしました");return}
+  if(d.fz){delete fsn[d.fz];sv("bk-fsn",fsn);render();say("いちばん上から出題します");return}
   if(d.eg){S.eg=d.eg;render();return}
   if(d.ai){grade(d.ai);return}
   if(d.y){ltip(d.y);return}
@@ -1395,7 +1435,6 @@ document.addEventListener("click",e=>{
     again:()=>mark(2),
     next:()=>step(1),
     prev:()=>step(-1),
-    shuf:()=>{S.order=S.order?null:shuf(F.map(x=>x.id));S.fi=0;S.show=false},
     view:()=>{S.view=S.view==="card"?"list":"card"},
     reset:()=>{if(!armed){armed=true;b.textContent="もう一度押すと消去";return "stay"}F.forEach(x=>delete marks[x.id]);sv("bk-marks",marks);newSess()},
     mzero:()=>{if(!armed){armed=true;b.textContent="もう一度押すとリセット";return "stay"}mst={c:0,n:0};sv("bk-mst",mst);say("正答率をリセットしました")},
@@ -1420,8 +1459,8 @@ document.addEventListener("click",e=>{
     clist:()=>{S.cz=null},
     cchk:()=>{const n=S.cz.a.filter(a=>a===null).length;if(n&&!armed){armed=true;b.textContent="空欄のまま答え合わせ";return "stay"}cgrade()},
     czero:()=>{if(!armed){armed=true;b.textContent="もう一度押すとリセット";return "stay"}clz={};sv("bk-clz",clz)},
-    eprev:()=>{S.ei=(S.ei+CT.length-1)%CT.length},
-    enext:()=>{S.ei=(S.ei+1)%CT.length},
+    eprev:()=>{estep(-1)},
+    enext:()=>{estep(1)},
     again2:()=>fresh(),
     setup:()=>{S.mq=null}
   };

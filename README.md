@@ -5,7 +5,7 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1798003646-3ed7` (2026-12-23)
+- This copy matches version `1798005603-8045` (2026-12-23)
 
 ## Files
 
@@ -100,7 +100,14 @@ away or mislead; a string is a short note shown under it.
 
 Lecture numbers follow the course handouts. Two are special: `11` is the Neoclassicism assignment and
 `12` is 講義横断 (cross-lecture summaries). There are no filters: every mode draws from the full range, and
-flashcards start in a random order. "順番に戻す" puts them back in lecture order.
+flashcards start in a random order.
+
+Every mode has a 順番 switch with 頻出度順 (most important first). The scores are in `FQ`, keyed by a type letter
+(`f` flashcard, `m` multiple choice, `w` artwork, `a` person, `e` event, `c` cloze, `q` essay) plus `hash(text or id)`.
+A score adds up: repeated across lectures (+30), assignment (+25), and the weight of the key terms in the question and
+answer. A term's weight comes from the number of handouts (lectures 1–11) it appears in, how often it appears, and a
+general importance rating of 0–3 set by judgement. ★★★ is the top 20% of a mode and ★★ the next 40%.
+In 四択 and 並べ替え, items already answered in this order go to the back until all have been seen.
 
 The 四択 tab also generates questions from `W`: "who made this?" for every work, and "where is it?" only for
 works flagged `k` or `r`. "すべて" mixes the 99 written questions, one generated question per artwork and one per person: 377 in total. Other types: keywords, year, person, and typing the artist's name (`nameOK` forgives small spelling differences).
@@ -114,6 +121,7 @@ People and artworks named in the notes become buttons automatically (`links`).
 ## Things that break quietly
 
 - **Editing a question's text resets its progress.** A card's id is `hash(question)`.
+- **Editing a question's text drops its 頻出度 score to 0,** so it sorts last. Move its entry in `FQ` to the new hash.
 - **Editing a question's text can drop its image.** `PQ` matches substrings of the question, in both `F` and `M`.
 - **A new picture can give its question away.** It shows before the answer unless you add it to `QV`.
 - **`WP` matches the exact work title.** Two works with the same title would share an image.
@@ -134,6 +142,8 @@ People and artworks named in the notes become buttons automatically (`links`).
 | `bk-mng` | Multiple-choice questions answered wrongly, until answered correctly |
 | `bk-ord` | 並べ替え totals: `{c: all correct, n: graded}` |
 | `bk-clz` | Cloze topic → `{b: best score, n: times}`. The key is a hash of the topic title |
+| `bk-om` | Order chosen per mode: `f` 頻出度順, `s` shuffle, empty for the default |
+| `bk-fsn` | Items already answered in 頻出度順, per question type |
 | `bk-memo` | Note section id → the reader's own memo |
 
 `window.claude.hot` and the `claude:export` listener only do something inside claude.ai. Elsewhere they are inert.
@@ -142,7 +152,8 @@ People and artworks named in the notes become buttons automatically (`links`).
 
 1. Add a row to `F`, for example `[7,0,"質問？","答え。",0,1],`.
 2. For an image, put a JPEG in `img/`, add its entry to `P`, then add `["substring of the question", ["key"]]` to `PQ`.
-3. Reload. Counts and badges update themselves.
+3. Add a score to `FQ` under `"f"+hash(question)`; without one the card sorts last in 頻出度順.
+4. Reload. Counts and badges update themselves.
 
 To shrink an image the way the existing ones were made:
 
