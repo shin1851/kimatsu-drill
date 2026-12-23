@@ -5,7 +5,7 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1798003117-be27` (2026-12-23)
+- This copy matches version `1798003356-daa3` (2026-12-23)
 
 ## Files
 
