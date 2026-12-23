@@ -1,22 +1,23 @@
 # 美学美術史学基礎 期末ドリル — reference copy
 
-An exam-prep study page for a Japanese art-history course (Northern Renaissance to Neoclassicism).
-It is one HTML file, small scripts for the moving pictures and the pointer effect, and images: no framework, no build step, no dependencies.
+An exam-prep study page for a Japanese art-history course (Venetian school to Neoclassicism).
+It is one HTML file, one data file (`study.js`), small scripts for the moving pictures and the pointer effect, and images: no framework, no build step, no dependencies.
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1797981765-35ee` (2026-12-23)
+- This copy matches version `1797996130-8f82` (2026-12-23)
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole app: CSS, question data and logic |
-| `motion.js` | Makes the people in 99 of the pictures move. Engine and per-picture motion scripts, see below |
+| `index.html` | The app: CSS, flashcards, multiple choice, artworks, assignment essays and all logic |
+| `study.js` | Text for 並べ替え, 穴埋め, くらべて書く and ノート: people, timeline, cloze passages, comparison essays, glossary, notes. Loaded before the main script. If it fails to load, those tabs hide |
+| `motion.js` | Makes the people in 105 of the pictures move. Engine and per-picture motion scripts, see below |
 | `masks.js` | Outlines of the people in 67 of those pictures, so the background stays still when they move |
 | `dust.js` | The diamond dust that scatters from the pointer or finger. `STEP` sets how densely it falls and `MAX` how many grains can exist at once. Off when "reduce motion" is on |
 | `icon.png`, `icon-shine.png`, `icon-touch.png` | The 「美」 icon: the browser tab, the 12 frames of its gleam (64px each, side by side), and the phone home screen |
-| `img/*.jpg` | 128 images, max 800px. The page uses 116; the 12 unused ones are listed at the end |
+| `img/*.jpg` | 128 images, max 800px. The page uses all of them |
 | `画像候補リスト.md` | Source link, licence and photographer for the Wikimedia Commons images. The only record of photo credits, so keep it |
 
 ## Run it
@@ -50,9 +51,9 @@ Search for these strings; line numbers will drift as you edit.
 |---|---|
 | `:root{color-scheme` | Colour tokens, light and dark through `light-dark()` |
 | `const LEC=` | Lecture names, used for the label on each card; the array index is the lecture number |
-| `const F=[` | 143 flashcards (一問一答) |
-| `const W=[` | 81 artworks (作品一覧) |
-| `const M=[` | 59 multiple-choice questions (四択) |
+| `const F=[` | 200 flashcards (一問一答) |
+| `const W=[` | 156 artworks (99 with a picture) (作品一覧) |
+| `const M=[` | 89 multiple-choice questions (四択) |
 | `const E=[` | 10 essay questions (記述・課題) |
 | `const P=` | Image metadata. This and the next three are each one long line of JSON |
 | `const PQ=` / `WP=` / `EP=` | Which images go with which question, work or essay |
@@ -72,10 +73,11 @@ Each row is an array that a trailing `.map()` turns into an object.
 
 ```js
 // F: flashcard
-[lecture, isAssignment, question, answer, isTechnique, isRepeated]
+[lecture, isAssignment, question, answer, isTechnique, isRepeated, pictures?]
+// pictures: {key: 1 = show, "text" = show with this note, 0 = only with the answer}. Rows without it use PQ and QV
 
 // W: artwork
-[lecture, isAssignment, title, artist, year, location, isRepeated]
+[lecture, isAssignment, title, artist, year, location, isRepeated, kind, "keyword/keyword"]
 
 // M: multiple choice. The correct option is always first; options are shuffled when shown
 [lecture, isAssignment, question, [correct, wrong, wrong, wrong], explanation, isTechnique, isRepeated]
@@ -100,7 +102,13 @@ Lecture numbers follow the course handouts. Two are special: `11` is the Neoclas
 flashcards start in a random order. "順番に戻す" puts them back in lecture order.
 
 The 四択 tab also generates questions from `W`: "who made this?" for every work, and "where is it?" only for
-works flagged `k` or `r`. With the 59 written questions, that makes 177 in total.
+works flagged `k` or `r`. "すべて" mixes the 89 written questions, one generated question per artwork and one per person: 330 in total. Other types: keywords, year, person, and typing the artist's name (`nameOK` forgives small spelling differences).
+
+`study.js` sets `window.STUDY`. Each list starts with a comment that gives its format: `GN` generic keywords, `AR` people,
+`EV` timeline, `CZ` cloze passages (`{answer}` marks a blank), `CT` comparison essays, `TM` glossary, `NT` notes in a small markup.
+People and artworks named in the notes become buttons automatically (`links`).
+
+「Claudeで採点」 uses the `sample` capability of claude.ai. Anywhere else, such as GitHub Pages, its button stays hidden.
 
 ## Things that break quietly
 
@@ -121,7 +129,11 @@ works flagged `k` or `r`. With the 59 written questions, that makes 177 in total
 | `bk-marks` | Card id → `1` 覚えた, `2` 要復習 |
 | `bk-mst` | Multiple-choice totals: `{c: correct, n: answered}`. "正答率をリセット" on the 四択 tab clears only this |
 | `bk-mv` | Moving pictures: `1` on, `0` off. Written only when the diamond button is pressed |
-| `bk-drafts` | Essay id → draft text |
+| `bk-drafts` | Essay id → draft text (assignments and comparisons) |
+| `bk-mng` | Multiple-choice questions answered wrongly, until answered correctly |
+| `bk-ord` | 並べ替え totals: `{c: all correct, n: graded}` |
+| `bk-clz` | Cloze topic → `{b: best score, n: times}`. The key is a hash of the topic title |
+| `bk-memo` | Note section id → the reader's own memo |
 
 `window.claude.hot` and the `claude:export` listener only do something inside claude.ai. Elsewhere they are inert.
 
@@ -149,9 +161,6 @@ that version as `base_version`, and `index.html` plus any new images. Files you 
   The page shows no photo credits, by request; they are recorded in `画像候補リスト.md`.
 - `lucrezia.jpg` and `raising.jpg` were supplied by the user, so they have no Commons link.
 
-## Images not used by the current page
+## Artworks still without a picture
 
-Left from an earlier version that covered lectures 1 and 4 in full. Safe to delete:
-
-`assunta` `colonnade` `daphne` `davidb` `grace` `hare` `levi` `p_bernini` `p_titian` `rotonda` `tintolast`
-`transparente`
+57 of the 156 artworks have no image yet and show a labelled placeholder. To add one, put `img/key.jpg` in place, then add it to `P` and `WP`.
