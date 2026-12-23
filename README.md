@@ -5,7 +5,7 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1798000759-9e41` (2026-12-23)
+- This copy matches version `1798001492-ef24` (2026-12-23)
 
 ## Files
 
@@ -13,8 +13,8 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 |---|---|
 | `index.html` | The app: CSS, flashcards, multiple choice, artworks, assignment essays and all logic |
 | `study.js` | Text for 並べ替え, 穴埋め, くらべて書く and ノート: people, timeline, cloze passages, comparison essays, glossary, notes. Loaded before the main script. If it fails to load, those tabs hide |
-| `motion.js` | Makes the people in 105 of the pictures move. Engine and per-picture motion scripts, see below |
-| `masks.js` | Outlines of the people in 67 of those pictures, so the background stays still when they move |
+| `motion.js` | Makes 188 of the pictures move. Engine and per-picture motion scripts, see below |
+| `masks.js` | Outlines of the people in 103 of those pictures, so the background stays still when they move |
 | `dust.js` | The diamond dust that scatters from the pointer or finger. `STEP` sets how densely it falls and `MAX` how many grains can exist at once. Off when "reduce motion" is on |
 | `icon.png`, `icon-shine.png`, `icon-touch.png` | The 「美」 icon: the browser tab, the 12 frames of its gleam (64px each, side by side), and the phone home screen |
 | `img/*.jpg` | 211 images, max 800px. The page uses all of them |
@@ -39,7 +39,8 @@ Each main figure is a small skeleton: breathing lifts the torso, the head turns 
 - `MOVES` has one line per picture, keyed by the image name. The comment at the top of the file explains every command (`A` a figure, `L` its arm or leg, `y` eyes, `h` a head in a crowd, `w` cloth, and so on).
 - `GAIN` sets how strong all motion is (1 is the current strength).
 - `masks.js` holds one line per picture: a 100-cell-wide black and white outline, run-length encoded. It was made on a Mac with the Vision framework. Pictures without a line, mostly crowds and distant figures, still move, but the ground right next to a figure moves with it. A `~` in front of a command ignores the outline.
-- Pictures without a line in `MOVES` stay still. These are the 5 photos of sculptures (`sabine`, `teresa`, `laocoon`, `cellini`, `apollo_g`) and the 12 pictures with no people in them, such as still lifes and furniture. The 72px thumbnails in the lists also stay still.
+- `l` moves a soft light over the picture without bending anything. It is used for buildings, sculptures and furniture, for flames, and beside nude figures, whose bodies stay still. A picture can have up to 8.
+- Pictures without a line in `MOVES` stay still. These are photos of sculptures and buildings, and still lifes, from before the 83 pictures added in December 2026; all 83 of those move. The 72px thumbnails in the lists also stay still.
 - Only pictures on screen are drawn, at about 30 frames a second.
 - The diamond button beside the tabs (`#mvb`, styles under `.gem{`) turns the motion on and off. The choice is saved in the browser as `bk-mv`. Until someone presses it, the system setting "reduce motion" decides. The button hides itself where WebGL does not work.
 
