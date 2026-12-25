@@ -1,9 +1,11 @@
 /* ポインターを動かすと、ダイヤの粉がキラキラ散って落ちる。
    画面全体に重ねた1枚の canvas に描く。操作は下に通すので、ボタンや文字の選択の邪魔はしない。
-   粉があるあいだだけ描画し、なくなったら止まる。端末の「視差効果を減らす」がオンなら何もしない */
+   粉があるあいだだけ描画し、なくなったら止まる。タブの横のダイヤのボタン（絵の動きのオン・オフ）と連動し、オフなら出さない。
+   ボタンが使えない端末では、「視差効果を減らす」がオンなら出さない */
 (()=>{
 const STEP=5,MAX=300,           // 何px動くごとに1粒出すか、同時に出す粒の上限
   R=Math.random,calm=matchMedia("(prefers-reduced-motion:reduce)"),P=[];
+const B=document.querySelector("#mvb"),on=()=>B&&!B.hidden?B.getAttribute("aria-pressed")==="true":!calm.matches;
 let c,x,d=1,raf=0,last=0,px,py;
 
 /* 粒の絵。白い画面でも暗い画面でも見えるよう、白・氷色・青の面を組み合わせる */
@@ -26,7 +28,7 @@ const add=(X,Y,vx,vy)=>{
   const a=R()*6.283,v=18+R()*95,q=R(),star=q<.13; // 星13%、かけら32%、残りは細かい粉
   P.push({x:X+R()*10-5,y:Y+R()*10-5,vx:Math.cos(a)*v+vx,vy:Math.sin(a)*v+vy-14,s:star?8+R()*10:q<.45?6+R()*7:3+R()*3.2,i:star?3:q>.75?4:R()*3|0,t:0,T:.7+R()*.9,r:R()*6.283,w:R()*5-2.5,f:R()*6.283,k:9+R()*9})};
 const move=(X,Y)=>{
-  if(calm.matches)return;
+  if(!on()){px=undefined;return}
   if(px===undefined){px=X;py=Y;return}
   const dx=X-px,dy=Y-py,L=Math.hypot(dx,dy);if(L<STEP)return;
   if(!c)init();

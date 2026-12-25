@@ -5,7 +5,7 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 
 - Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
 - Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1798005603-8045` (2026-12-23)
+- This copy matches version `1798196129-3aed` (2026-12-25)
 
 ## Files
 
@@ -15,7 +15,7 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 | `study.js` | Text for 並べ替え, 穴埋め, くらべて書く and ノート: people, timeline, cloze passages, comparison essays, glossary, notes. Loaded before the main script. If it fails to load, those tabs hide |
 | `motion.js` | Makes 188 of the pictures move. Engine and per-picture motion scripts, see below |
 | `masks.js` | Outlines of the people in 103 of those pictures, so the background stays still when they move |
-| `dust.js` | The diamond dust that scatters from the pointer or finger. `STEP` sets how densely it falls and `MAX` how many grains can exist at once. Off when "reduce motion" is on |
+| `dust.js` | The diamond dust that scatters from the pointer or finger. `STEP` sets how densely it falls and `MAX` how many grains can exist at once. It follows the diamond button (`#mvb`), like the moving pictures. Where that button is hidden, "reduce motion" decides |
 | `icon.png`, `icon-shine.png`, `icon-touch.png` | The 「美」 icon: the browser tab, the 12 frames of its gleam (64px each, side by side), and the phone home screen. The gleam on opening the page is `#hello` in `index.html`, with its own copy of the icon and a strip of 12 figures cut out of paintings (made with the Mac Vision framework). The Mona Lisa there is from Wikimedia Commons (C2RMF retouched, public domain); the other 11 come from `img/` |
 | `img/*.jpg` | 211 images, max 800px. The page uses all of them |
 | `画像候補リスト.md` | Source link, licence and photographer for the Wikimedia Commons images. The only record of photo credits, so keep it |
@@ -42,7 +42,7 @@ Each main figure is a small skeleton: breathing lifts the torso, the head turns 
 - `l` moves a soft light over the picture without bending anything. It is used for buildings, sculptures and furniture, for flames, and beside nude figures, whose bodies stay still. A picture can have up to 8.
 - Pictures without a line in `MOVES` stay still. These are photos of sculptures and buildings, and still lifes, from before the 83 pictures added in December 2026; all 83 of those move. The 72px thumbnails in the lists also stay still.
 - Only pictures on screen are drawn, at about 30 frames a second.
-- The diamond button beside the tabs (`#mvb`, styles under `.gem{`) turns the motion on and off. The choice is saved in the browser as `bk-mv`. Until someone presses it, the system setting "reduce motion" decides. The button hides itself where WebGL does not work.
+- The diamond button beside the tabs (`#mvb`, styles under `.gem{`) turns the moving pictures and the diamond dust on and off together. The choice is saved in the browser as `bk-mv`. Until someone presses it, the system setting "reduce motion" decides. The button hides itself where WebGL does not work.
 
 ## Where things are in `index.html`
 
@@ -137,7 +137,7 @@ People and artworks named in the notes become buttons automatically (`links`).
 |---|---|
 | `bk-marks` | Card id → `1` 覚えた, `2` 要復習 |
 | `bk-mst` | Multiple-choice totals: `{c: correct, n: answered}`. "正答率をリセット" on the 四択 tab clears only this |
-| `bk-mv` | Moving pictures: `1` on, `0` off. Written only when the diamond button is pressed |
+| `bk-mv` | Moving pictures and diamond dust: `1` on, `0` off. Written only when the diamond button is pressed |
 | `bk-drafts` | Essay id → draft text (assignments and comparisons) |
 | `bk-mng` | Multiple-choice questions answered wrongly, until answered correctly |
 | `bk-ord` | 並べ替え totals: `{c: all correct, n: graded}` |

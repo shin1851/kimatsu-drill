@@ -445,7 +445,7 @@ function scan(){
     const o={k,c,vis:false,on:false};L.set(img,o);img.after(c);fit(img,o);
     img.addEventListener("load",()=>fit(img,o),{once:true});IO.observe(img);RO.observe(img)}
   go()}
-function show(){if(!B)return;B.hidden=bad;B.setAttribute("aria-pressed",play);B.title="絵の中の人物の動き："+(play?"オン":"オフ")}
+function show(){if(!B)return;B.hidden=bad;B.setAttribute("aria-pressed",play);B.title="絵の動きとポインターのキラキラ："+(play?"オン":"オフ")}
 const halt=()=>{lv=0;off()};let late=0;
 function set(v){play=v;show();clearTimeout(late);if(v)scan();else if([...L.values()].some(o=>o.vis)){late=setTimeout(halt,900);go()}else halt()} // 描画の遅い端末でも、0.9秒後には必ず静止画に戻す
 if(self.MOTION_TEST)return;
@@ -453,7 +453,7 @@ document.addEventListener("visibilitychange",go);
 still.addEventListener("change",()=>{if(!saved())set(!still.matches)});
 if(B)B.addEventListener("click",()=>{
   set(!play);try{localStorage.setItem(KEY,play?"1":"0")}catch(e){}
-  const m=B.querySelector(".gemt");m.textContent="絵の動き："+(play?"オン":"オフ");m.classList.remove("go");void m.offsetWidth;m.classList.add("go")});
+  const m=B.querySelector(".gemt");m.textContent="絵とキラキラ："+(play?"オン":"オフ");m.classList.remove("go");void m.offsetWidth;m.classList.add("go")});
 show();
 new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1&&!n.classList.contains("mv"))))scan()}).observe(document.body,{childList:true,subtree:true});
 scan();
