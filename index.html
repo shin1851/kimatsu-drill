@@ -287,7 +287,7 @@ td:first-child:has(.nm){min-width:6.4em}
 
 /* 出題の順番 */
 .oms{align-items:center;margin:14px 0 4px}.oms .mu{margin-right:2px}.oms.fl{margin:0 0 14px;gap:6px}.oms.fl .chip{padding:0 12px;font-size:14px}.fst{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}.fst i{font-style:normal;opacity:.28}
-.opt .fst{display:block;margin-top:2px}.bks{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:0 0 10px}.bks details{margin:0}.bks details .bks{margin:8px 0 0}.omn{font-size:13px;color:var(--mu);margin:6px 0 10px}
+.opt .fst{display:block;margin-top:2px}.bks{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:0 0 10px}.bks details{margin:0}.bks details .bks{margin:8px 0 0}.kws2{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 6px;padding:0}.kws2 li{display:flex;max-width:100%}.kws2 .chip{overflow-wrap:anywhere}.kws2 .kx{border:0;background:none;color:var(--mu);font:inherit;font-size:20px;line-height:1;min-width:40px;min-height:44px;cursor:pointer}.kgs{margin-top:14px}.tl.kgs{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}#kwf .btn{align-self:end}@media(min-width:641px){.tabs{flex-wrap:wrap}.tabs button{padding:0 12px}}#kwm:empty{display:none}.omn{font-size:13px;color:var(--mu);margin:6px 0 10px}
 .omr{display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0 4px}.omr.fl{margin:0 0 14px}.omr .oms{margin:0}
 /* 「わからない」のチェック。押すと、蛍光ペンを引いたように色がつく */
 :root{--un:light-dark(#ffe27a,#6b5310);--unl:light-dark(#a87b00,#d9b24a)}
@@ -308,7 +308,7 @@ td:first-child:has(.nm){min-width:6.4em}
 @media(max-width:900px){.lg{display:none}.tabs button{padding:0 11px}}
 @media(max-width:640px){.nav{position:relative;display:block}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;overflow:visible}.tabs button{padding:0;font-size:14px}.gem{position:absolute;right:4px;bottom:4px;width:calc((100% - 20px)/4);height:44px;background:none}.gem svg{width:28px}}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,116px),1fr));gap:10px}.tile{font-size:14px;padding:10px 6px}.pw{height:124px}.pw .pic{width:min(100%,calc(124px*var(--r)))}.ora li{grid-template-columns:30px 60px minmax(0,1fr);gap:10px}.ora .nn{width:30px;height:30px}.ora .th,.ora .nop{width:60px;height:60px}.cz{font-size:16px}.bl{min-width:72px;padding:0 8px;font-size:15px}.words{max-height:36vh}.wds{gap:7px}.wd{padding:0 11px 0 8px;font-size:15px}.chip{padding:0 13px}}
-@media(max-width:640px){.tabs button{min-height:44px}.tabs .mtab{grid-column:1/-1;font-size:16px}.tabs .mtab[aria-selected=false]{background:rgb(255 255 255/.14)}}
+@media(max-width:640px){.tabs button{min-height:44px}.tabs .mtab{grid-column:1/-1;font-size:16px}.tabs [data-mode=essay],.tabs [data-mode=note],.tabs .ktab{grid-column:span 2}.tabs .mtab[aria-selected=false]{background:rgb(255 255 255/.14)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -331,6 +331,7 @@ td:first-child:has(.nm){min-width:6.4em}
    <button role="tab" data-mode="essay" aria-label="記述・課題">記述<span class="lg">・課題</span></button>
    <button role="tab" data-mode="note">ノート</button>
    <button role="tab" data-mode="works">作品一覧</button>
+   <button role="tab" data-mode="kw" class="ktab"><span class="kl0">出そうな</span>キーワード</button>
   </div>
   <button class="gem" id="mvb" type="button" aria-label="絵の動きとポインターのキラキラ" aria-pressed="true" hidden><svg viewBox="0 0 48 43" aria-hidden="true"><polygon points="12,2 24,2 15,15" fill="#ffffff" style="--d:-0s"/><polygon points="24,2 36,2 33,15" fill="#d9f3ff" style="--d:-1.1s"/><polygon points="12,2 2,15 15,15" fill="#a9dcff" style="--d:-2.0s"/><polygon points="36,2 46,15 33,15" fill="#8fc4ff" style="--d:-0.5s"/><polygon points="24,2 15,15 33,15" fill="#e9fbff" style="--d:-1.6s"/><polygon points="2,15 15,15 24,41" fill="#7fb8ff" style="--d:-0.8s"/><polygon points="15,15 33,15 24,41" fill="#c5ecff" style="--d:-2.4s"/><polygon points="33,15 46,15 24,41" fill="#6a9cf5" style="--d:-1.3s"/></svg><span class="gspk" aria-hidden="true"><i style="left:14%;top:16%;--s:15px;--d:-.2s;--t:2.4s"></i><i style="left:88%;top:26%;--s:19px;--d:-1.3s;--t:2.9s"></i><i style="left:72%;top:86%;--s:12px;--d:-2s;--t:2.2s"></i></span><span class="gemt" aria-hidden="true"></span></button>
   </div>
@@ -939,7 +940,7 @@ const yr=s=>{
 };
 const apart=(p,q,g)=>p[0]-q[1]>=g||q[0]-p[1]>=g;
 /* 書いた作者名の答え合わせ。長音・中黒・ヴとバなどの違いと、少しの書き間違いは正解にする。別の人の名前なら不正解 */
-const nk=s=>String(s).normalize("NFKC").replace(/\(.*?\)/g,"").replace(/[\s・=ー\-‐–—'"’”「」《》,，、.。]/g,"").replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/ヴァ/g,"バ").replace(/ヴィ/g,"ビ").replace(/ヴェ/g,"ベ").replace(/ヴォ/g,"ボ").replace(/ヴ/g,"ブ").replace(/[ァィゥェォッャュョ]/g,c=>"アイウエオツヤユヨ"["ァィゥェォッャュョ".indexOf(c)]).toLowerCase();
+const nk=s=>nk0(String(s).normalize("NFKC").replace(/\(.*?\)/g,"")),nk0=s=>String(s).normalize("NFKC").replace(/[\s・=ー\-‐–—'"’”「」《》,，、.。]/g,"").replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/ヴァ/g,"バ").replace(/ヴィ/g,"ビ").replace(/ヴェ/g,"ベ").replace(/ヴォ/g,"ボ").replace(/ヴ/g,"ブ").replace(/[ァィゥェォッャュョ]/g,c=>"アイウエオツヤユヨ"["ァィゥェォッャュョ".indexOf(c)]).toLowerCase();
 const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
 const NMS=new Map();AR.forEach(a=>[a.n,...a.al].forEach(s=>{const k=nk(s);if(!NMS.has(k))NMS.set(k,[]);NMS.get(k).push(a.n)}));
 const nameOK=(v,ar)=>{
@@ -997,7 +998,7 @@ const kdel=(t,a)=>{chk=knorm(ld("bk-chk",chk));a.forEach(i=>delete chk[t][i]);sv
 const rgHTML=(m,q)=>{if(m!=="flash")kend(m);const n=kn(m),on=m==="flash"?!!S.ck:kon(m);return `<div class="chips oms${q?" fl":""}" role="group" aria-label="出題する問題"><span class="mu">出題</span><button class="chip" data-rg="${m}:" aria-pressed="${!on}">すべて</button><button class="chip" data-rg="${m}:c" aria-pressed="${on}" aria-disabled="${!n&&!on}">わからない問題から<b class="kn" data-kn="${m}">${n}</b></button></div>`};
 const kzb=m=>(m==="flash"?S.ck&&kn(m):kon(m))?`<button class="btn sm" data-kz="${m}">「わからない」のチェックを全部外す</button>`:"";
 const klist=a=>`<details class="kl"><summary>チェックしたものを見る</summary><ol class="list">${a.map(([k,t,s])=>`<li><b>${esc(t)}</b><br>${esc(s)}<br>${ckb(k," sm",t)}</li>`).join("")}</ol></details>`;
-let S={mode:"museum",weak:false,order:null,view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{},ot:"works",on:"5",ok:"all",oq:null,cz:null,eg:"k",ei:-1,nt:"all",nq:"",ck:null,at:""};
+let S={mode:"museum",weak:false,order:null,view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{},ot:"works",on:"5",ok:"all",oq:null,cz:null,eg:"k",ei:-1,nt:"all",nq:"",ck:null,at:"",kv:"",kc:[],kx:{mq:null,cz:null,show:false}};
 document.addEventListener("touchstart",()=>{},{passive:true}); // iPhone で押している間の :active を効かせる
 let marks=ld("bk-marks",{}),mst=ld("bk-mst",{c:0,n:0}),drafts=ld("bk-drafts",{});
 let mng=ld("bk-mng",{}); // 四択で間違えた問題
@@ -1124,6 +1125,7 @@ const pool=()=>{if(kon("mcq"))return kpool();const a=MP[S.mt]();a.forEach(x=>{x.
 const mk=x=>({im:"",e:"",...x,o:x.inp?[]:shuf(x.c)});
 const startM=(list,o={fk:mkey(),u:kon("mcq")})=>{S.mq={fk:o.fk,u:o.u,qs:list.map(mk),i:0,p:[],r:[]}};
 const fresh=()=>{
+  if(S.mode==="kw"){kgo("m");return}
   if(kc("mcq")&&!kn("mcq")){S.mq=null;return} // チェックが全部外れていたら、条件を選ぶ画面に戻る
   let p=om("mcq")?ftodo(pool(),mkey()):shuf(pool());const u=kon("mcq")&&!om("mcq");if(u)p=p.filter(x=>!kseen.has(x.key)).concat(p.filter(x=>kseen.has(x.key)));
   p=p.slice(0,S.mn==="all"?p.length:+S.mn);if(u){p.forEach(x=>kseen.add(x.key));if(KL.mcq().every(k=>kseen.has(k)))kseen.clear()}
@@ -1173,7 +1175,7 @@ const keep=(x,ok)=>{if(!x.key)return;if(ok)delete mng[x.key];else mng[x.key]=1;s
 const answer=i=>{
   const m=S.mq,x=m.qs[m.i];if(!x||m.p[m.i]!==undefined||!x.inp&&i>=x.o.length)return;
   const ok=x.inp?nameOK(i,x.c[0]):x.o[i]===x.c[0];m.p[m.i]=i;m.r[m.i]=ok;
-  mst.n++;if(ok)mst.c++;sv("bk-mst",mst);keep(x,ok);if(om("mcq")&&x.key)fdone([fid(x)],m.fk);render();
+  mst.n++;if(ok)mst.c++;sv("bk-mst",mst);keep(x,ok);if(om("mcq")&&x.key&&m.fk)fdone([fid(x)],m.fk);render();
   if(x.inp){say(ok?"正解":"不正解　正解は"+x.c[0]);$("#mnext").focus({preventScroll:true})}
 };
 
@@ -1263,12 +1265,12 @@ const KN="アイウエオカキクケコサシスセソタチツテトナニヌ�
 let clz=ld("bk-clz",{});
 const cfull=()=>CZ.filter(c=>(clz[c.id]||{}).b===c.a.length).length;
 const cstart=(i,fix)=>{ // fix＝正解だった空欄の番号。間違えた空欄だけをやり直すときに使う
-  const c=CZ[i],z=S.cz;S.mode="cloze";
+  const c=CZ[i],z=S.cz;if(S.mode!=="kw")S.mode="cloze";
   S.cz={i,w:fix?z.w:shuf([...c.a,...c.d]),a:c.a.map((_,k)=>fix&&fix.includes(k)?z.a[k]:null),fix:fix||[],sel:0,done:false};
   S.cz.sel=Math.max(0,S.cz.a.indexOf(null));
 };
-const cord=()=>{const o=om("cloze")?byF(CZ).map(c=>CZ.indexOf(c)):[...CZ.keys()];return kon("cloze")?o.filter(i=>chk.c[CZ[i].id]||S.cz&&S.cz.i===i):o}; // 題を並べる順
-const cnext=()=>{const o=cord(),n=o.length,g=k=>o[k%n],i=S.cz?o.indexOf(S.cz.i):-1;if(kc("cloze")){for(let k=1;k<=n;k++)if(chk.c[CZ[g(i+k)].id])return g(i+k);return -1}for(let k=1;k<=n;k++)if(!clz[CZ[g(i+k)].id])return g(i+k);for(let k=1;k<=n;k++){const c=CZ[g(i+k)];if(clz[c.id].b<c.a.length)return g(i+k)}return g(i+1)};
+const cord=()=>{if(S.mode==="kw")return S.kc;const o=om("cloze")?byF(CZ).map(c=>CZ.indexOf(c)):[...CZ.keys()];return kon("cloze")?o.filter(i=>chk.c[CZ[i].id]||S.cz&&S.cz.i===i):o}; // 題を並べる順
+const cnext=()=>{if(S.mode==="kw")return S.kc[S.kc.indexOf(S.cz.i)+1]??-1;const o=cord(),n=o.length,g=k=>o[k%n],i=S.cz?o.indexOf(S.cz.i):-1;if(kc("cloze")){for(let k=1;k<=n;k++)if(chk.c[CZ[g(i+k)].id])return g(i+k);return -1}for(let k=1;k<=n;k++)if(!clz[CZ[g(i+k)].id])return g(i+k);for(let k=1;k<=n;k++){const c=CZ[g(i+k)];if(clz[c.id].b<c.a.length)return g(i+k)}return g(i+1)};
 const cgo=()=>{const i=cnext();if(i<0){S.cz=null;say("わからない題は、もうありません")}else cstart(i)};
 const cst=c=>{const r=clz[c.id],n=c.a.length;return !r?"":r.b===n?'<span class="st ok">満点</span>':`<span class="st ng">${r.b} / ${n}</span>`};
 const creset=()=>`<div class="tools"><span class="mu">満点の題：${cfull()} / ${CZ.length}</span><button class="btn sm" id="czero"${Object.keys(clz).length?"":" disabled"}>記録をリセット</button>${S.cz?"":kzb("cloze")}</div>`;
@@ -1279,7 +1281,7 @@ const cloze=()=>{
     $("#panel").innerHTML=`<div class="card"><p class="q">語群から選んで、文を完成させよう</p><p class="lead">${u?`「わからない」にチェックした ${kn("cloze")} 題です。`:`全${CZ.length}題。語群には、使わない語もまざっています。`}</p>${omHTML("cloze","講義の順")}<div class="acts"><button class="btn pri" id="cgo">${u?"わからない題を解く":Object.keys(clz).length?"続きから解く":"最初の題から解く"}</button></div>
     <div class="tl">${cord().map(i=>[CZ[i],i]).map(([c,i])=>`<button class="opt" data-cz="${i}"><span>${esc(c.t)}<small>${tag(c.l)}　空欄${c.a.length}</small>${fstar("cloze",c.fq)}</span><span class="sts">${ckt("c:"+c.id)}${cst(c)}</span></button>`).join("")}</div></div>`+creset();return;
   }
-  const c=CZ[z.i],N=c.a.length,v=k=>z.a[k]===null?"":z.w[z.a[k]],hit=c.a.filter((a,k)=>v(k)===a).length,sh=z.sh,co=cord(),nx=!kc("cloze")||![-1,z.i].includes(cnext());z.sh=false;
+  const c=CZ[z.i],N=c.a.length,v=k=>z.a[k]===null?"":z.w[z.a[k]],hit=c.a.filter((a,k)=>v(k)===a).length,sh=z.sh,co=cord(),nx=S.mode!=="kw"&&!kc("cloze")||![-1,z.i].includes(cnext());z.sh=false;
   const gap=k=>{const ok=v(k)===c.a[k];return z.done||z.fix.includes(k)?`<span class="bl ${ok?"ok"+(sh&&!z.fix.includes(k)?" kira":""):"ng"}"><small>${k+1}</small>${ok||!v(k)?"":`<s>${esc(v(k))}</s>`}${esc(c.a[k])}${ok&&sh&&!z.fix.includes(k)?STAR:""}</span>`:`<button class="bl" data-b="${k}"></button>`};
   const pic=`<div class="czp">${ask({q:"",pk:c.p,pn:{}},z.done)}</div>`; // 答え合わせのあとは、光る空欄がすぐ見えるように、絵を文の下へ回す
   $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(c.l)}</span>${fstar("cloze",c.fq)}${cst(c)}${ckt("c:"+c.id)}<span class="pos">${co.indexOf(z.i)+1} / ${co.length} 題</span></div><p class="q">${esc(c.t)}</p>
@@ -1439,7 +1441,7 @@ const note=()=>{
   $("#nq").value=S.nq;nbody();
 };
 const nopen=(id,h)=>{
-  const q=h?words():[];S.mode="note";S.nt=id;S.nq="";render();const nb=$("#nb");
+  const q=h?words():[];gomode("note");S.nt=id;S.nq="";render();const nb=$("#nb");
   if(!q.length){const t=nb.getBoundingClientRect().top;if(t<0)scrollTo({top:scrollY+t-12});return}
   const t=document.createTreeWalker(nb,NodeFilter.SHOW_TEXT),a=[];while(t.nextNode()){const v=nw(t.currentNode.data);if(q.some(w=>v.includes(w)))a.push(t.currentNode)}
   a.forEach(x=>{const m=document.createElement("span");m.className="hitl";x.replaceWith(m);m.append(x)});
@@ -1484,6 +1486,81 @@ const works=()=>{
   $("#wq").value=S.wq;wbody();
 };
 
+/* ===== 出そうなキーワード（自分で入れた言葉に関連する問題だけを集める） ===== */
+/* bk-kw の w＝キーワード（t＝言葉、on＝使う）、f＝一問一答の途中（ids＝出すカード、i＝いまの位置、r＝評価） */
+let kwd=(v=>({w:Array.isArray(v&&v.w)?v.w.filter(x=>x&&typeof x.t==="string"&&nk0(x.t)):[],f:v&&v.f&&Array.isArray(v.f.ids)?{ids:v.f.ids.filter(i=>F.some(x=>x.id===i)),i:+v.f.i||0,r:v.f.r||{}}:null}))(ld("bk-kw",null));
+if(kwd.f&&!kwd.f.ids[kwd.f.i])kwd.f=null;
+const ksv=()=>sv("bk-kw",kwd);
+let kix=null; // 問題ごとの、照らし合わせる文。四択の誤答の選択肢は入れない
+const kidx=()=>kix=kix||{
+  f:F.map(x=>[x,nk0([x.q,x.a].join("|"))]),
+  m:[...M.map(x=>[()=>x,nk0([x.q,x.c[0],x.e].join("|"))]),
+    ...W.map(w=>[h=>h(nk0([w.ti,w.ar,w.kind,...w.kw].join("|")))?mixed(w):h(nk0(w.p||""))?genP(w):genY(w),nk0([w.ti,w.ar,w.kind,...w.kw,w.p||"",yr(w.y)?w.y:""].join("|"))]),
+    ...AR.map(a=>[()=>genN(a),nk0([a.n,...a.al,a.sc,a.g].join("|"))])],
+  c:CZ.map((c,i)=>[i,nk0([c.t,c.g.join(""),...c.a].join("|"))]),
+  q:EA.map(x=>[x,nk0([x.tt,x.q,x.a,...x.kw].join("|"))])};
+/* 画家の名前なら、別の呼び方でも探す。空けて書いた言葉は、全部を含む問題も拾う */
+const kterm=t=>{const k=nk0(t).replace(/^(\d{3,4})年$/,"$1");return [k,...(NMS.get(nk(t))||[]).flatMap(n=>[n,...ARM.get(n).al]).map(nk).filter(x=>x.length>2)]};
+const khit=t=>{const a=kterm(t),b=t.trim().split(/\s+/).filter(x=>nk0(x)).map(kterm);return s=>a.some(k=>s.includes(k))||b.length>1&&b.every(p=>p.some(k=>s.includes(k)))};
+const kfind=ts=>{const hs=ts.map(khit),h=s=>hs.some(f=>f(s)),o={};for(const [k,a] of Object.entries(kidx()))o[k]=a.filter(x=>h(x[1])).map(x=>k==="m"?()=>x[0](h):x[0]);return o};
+const kon1=()=>kwd.w.filter(x=>x.on).map(x=>x.t),ksum=o=>o.f.length+o.m.length+o.c.length+o.q.length;
+const KG={f:["一問一答","枚","カードをめくって覚える"],m:["四択","問","選んで答える"],c:["穴埋め","題","語群から選んで文を完成させる"],q:["記述","題","答案を書いて、模範解答と見くらべる"]};
+let kmsg="";
+const kadd=v=>{
+  const a=[...new Set(v.split(/[、，,\n]+/).map(t=>t.trim().slice(0,40)).filter(t=>nk0(t)))],nw=a.filter(t=>!kwd.w.some(x=>nk0(x.t)===nk0(t)));
+  if(!a.length)kmsg="キーワードを入れてください。";
+  else if(!nw.length)kmsg="そのキーワードは、もう入っています。";
+  else{
+    kwd.w=[...nw.map(t=>({t,on:1})),...kwd.w];ksv();const no=nw.filter(t=>!ksum(kfind([t])));
+    kmsg=no.length?`「${no.join("」「")}」に関連する問題は見つかりませんでした。短くするか、別の言い方で試してください。`:`「${nw.join("」「")}」を追加しました。`;
+  }
+  render();const i=$("#kwi");if(i)i.focus({preventScroll:true});say(kmsg);
+};
+const kgo=(t,ids)=>{ // 問題集を始める
+  const o=kfind(kon1());kmsg="";S.show=false;S.mq=S.cz=null;
+  if(t==="f"){kwd.f={ids:ids||shuf(o.f.map(x=>x.id)),i:0,r:{}};ksv();S.kv="f"}
+  if(t==="m")startM(shuf(o.m).map(f=>{const x=f();x.fq=fqm(x);return x}),{fk:"",u:false});
+  if(t==="c"){S.kc=o.c;cstart(o.c[0])}
+  if(t==="q")S.kv="q";
+};
+const kstep=d=>{const f=kwd.f,n=f.ids.length;f.i=((f.i>=n?0:f.i)+d+n)%n;S.show=false;ksv()};
+const kmark=v=>{
+  const f=kwd.f,id=f.ids[f.i];if(!id)return;
+  marks[id]=v;sv("bk-marks",marks);f.r[id]=v;S.show=false;if(v===1)glint($("#known"));say(v===1?"覚えたに記録しました":"もう一度に記録しました");
+  const n=f.ids.length;let k=1;while(k<=n&&f.r[f.ids[(f.i+k)%n]])k++;
+  f.i=k>n?n:(f.i+k)%n;ksv(); // 全部評価したら、i を最後の次に置いて終わりにする
+};
+const kflash=()=>{
+  const f=kwd.f,n=f.ids.length,quit='<button class="btn" id="khome">キーワードに戻る</button>';
+  if(f.i>=n){
+    const ng=f.ids.filter(i=>f.r[i]===2).length;
+    $("#panel").innerHTML=`<div class="card"><p class="q">問題集の一問一答が終わりました</p><div class="tally"><div><span>覚えた</span><b>${n-ng}</b></div><div><span>もう一度</span><b>${ng}</b></div></div><div class="acts">${ng?`<button class="btn pri" id="kredo">「もう一度」の ${ng} 枚を復習</button>`:""}<button class="btn" id="kall2">最初からやり直す</button>${quit}</div></div>`;return;
+  }
+  const x=F.find(v=>v.id===f.ids[f.i]),done=Object.keys(f.r).length,dis=S.show?"":" disabled";
+  $("#panel").innerHTML=`<div class="card"><div class="meta"><span class="tg">${tag(x.l)}</span>${badges(x)}${st(x)}${ckt("f:"+x.id)}<span class="pos">${done} / ${n} 枚を評価済み</span></div>
+  <div class="sbar"><div class="row"><span>出そうなキーワード　カード ${f.i+1} / ${n}</span></div><div class="bar"><i style="width:${done/n*100}%"></i></div></div>
+  <div class="face${S.anim?" flip":""}" role="group" aria-label="カード ${f.i+1} / ${n}"><p class="q">${esc(x.q)}</p>${S.show?`<div class="ans"><span class="lb">答え</span><p>${esc(x.a)}</p>${figs(x.pk)}</div>`:ask(x)}</div>
+  <div class="acts"><button class="btn ic" id="prev" aria-label="前のカード">←</button><button class="btn ic" id="next" aria-label="次のカード">→</button>${S.show?'<button class="btn" id="hide">問題に戻る</button>':'<button class="btn pri" id="reveal">答えを見る</button>'}${ckb("f:"+x.id)}${quit}</div>
+  <div class="rate"><button class="rt ok" id="known"${dis}><b>1　覚えた</b><span>覚えた印をつけて次へ</span></button><button class="rt ng" id="again"${dis}><b>2　もう一度</b><span>要復習の印をつけて次へ</span></button></div>${S.show?"":'<p class="hint ctr">答えを見ると評価ボタンが押せます。</p>'}</div>`;
+};
+const kw=()=>{
+  if(S.mq){mcq();return}if(S.cz){cloze();return}
+  if(S.kv==="f"&&kwd.f){kflash();return}
+  const on=kon1(),o=kfind(on);
+  if(S.kv==="q"&&o.q.length){
+    $("#panel").innerHTML=`<div class="card"><p class="q">キーワードに関連する記述　${o.q.length}題</p><div class="acts"><button class="btn" id="khome">キーワードに戻る</button></div></div>`+o.q.map(esHTML).join("");o.q.forEach(fill);return;
+  }
+  S.kv="";const f=kwd.f,go=f&&f.i<f.ids.length&&(f.i||Object.keys(f.r).length);
+  $("#panel").innerHTML=`<div class="card"><p class="q">出そうなキーワード</p><p class="lead">テストに出そうな言葉を入れると、関連する問題だけを集めた、自分だけの問題集になります。</p>
+  <form class="form" id="kwf"><label class="grow">キーワード<input id="kwi" type="text" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="例：カラヴァッジョ、寓意"></label><button class="btn pri" type="submit">追加する</button></form><p class="hint" id="kwm">${esc(kmsg)}</p>
+  ${kwd.w.length?`<ul class="kws2" aria-label="入れたキーワード">${kwd.w.map((x,i)=>`<li><button class="chip" type="button" data-kwt="${i}" aria-pressed="${!!x.on}">${esc(x.t)}<b class="kn">${ksum(kfind([x.t]))}</b></button><button class="kx" type="button" data-kwx="${i}" aria-label="「${esc(x.t)}」を消す">×</button></li>`).join("")}</ul><p class="hint">押すと、問題集に入れるかどうかを切りかえられます。数字は関連する問題の数です。</p>
+  <p class="lb kgs">${on.length?`この問題集　${ksum(o)}問`:"使うキーワードを選んでください"}</p>${go?`<div class="acts"><button class="btn pri" id="kcont">一問一答のつづきから（${f.i+1} / ${f.ids.length}）</button></div>`:""}
+  <div class="tl kgs">${Object.entries(KG).map(([k,[n,u,d]])=>`<button class="opt" type="button" data-kg="${k}"${o[k].length?"":" disabled"}><span>${n}<small>${d}</small></span><span class="sts"><b>${o[k].length}${u}</b></span></button>`).join("")}</div>`:'<p class="hint">「、」で区切ると、いくつも一度に追加できます。画家・作品・技法・美術館の名前や、年でも探せます。</p>'}</div>`;
+};
+const gomode=m=>{ // キーワードの問題集と、いつもの四択・穴埋め・一問一答は、別々に途中を覚えておく
+  if((S.mode==="kw")!==(m==="kw")){const x=S.kx;S.kx={mq:S.mq,cz:S.cz,show:S.show};S.mq=x.mq;S.cz=x.cz;S.show=x.show;kmsg=""}
+  S.mode=m;
+};
 if(!CZ.length)for(const k of ["order","cloze","note"])document.querySelector(`[data-mode=${k}]`).hidden=true; // study.js が読めなかったとき
 /* ===== 美術館（3Dの展示室。museum/ の部品は「入館する」を押したときに読みこむ） ===== */
 const musN=()=>{const d=ld("bk-mus",{}).d||{};return W.filter(w=>d[w.ti]).length};
@@ -1514,8 +1591,8 @@ window.MUSEUM={W,LEC,NT,esc,ld,sv,STAR,back:()=>render(),note:l=>nopen("l"+l),
   cards:w=>{const t=w.ti.replace(/（.*/,"");return F.filter(x=>(x.pk||[]).includes(w.wk)||t.length>2&&(x.q.includes(t)||x.a.includes(t))).slice(0,8)},
   room:l=>{const a=shuf(M.filter(x=>x.l===l)),w=shuf(W.filter(x=>x.l===l)).filter(x=>clue(x)).map(genR);return shuf(a.slice(0,l>11?8:5).concat(w.slice(0,l>11?0:Math.max(3,8-a.length)))).slice(0,8).map(mk)}};
 
-const VIEWS={museum,flash,mcq,order,cloze,essay,note,works};
-const UP=new Set("go mnext quit redo again2 setup fzero fat ogo ochk onext oredo oquit cchk cnx cfix cre clist cgo eprev enext kall".split(" ")); // 押したあと、問題の頭まで戻るボタン
+const VIEWS={museum,flash,mcq,order,cloze,essay,note,works,kw};
+const UP=new Set("go mnext quit redo again2 setup fzero fat ogo ochk onext oredo oquit cchk cnx cfix cre clist cgo eprev enext kall khome kredo kall2 kcont".split(" ")); // 押したあと、問題の頭まで戻るボタン
 const render=()=>{armed=false;stats();tabs();VIEWS[S.mode]();S.anim=false;if(S.mode==="flash")fsave()};
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,30)};
 
@@ -1536,7 +1613,7 @@ const step=d=>{const n=flist().length;if(!n)return;S.fi=(S.fi+d+n)%n;S.show=cont
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;
   const m=S.mq;
-  if(b.dataset.mode){S.mode=b.dataset.mode;render();return}
+  if(b.dataset.mode){gomode(b.dataset.mode);render();return}
   if(b.dataset.mu){muGo(+b.dataset.mu,b);return}
   const d=b.dataset;
   if(b.id==="popx"){$("#pop").close();return}
@@ -1544,7 +1621,7 @@ document.addEventListener("click",e=>{
   if(d.wk){popW(d.wk);return}
   if(d.nt){nopen(d.nt,d.hl);return}
   if(d.cz){cstart(+d.cz);render();up();return}
-  if(d.ct){S.mode="essay";S.eg="c";S.ei=+d.ct;render();up();return}
+  if(d.ct){gomode("essay");S.eg="c";S.ei=+d.ct;render();up();return}
   if(d.ck){ckg(d.ck);return}
   if(d.rg){
     const [k,v]=d.rg.split(":");if(v&&!kn(k)){const p=document.querySelector(".kno");p.hidden=false;say(p.textContent);return}
@@ -1552,6 +1629,11 @@ document.addEventListener("click",e=>{
   }
   if(d.kz){if(!armed){armed=true;b.textContent="もう一度押すと外れます";return}kdel(KT[d.kz],KL[d.kz]());if(d.kz==="flash")newSess();if(d.kz==="essay")S.ei=-1;render();return}
   if(d.om){const [k,v]=d.om.split(":");oms[k]=v;sv("bk-om",oms);if(k==="flash"){S.order=v==="s"?shuf(F.map(x=>x.id)):null;newSess()}if(k==="essay")S.ei=-1;render();const n=document.querySelector(`[data-om="${d.om}"]`);if(n)n.focus({preventScroll:true});say(b.textContent+"にしました");return}
+  if(d.kg){kgo(d.kg);render();up();return}
+  if(d.kwt||d.kwx){
+    const i=+(d.kwt||d.kwx),x=kwd.w[i];if(!x)return;if(d.kwt)x.on=x.on?0:1;else kwd.w.splice(i,1);ksv();kmsg=d.kwt?"":`「${x.t}」を消しました。`;render();
+    const n=d.kwt?document.querySelector(`[data-kwt="${i}"]`):$("#kwi");if(n)n.focus({preventScroll:true});say(d.kwt?(x.on?"問題集に入れました":"問題集から外しました"):kmsg);return;
+  }
   if(d.fp){fto(+d.fp);render();up();return}
   if(d.fz){delete fsn[d.fz];sv("bk-fsn",fsn);render();say("いちばん上から出題します");return}
   if(d.eg){S.eg=d.eg;render();return}
@@ -1571,11 +1653,15 @@ document.addEventListener("click",e=>{
     kclr:()=>kdel("f",kdone()),
     kall:()=>{kset("flash","");S.ck=S.sub=null;S.show=false;S.fi=Math.max(0,flist().findIndex(x=>!S.sess[x.id]))},
     mclr:()=>kdel("m",mdone()),
-    known:()=>mark(1),
-    again:()=>mark(2),
+    known:()=>S.mode==="kw"?kmark(1):mark(1),
+    again:()=>S.mode==="kw"?kmark(2):mark(2),
+    khome:()=>{S.kv="";S.show=false},
+    kcont:()=>{S.kv="f";S.show=false},
+    kredo:()=>kgo("f",kwd.f.ids.filter(i=>kwd.f.r[i]===2)),
+    kall2:()=>kgo("f",shuf(kwd.f.ids)),
     fat:()=>{S.fi=Math.max(0,flist().findIndex(x=>x.id===S.at));S.show=cont=false},
-    next:()=>step(1),
-    prev:()=>step(-1),
+    next:()=>S.mode==="kw"?kstep(1):step(1),
+    prev:()=>S.mode==="kw"?kstep(-1):step(-1),
     view:()=>{S.view=S.view==="card"?"list":"card"},
     reset:()=>{if(!armed){armed=true;b.textContent="もう一度押すと消去";return "stay"}F.forEach(x=>delete marks[x.id]);sv("bk-marks",marks);newSess(0)},
     mzero:()=>{if(!armed){armed=true;b.textContent="もう一度押すとリセット";return "stay"}mst={c:0,n:0};sv("bk-mst",mst);say("正答率をリセットしました")},
@@ -1607,7 +1693,7 @@ document.addEventListener("click",e=>{
   };
   if(A[b.id]&&A[b.id]()!=="stay"){render();if(UP.has(b.id))up()}
 });
-document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="wf")answer($("#wi").value)});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="wf")answer($("#wi").value);if(e.target.id==="kwf")kadd($("#kwi").value)});
 $("#pop").addEventListener("click",e=>{if(e.target.id==="pop")e.target.close()}); // 外側を押しても閉じる
 document.addEventListener("change",e=>{
   const t=e.target;
@@ -1630,14 +1716,18 @@ document.addEventListener("input",e=>{
 document.addEventListener("keydown",e=>{
   if(document.documentElement.classList.contains("mu-on")||$("#pop").open||e.target.closest("input,textarea,select,summary")||e.metaKey||e.ctrlKey||e.altKey)return;
   const onBtn=e.target.closest("button");
-  if((e.key==="c"||e.key==="C")&&!e.repeat){const one=S.mode==="flash"?S.view==="card":S.mode==="mcq"?S.mq&&S.mq.i<S.mq.qs.length:S.mode==="cloze"&&S.cz,k=one&&document.querySelector("#panel .card .btn[data-ck]");if(k)ckg(k.dataset.ck);return}
+  if((e.key==="c"||e.key==="C")&&!e.repeat){const one=S.mode==="flash"?S.view==="card":S.mode==="mcq"?S.mq&&S.mq.i<S.mq.qs.length:S.mode==="cloze"?S.cz:S.mode==="kw"&&(S.mq?S.mq.i<S.mq.qs.length:S.cz||S.kv==="f"),k=one&&document.querySelector("#panel .card .btn[data-ck]");if(k)ckg(k.dataset.ck);return}
   if(S.mode==="flash"&&S.view==="card"){
     if(e.key===" "&&!onBtn){e.preventDefault();S.show=!S.show;S.anim=true;render()}
     else if(e.key==="ArrowRight"){step(1);render()}
     else if(e.key==="ArrowLeft"){step(-1);render()}
     else if(S.show&&e.key==="1"){mark(1);render()}
     else if(S.show&&e.key==="2"){mark(2);render()}
-  }else if(S.mode==="mcq"&&S.mq&&S.mq.i<S.mq.qs.length){
+  }else if(S.mode==="kw"&&S.kv==="f"&&!S.mq&&!S.cz&&kwd.f&&kwd.f.i<kwd.f.ids.length){
+    if(e.key===" "&&!onBtn){e.preventDefault();S.show=!S.show;S.anim=true;render()}
+    else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){kstep(e.key==="ArrowRight"?1:-1);render()}
+    else if(S.show&&(e.key==="1"||e.key==="2")){kmark(+e.key);render()}
+  }else if((S.mode==="mcq"||S.mode==="kw")&&S.mq&&S.mq.i<S.mq.qs.length){
     const m=S.mq;
     if(m.p[m.i]===undefined&&!m.qs[m.i].inp&&/^[1-4]$/.test(e.key))answer(+e.key-1);
     else if(m.p[m.i]!==undefined&&((e.key==="Enter"&&!onBtn)||e.key==="ArrowRight")){m.i++;render();up()}
@@ -1646,6 +1736,7 @@ document.addEventListener("keydown",e=>{
 addEventListener("claude:export",e=>{
   const s="#panel";
   if(S.mode==="flash")e.detail.setRows(s,flist().map(x=>({回:tag(x.l),問題:x.q,答え:x.a,記録:marks[x.id]===1?"覚えた":marks[x.id]===2?"要復習":"",わからない:chk.f[x.id]?"✓":""})));
+  else if(S.mode==="kw")e.detail.setRows(s,kfind(kon1()).f.map(x=>({回:tag(x.l),問題:x.q,答え:x.a})));
   else if(S.mode==="essay")e.detail.setRows(s,EA.map(x=>({回:tag(x.l),問題:x.tt+"："+x.q,模範解答:x.a,自分の答案:drafts[x.id]||""})));
   else if(S.mode==="works")e.detail.setRows(s,W.map(w=>({回:tag(w.l),作家:w.ar,作品:w.ti,年:w.y,所在:w.p||"",キーワード:w.kw.join("、")})));
   else if(S.mode==="order")e.detail.setRows(s,EV.map(x=>({年:x.y,出来事:x.t,美術との関わり:x.s})));

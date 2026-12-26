@@ -113,6 +113,10 @@ In 四択 and 並べ替え, items already answered in this order go to the back 
 The 四択 tab also generates questions from `W`: "who made this?" for every work, and "where is it?" only for
 works flagged `k` or `r`. "すべて" mixes the 99 written questions, one generated question per artwork and one per person: 377 in total. Other types: keywords, year, person, and typing the artist's name (`nameOK` forgives small spelling differences).
 
+The 出そうなキーワード tab (`const kw=`) collects every question related to the reader's own keywords. `kidx` builds the text that is
+searched for each format, `kterm` adds an artist's other names, and `nk0` evens out kana, ヴ/ブ, long vowels and dots. 四択, 穴埋め and
+記述 reuse the normal screens; `gomode` keeps their unfinished rounds apart from the ones in the normal tabs.
+
 `study.js` sets `window.STUDY`. Each list starts with a comment that gives its format: `GN` generic keywords, `AR` people,
 `EV` timeline, `CZ` cloze passages (`{answer}` marks a blank), `CT` comparison essays, `TM` glossary, `NT` notes in a small markup.
 People and artworks named in the notes become buttons automatically (`links`).
@@ -141,6 +145,7 @@ People and artworks named in the notes become buttons automatically (`links`).
 | `bk-prv` | Up to three earlier 一問一答 sessions left by restarting or changing the order or range, newest first, same shape as `bk-ses`. Cleared together with all card records |
 | `bk-chk` | わからない checks per format, and `bk-rng` which formats draw from them. Details in `museum/README.md` |
 | `bk-mus` | Museum progress and settings |
+| `bk-kw` | 出そうなキーワード: `w` the reader's keywords (`t` text, `on` used or not), `f` the unfinished flashcard run (`ids`, `i` position, `r` ratings) |
 | `bk-mst` | Multiple-choice totals: `{c: correct, n: answered}`. "正答率をリセット" on the 四択 tab clears only this |
 | `bk-mv` | Moving pictures and diamond dust: `1` on, `0` off. Written only when the diamond button is pressed |
 | `bk-drafts` | Essay id → draft text (assignments and comparisons) |
