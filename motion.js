@@ -448,6 +448,7 @@ function scan(){
 function show(){if(!B)return;B.hidden=bad;B.setAttribute("aria-pressed",play);B.title="絵の動きとポインターのキラキラ："+(play?"オン":"オフ")}
 const halt=()=>{lv=0;off()};let late=0;
 function set(v){play=v;show();clearTimeout(late);if(v)scan();else if([...L.values()].some(o=>o.vis)){late=setTimeout(halt,900);go()}else halt()} // 描画の遅い端末でも、0.9秒後には必ず静止画に戻す
+self.MOTION={has:k=>!!LINES[k],draw,on:()=>play&&!bad}; // 美術館の絵も、同じ動きにする
 if(self.MOTION_TEST)return;
 document.addEventListener("visibilitychange",go);
 still.addEventListener("change",()=>{if(!saved())set(!still.matches)});

@@ -1,17 +1,18 @@
-# 美学美術史学演習 期末ドリル — reference copy
+# 美学美術史学演習 期末ドリル
 
 An exam-prep study page for a Japanese art-history course (Venetian school to Neoclassicism and Goya).
-It is one HTML file, one data file (`study.js`), small scripts for the moving pictures and the pointer effect, and images: no framework, no build step, no dependencies.
+The page opens on the entrance of a 3D museum; the other tabs are the drill. No framework and no build step. The museum uses three.js, kept in `museum/`.
 
-- Live artifact (private): https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC
-- Artifact slug: `448fcc8d-6516-459a-9c35-75d6a262e3fd`
-- This copy matches version `1798196129-3aed` (2026-12-25)
+- Public page, the only one: https://shin1851.github.io/kimatsu-drill/
+- https://shin1851.github.io/kimatsu-museum/ was a second page until 2026-12-26. It now only forwards here. Do not add features there
+- Private Claude artifacts, updated separately: the full page is https://claude.ai/artifact/TtKfxQZsQFm2oovqbnszyN (slug `d9b80b53-3586-4483-b60c-e36021d8f729`); https://claude.ai/artifact/9U3cLGno3CJzn1ts3665AC (slug `448fcc8d-6516-459a-9c35-75d6a262e3fd`) is the drill without the museum
 
 ## Files
 
 | Path | What it is |
 |---|---|
 | `index.html` | The app: CSS, flashcards, multiple choice, artworks, assignment essays and all logic |
+| `museum/`, `tools/` | The 3D museum and the tools that bake its light. See `museum/README.md` |
 | `study.js` | Text for 並べ替え, 穴埋め, くらべて書く and ノート: people, timeline, cloze passages, comparison essays, glossary, notes. Loaded before the main script. If it fails to load, those tabs hide |
 | `motion.js` | Makes 188 of the pictures move. Engine and per-picture motion scripts, see below |
 | `masks.js` | Outlines of the people in 103 of those pictures, so the background stays still when they move |
@@ -22,11 +23,11 @@ It is one HTML file, one data file (`study.js`), small scripts for the moving pi
 
 ## Run it
 
-Serve the folder. Opening `index.html` directly also works, but the pictures stay still, because browsers do not let WebGL read local image files:
-
 ```bash
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 tools/serve.py 8771
 ```
+
+Then open http://127.0.0.1:8771/. It must be served; from `file://` the pictures stay still and the museum does not open.
 
 Fonts come from Google Fonts. Offline, the page falls back to system Japanese fonts.
 
@@ -138,6 +139,8 @@ People and artworks named in the notes become buttons automatically (`links`).
 | `bk-marks` | Card id → `1` 覚えた, `2` 要復習 |
 | `bk-ses` | Where 一問一答 was left: `c` current card, `s` ratings of this session, `o` shuffle order, `b` cards being repeated, `k` cards drawn from わからない, `w` 覚えたカードを隠す. Removed when nothing has been done yet |
 | `bk-prv` | Up to three earlier 一問一答 sessions left by restarting or changing the order or range, newest first, same shape as `bk-ses`. Cleared together with all card records |
+| `bk-chk` | わからない checks per format, and `bk-rng` which formats draw from them. Details in `museum/README.md` |
+| `bk-mus` | Museum progress and settings |
 | `bk-mst` | Multiple-choice totals: `{c: correct, n: answered}`. "正答率をリセット" on the 四択 tab clears only this |
 | `bk-mv` | Moving pictures and diamond dust: `1` on, `0` off. Written only when the diamond button is pressed |
 | `bk-drafts` | Essay id → draft text (assignments and comparisons) |

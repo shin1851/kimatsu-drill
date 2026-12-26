@@ -6,10 +6,11 @@
 <title>美学美術史学演習 期末ドリル</title>
 <link rel="icon" type="image/png" sizes="96x96" href="icon.png">
 <link rel="apple-touch-icon" href="icon-touch.png">
-<meta name="claude:search" content="西洋美術史（ヴェネツィア派・北方ルネサンスから、マニエリスム、バロック、アカデミー、ロココ、新古典主義まで）の期末試験対策ドリル。一問一答カード、四択、作品や出来事の時代並べ替え、語群から選ぶ穴埋め、課題と対比の記述練習、講義ごとのノート（全体像、年表、師弟関係、用語集、画家名鑑）、作品一覧を収める。絵画の画像を問題と答えに載せた、群青の帯の学習ページ。">
+<meta name="claude:search" content="時代ごとの11の展示室を3Dで歩き、182点の作品の前で、題名を伏せた問題に答える美術館。西洋美術史（ヴェネツィア派・北方ルネサンスから、マニエリスム、バロック、アカデミー、ロココ、新古典主義まで）の期末試験対策ドリル。一問一答カード、四択、作品や出来事の時代並べ替え、語群から選ぶ穴埋め、課題と対比の記述練習、講義ごとのノート（全体像、年表、師弟関係、用語集、画家名鑑）、作品一覧を収める。絵画の画像を問題と答えに載せた、群青の帯の学習ページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="museum/ui.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f1d);--ink:light-dark(#15171d,#e9ecf5);--mu:light-dark(#5a6173,#a4adc4);--ul:light-dark(#1d3b91,#13275f);--ul2:light-dark(#2a50b8,#3a5cc0);--lk:light-dark(#2a50b8,#93aaf5);--card:light-dark(#ffffff,#141a2d);--ln:light-dark(#dfe3ec,#2a3355);--soft:light-dark(#edf1fa,#1b2341);--ver:light-dark(#d23f1e,#ff6b4a);--star:#ffd24a;--lift:0 11px 25px light-dark(rgb(8 16 50/.32),rgb(84 122 255/.42));--up:light-dark(#f3f6fe,#212b52)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -307,7 +308,7 @@ td:first-child:has(.nm){min-width:6.4em}
 @media(max-width:900px){.lg{display:none}.tabs button{padding:0 11px}}
 @media(max-width:640px){.nav{position:relative;display:block}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;overflow:visible}.tabs button{padding:0;font-size:14px}.gem{position:absolute;right:4px;bottom:4px;width:calc((100% - 20px)/4);height:44px;background:none}.gem svg{width:28px}}
 @media(max-width:600px){.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,116px),1fr));gap:10px}.tile{font-size:14px;padding:10px 6px}.pw{height:124px}.pw .pic{width:min(100%,calc(124px*var(--r)))}.ora li{grid-template-columns:30px 60px minmax(0,1fr);gap:10px}.ora .nn{width:30px;height:30px}.ora .th,.ora .nop{width:60px;height:60px}.cz{font-size:16px}.bl{min-width:72px;padding:0 8px;font-size:15px}.words{max-height:36vh}.wds{gap:7px}.wd{padding:0 11px 0 8px;font-size:15px}.chip{padding:0 13px}}
-@media(max-width:640px){.tabs button{min-height:44px}}
+@media(max-width:640px){.tabs button{min-height:44px}.tabs .mtab{grid-column:1/-1;font-size:16px}.tabs .mtab[aria-selected=false]{background:rgb(255 255 255/.14)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -322,6 +323,7 @@ td:first-child:has(.nm){min-width:6.4em}
   </div>
   <div class="nav">
   <div class="tabs" role="tablist" aria-label="学習モード">
+   <button role="tab" data-mode="museum" class="mtab">美術館</button>
    <button role="tab" data-mode="flash">一問一答</button>
    <button role="tab" data-mode="mcq">四択</button>
    <button role="tab" data-mode="order" aria-label="時代並べ替え"><span class="lg">時代</span>並べ替え</button>
@@ -995,7 +997,7 @@ const kdel=(t,a)=>{chk=knorm(ld("bk-chk",chk));a.forEach(i=>delete chk[t][i]);sv
 const rgHTML=(m,q)=>{if(m!=="flash")kend(m);const n=kn(m),on=m==="flash"?!!S.ck:kon(m);return `<div class="chips oms${q?" fl":""}" role="group" aria-label="出題する問題"><span class="mu">出題</span><button class="chip" data-rg="${m}:" aria-pressed="${!on}">すべて</button><button class="chip" data-rg="${m}:c" aria-pressed="${on}" aria-disabled="${!n&&!on}">わからない問題から<b class="kn" data-kn="${m}">${n}</b></button></div>`};
 const kzb=m=>(m==="flash"?S.ck&&kn(m):kon(m))?`<button class="btn sm" data-kz="${m}">「わからない」のチェックを全部外す</button>`:"";
 const klist=a=>`<details class="kl"><summary>チェックしたものを見る</summary><ol class="list">${a.map(([k,t,s])=>`<li><b>${esc(t)}</b><br>${esc(s)}<br>${ckb(k," sm",t)}</li>`).join("")}</ol></details>`;
-let S={mode:"flash",weak:false,order:null,view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{},ot:"works",on:"5",ok:"all",oq:null,cz:null,eg:"k",ei:-1,nt:"all",nq:"",ck:null,at:""};
+let S={mode:"museum",weak:false,order:null,view:"card",fi:0,show:false,anim:false,sess:{},sub:null,mq:null,mn:"10",mt:"all",wq:"",open:{},ot:"works",on:"5",ok:"all",oq:null,cz:null,eg:"k",ei:-1,nt:"all",nq:"",ck:null,at:""};
 document.addEventListener("touchstart",()=>{},{passive:true}); // iPhone で押している間の :active を効かせる
 let marks=ld("bk-marks",{}),mst=ld("bk-mst",{c:0,n:0}),drafts=ld("bk-drafts",{});
 let mng=ld("bk-mng",{}); // 四択で間違えた問題
@@ -1036,7 +1038,7 @@ const stats=()=>{
   const kn=F.filter(x=>marks[x.id]===1).length;
   const rate=mst.n?Math.round(mst.c/mst.n*100)+"%":"—";
   const wr=EA.filter(wrote).length;
-  const two=S.mode==="order"?[ord.n?Math.round(ord.c/ord.n*100)+"%":"—","並べ替えの全問正解（累計"+ord.n+"組）"]:S.mode==="cloze"?[cfull()+" / "+CZ.length,"満点の穴埋め"]:[rate,"四択の正答率（累計"+mst.n+"問）"];
+  const two=S.mode==="museum"?[musN()+" / "+W.length,"題名を開いた作品"]:S.mode==="order"?[ord.n?Math.round(ord.c/ord.n*100)+"%":"—","並べ替えの全問正解（累計"+ord.n+"組）"]:S.mode==="cloze"?[cfull()+" / "+CZ.length,"満点の穴埋め"]:[rate,"四択の正答率（累計"+mst.n+"問）"];
   $("#stats").innerHTML=[[kn+" / "+F.length,"覚えたカード"],two,[wr+" / "+EA.length,"書いた記述"]].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 };
 const tabs=()=>{
@@ -1483,7 +1485,36 @@ const works=()=>{
 };
 
 if(!CZ.length)for(const k of ["order","cloze","note"])document.querySelector(`[data-mode=${k}]`).hidden=true; // study.js が読めなかったとき
-const VIEWS={flash,mcq,order,cloze,essay,note,works};
+/* ===== 美術館（3Dの展示室。museum/ の部品は「入館する」を押したときに読みこむ） ===== */
+const musN=()=>{const d=ld("bk-mus",{}).d||{};return W.filter(w=>d[w.ti]).length};
+let gl2=null,MU=null,muT=0;
+const fcont=()=>{ // 一問一答が途中なら、最初の画面から続きへ行けるようにする
+  const v=ld("bk-ses",null);if(!v||!v.s||v.d||!(Object.keys(v.s).length||v.p&&v.p[0]>1))return "";
+  return `<button class="btn" data-mode="flash" id="fcont">一問一答のつづきから${Array.isArray(v.p)?`（${+v.p[0]} / ${+v.p[1]}）`:""}</button>`;
+};
+const museum=()=>{
+  if(gl2===null)try{const g=document.createElement("canvas").getContext("webgl2");gl2=!!g;const x=g&&g.getExtension("WEBGL_lose_context");if(x)x.loseContext()}catch(e){gl2=false}
+  const a=ld("bk-mus",{}),d=a.d||{},n=musN(),go=gl2?"":" disabled";
+  $("#panel").innerHTML=`<div class="card mus"><div class="mhero"><img src="museum/p/hero.webp" width="1600" height="1000" alt="ヴェネツィア派の展示室。赤い壁布の広間に、絵が並んでいる"><div><h2>美術館</h2><p>講義で扱った${W.length}点を、時代ごとの11の展示室に掛けています。作品の前に立つと、題名を伏せた問題が出ます。</p>
+  ${gl2?"":'<p><b>この端末のブラウザーでは、3Dの展示室を表示できません。作品は「作品一覧」と、ほかの形式の問題で学べます。</b></p>'}<div class="acts"><button class="btn pri" data-mu="1"${go}>入館する</button>${a.room>1&&a.room<12&&gl2?`<button class="btn" data-mu="${a.room}">つづきから：第${a.room}回 ${esc(LEC[a.room])}</button>`:""}${fcont()}</div><p id="muerr" role="alert" hidden></p></div></div>
+  <div class="mbody"><div class="prog"><div class="bar"><i style="width:${n/W.length*100}%"></i></div><span>題名を開いた作品 ${n} / ${W.length}</span></div>
+  <ol class="mrooms">${LEC.slice(1,12).map((t,i)=>{const w=W.filter(x=>x.l===i+1);return `<li><button data-mu="${i+1}"${go}><img src="museum/p/${i+1}.webp" alt="" loading="lazy" width="640" height="400"><span><b>${esc(t)}</b><small>第${i+1}回</small><small>★ ${w.filter(x=>d[x.ti]).length} / ${w.length}</small></span></button></li>`}).join("")}</ol></div></div>`;
+};
+const muGo=async(n,b)=>{
+  const t=b.innerHTML,pri=b.classList.contains("btn");document.querySelectorAll("[data-mu]").forEach(x=>x.disabled=true);if(pri)b.textContent="扉を開けています…";
+  try{MU=MU||await import("./museum/museum.js"+(muT?"?r="+muT:""));await MU.open(n)}
+  catch(e){console.warn("museum:",e.message);muT++;const p=$("#muerr");if(p){p.textContent="美術館を読みこめませんでした。電波のよい所で、もう一度押してください。";p.hidden=false}}
+  document.querySelectorAll("[data-mu]").forEach(x=>x.disabled=false);if(pri&&b.isConnected)b.innerHTML=t;
+};
+window.MUSEUM={W,LEC,NT,esc,ld,sv,STAR,back:()=>render(),note:l=>nopen("l"+l),
+  score:(x,ok)=>{mst.n++;if(ok)mst.c++;sv("bk-mst",mst);keep(x,ok)},
+  ck:{svg:CKS,on:k=>ckh(k),tap:k=>ckg(k),n:()=>kn("mcq")}, // 「わからない」のチェック。四択・一問一答と同じ記録を使う
+  unk:()=>shuf(KL.mcq()).slice(0,8).map(k=>{const x=again(k[0]==="i"?"a"+k.slice(1):k);return x&&mk({...x,key:k})}).filter(Boolean),
+  quiz:w=>[{...genW(w),q:"この作品の作者は？",e:`${w.ar}${w.y?"、"+w.y:""}`},{...genK(w),q:"この作品に結びつく語の組は？",e:w.kw.join("、")}].map(mk),
+  cards:w=>{const t=w.ti.replace(/（.*/,"");return F.filter(x=>(x.pk||[]).includes(w.wk)||t.length>2&&(x.q.includes(t)||x.a.includes(t))).slice(0,8)},
+  room:l=>{const a=shuf(M.filter(x=>x.l===l)),w=shuf(W.filter(x=>x.l===l)).filter(x=>clue(x)).map(genR);return shuf(a.slice(0,l>11?8:5).concat(w.slice(0,l>11?0:Math.max(3,8-a.length)))).slice(0,8).map(mk)}};
+
+const VIEWS={museum,flash,mcq,order,cloze,essay,note,works};
 const UP=new Set("go mnext quit redo again2 setup fzero fat ogo ochk onext oredo oquit cchk cnx cfix cre clist cgo eprev enext kall".split(" ")); // 押したあと、問題の頭まで戻るボタン
 const render=()=>{armed=false;stats();tabs();VIEWS[S.mode]();S.anim=false;if(S.mode==="flash")fsave()};
 const say=t=>{const l=$("#live");l.textContent="";setTimeout(()=>l.textContent=t,30)};
@@ -1506,6 +1537,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;
   const m=S.mq;
   if(b.dataset.mode){S.mode=b.dataset.mode;render();return}
+  if(b.dataset.mu){muGo(+b.dataset.mu,b);return}
   const d=b.dataset;
   if(b.id==="popx"){$("#pop").close();return}
   if(d.who){popA(d.who);return}
@@ -1596,7 +1628,7 @@ document.addEventListener("input",e=>{
   else if(t.id==="wq"){S.wq=t.value;wbody()}
 });
 document.addEventListener("keydown",e=>{
-  if($("#pop").open||e.target.closest("input,textarea,select,summary")||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(document.documentElement.classList.contains("mu-on")||$("#pop").open||e.target.closest("input,textarea,select,summary")||e.metaKey||e.ctrlKey||e.altKey)return;
   const onBtn=e.target.closest("button");
   if((e.key==="c"||e.key==="C")&&!e.repeat){const one=S.mode==="flash"?S.view==="card":S.mode==="mcq"?S.mq&&S.mq.i<S.mq.qs.length:S.mode==="cloze"&&S.cz,k=one&&document.querySelector("#panel .card .btn[data-ck]");if(k)ckg(k.dataset.ck);return}
   if(S.mode==="flash"&&S.view==="card"){
