@@ -136,6 +136,8 @@ People and artworks named in the notes become buttons automatically (`links`).
 | Key | Contents |
 |---|---|
 | `bk-marks` | Card id → `1` 覚えた, `2` 要復習 |
+| `bk-ses` | Where 一問一答 was left: `c` current card, `s` ratings of this session, `o` shuffle order, `b` cards being repeated, `k` cards drawn from わからない, `w` 覚えたカードを隠す. Removed when nothing has been done yet |
+| `bk-prv` | Up to three earlier 一問一答 sessions left by restarting or changing the order or range, newest first, same shape as `bk-ses`. Cleared together with all card records |
 | `bk-mst` | Multiple-choice totals: `{c: correct, n: answered}`. "正答率をリセット" on the 四択 tab clears only this |
 | `bk-mv` | Moving pictures and diamond dust: `1` on, `0` off. Written only when the diamond button is pressed |
 | `bk-drafts` | Essay id → draft text (assignments and comparisons) |
